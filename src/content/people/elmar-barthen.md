@@ -7,7 +7,7 @@ group: "Phandalin"
 order: 1
 summary: "Proprietario dell'avamposto commerciale 'Le Provviste di Barthen'.
           Vende equipaggiamento d'avventura e deve dei soldi al gruppo"
-image: "phandalin-encyclopedia/public/images/Barthen.png"
+image: "/phandalin-encyclopedia/images/Barthen.png"
 location: "Orco Barzotto"
 soundtrackLabel: "Tema di Toblen"
 soundtrack: "https://open.spotify.com/embed/track/1PS1QMdUqOal0ai3Gt7sDQ?utm_source=generator&si=9a3ad2a315d4445f" 

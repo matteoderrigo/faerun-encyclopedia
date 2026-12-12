@@ -6,7 +6,7 @@ owner: "Toblen Hillstone"
 location: "Phandalin"
 summary: "Una locanda accogliente in cui è possibile mangiare e pernottare,
           punto di ritrovo per viaggiatori e abitanti di Phandalin."
-image: "phandalin-encyclopedia/public/images/Luoghi/Taverna.png"
+image: "/phandalin-encyclopedia/images/Luoghi/Taverna.png"
 order: 1
 ---
 ## Descrizione

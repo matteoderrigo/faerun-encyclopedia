@@ -61,12 +61,16 @@ const getImageSrc = (image) => {
                 </div>
               </header>
 
+              {p.data.image?.trim() ? (
               <img
                 class="npc-image"
                 src={getImageSrc(p.data.image)}
                 alt={`Ritratto di ${p.data.title}`}
                 loading="lazy"
               />
+              ) : (
+                <div class="npc-image npc-image-empty"></div>
+              )}
 
               <div class="npc-content">
                 <p class="npc-description">{p.data.summary}</p>

@@ -5,9 +5,9 @@ role: "Commerciante"
 age: "??? anni"
 group: "Phandalin"
 groupOrder: 2
-order: 4
+order: 3
 summary: "Borgomastro di Phandalin"
-image: "/phandalin-encyclopedia/images/NPC/Harbin.png"
+image: ""
 location: "Orco Barzotto"
 soundtrackLabel: "Tema di Toblen"
 soundtrack: "" 

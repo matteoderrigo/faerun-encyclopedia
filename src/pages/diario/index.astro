@@ -10,20 +10,30 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     <h1 class="page-title">Diario</h1>
 
     <div class="diary-content">
-      Sezione ancora in lavorazione
+      <h2>Informazioni e notizie raccolte durante l'avventura</h2>
+
+      <p>
+        Qui verranno annotate tutte le informazioni che gli avventurieri
+        scopriranno durante il loro viaggio.
+      </p>
     </div>
   </div>
 </BaseLayout>
 
 <style>
   .diary-content {
-    min-height: 600px;
     margin-top: 30px;
-    padding: 25px;
-    background: linear-gradient(145deg, #202830, #191f25);
-    border: 1px solid var(--line);
-    border-radius: 12px;
     color: #c1c7c7;
     font: 16px/1.9 'Spectral', serif;
+  }
+
+  .diary-content h2 {
+    color: var(--text);
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  .diary-content p {
+    margin-bottom: 18px;
   }
 </style>

@@ -1,6 +1,156 @@
+
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
-const entries=await getCollection("businesses");
+
+const entries = (await getCollection("businesses"))
+  .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999));
+
+const getImageSrc = (image) => {
+  if (!image) return `${import.meta.env.BASE_URL}images/shops.jpg`;
+  if (image.startsWith("http")) return image;
+  return `${import.meta.env.BASE_URL}${image.replace(/^\/+/, "")}`;
+};
 ---
-<BaseLayout title="Attività e commerci"><div class="page"><div class="eyebrow">BOTTEGHE, LOCANDE E SERVIZI</div><h1 class="page-title">Attività e commerci</h1><p class="lead">I luoghi in cui rifocillarsi, riposare, acquistare equipaggiamento e raccogliere informazioni.</p><div class="grid" style="margin-top:30px">{entries.map(b=><a class="card" href={`${import.meta.env.BASE_URL}attivita/${b.id}/`}><img src={b.data.image ?? "/images/shops.jpg"} alt={b.data.title}/><div class="card-body"><span class="tag">{b.data.category ?? "ATTIVITÀ"}</span><h3>{b.data.title}</h3><p>{b.data.summary}</p><p style="margin-top:10px">Gestione: {b.data.owner ?? "Non specificata"}</p></div></a>)}</div></div></BaseLayout>
+
+<BaseLayout title="Attività e commerci">
+  <div class="page">
+    <div class="eyebrow">BOTTEGHE, LOCANDE E SERVIZI</div>
+    <h1 class="page-title">Attività e commerci</h1>
+    <p class="lead">
+      I luoghi in cui rifocillarsi, riposare, acquistare equipaggiamento
+      e raccogliere informazioni.
+    </p>
+
+    <div class="business-grid">
+      {entries.map((b) => (
+        <a
+          class="business-card"
+          href={`${import.meta.env.BASE_URL}attivita/${b.id}/`}
+        >
+          <img
+            class="business-image"
+            src={getImageSrc(b.data.image)}
+            alt={b.data.title}
+          />
+
+          <div class="business-body">
+            <div class="business-category">
+              {b.data.category ?? "ATTIVITÀ"}
+            </div>
+
+            <h2>{b.data.title}</h2>
+
+            <p class="business-description">
+              {b.data.summary}
+            </p>
+
+            <div class="business-owner">
+              <span>GESTORE</span>
+              <strong>{b.data.owner ?? "Non specificato"}</strong>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .business-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+  }
+
+  .business-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: linear-gradient(145deg, #202830, #191f25);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    text-decoration: none;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .business-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+  }
+
+  .business-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #151b20;
+  }
+
+  .business-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 16px;
+  }
+
+  .business-category {
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    margin-bottom: 7px;
+  }
+
+  .business-body h2 {
+    color: #f0eee7;
+    font: 600 21px 'Spectral', serif;
+    margin: 0 0 9px;
+  }
+
+  .business-description {
+    color: #c1c7c7;
+    font: 13px/1.6 'Spectral', serif;
+    margin: 0;
+  }
+
+  .business-owner {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-top: 1px solid var(--line);
+    margin-top: 16px;
+    padding-top: 12px;
+  }
+
+  .business-owner span {
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+
+  .business-owner strong {
+    color: #e7d3aa;
+    font: 15px 'Spectral', serif;
+  }
+
+  @media (max-width: 1000px) {
+    .business-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 700px) {
+    .business-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 450px) {
+    .business-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

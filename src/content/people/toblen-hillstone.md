@@ -4,6 +4,7 @@ race: "Umano"
 age: "48 anni"
 role: "Locandiere"
 group: "Phandalin"
+groupOrder: 2
 order: 2
 summary: "Locandiere locale, proprietario dell'Orco Barzotto"
 image: "/phandalin-encyclopedia/images/NPC/Toblen.png"

@@ -3,7 +3,8 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 
-const entries = await getCollection("people");
+const entries = (await getCollection("people"))
+  .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999));
 
 const groups = [...new Set(
   entries.map((p) => p.data.group || "Altri personaggi")

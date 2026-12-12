@@ -1,17 +1,16 @@
 ---
-title: "Elmar Barthen"
-race: "Umano"
+title: "???" #Darran Edermath
+race: "Mezzelfo"
 role: "Commerciante"
-age: "54 anni"
+age: "??? anni"
 group: "Phandalin"
 groupOrder: 2
 order: 3
-summary: "Proprietario dell'avamposto commerciale 'Le Provviste di Barthen'.
-          Vende equipaggiamento d'avventura e deve dei soldi al gruppo"
-image: "/phandalin-encyclopedia/images/NPC/Barthen.png"
+summary: "Avventuriero a riposo, ex guerriero e araldo. Viva in una casa ai margini del frutteto di mele che gestisce"
+image: "/phandalin-encyclopedia/images/NPC/Darren.png"
 location: "Orco Barzotto"
 soundtrackLabel: "Tema di Toblen"
-soundtrack: "https://open.spotify.com/embed/track/1PS1QMdUqOal0ai3Gt7sDQ?utm_source=generator&si=9a3ad2a315d4445f" 
+soundtrack: "" 
 ---
 ## Chi è
 

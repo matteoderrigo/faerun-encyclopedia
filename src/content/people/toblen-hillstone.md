@@ -1,6 +1,7 @@
 ---
 title: "Toblen Hillstone"
 role: "Locandiere"
+group: "Phandalin"
 summary: "Il cordiale proprietario dell'Orco Barzotto, sempre curioso di conoscere le novità portate dai forestieri."
 image: "/images/toblen.jpg"
 location: "Orco Barzotto"

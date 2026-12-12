@@ -4,7 +4,7 @@ role: "Amico e datore di lavoro"
 race: "Nano"
 age: "142 anni"
 group: "Neverwinter"
-summary: "Nano che vi ha commissionato l'incarico di portare un carro di provviste e materiali da Neverwinter a Phandalin"
+summary: "Amico e conoscente di ognuno di voi, vi ha commissionato l'incarico di portare un carro di provviste e materiali da Neverwinter a Phandalin"
 image: "/phandalin-encyclopedia/images/NPC/Gundren.png"
 location: "Locanda della Bestia, Neverwinter"
 # Per Spotify: incolla l'URL embed, non il normale link del brano.

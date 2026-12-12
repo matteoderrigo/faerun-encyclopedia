@@ -40,7 +40,8 @@ const businesses = defineCollection({
     category: z.string().optional(),
     owner: z.string().optional(),
     location: z.string().optional(),
-    soundtrack: z.string().optional()
+    soundtrack: z.string().optional(),
+    order: z.number().optional()
   })
 });
 

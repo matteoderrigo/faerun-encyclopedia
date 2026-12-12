@@ -7,7 +7,7 @@ group: "Phandalin"
 groupOrder: 2
 order: 3
 summary: "Borgomastro di Phandalin"
-image: "/phandalin-encyclopedia/images/NPC/Sconosciuto.png"
+image: ""
 location: "Orco Barzotto"
 soundtrackLabel: "Tema di Toblen"
 soundtrack: "" 

@@ -16,6 +16,7 @@ const people = defineCollection({
     race: z.string().optional(),
     age: z.string().optional(),
     soundtrack: z.string().optional(),
+    group: z.string().optional(),
     soundtrackLabel: z.string().optional(),
     location: z.string().optional()
   })

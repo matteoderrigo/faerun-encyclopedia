@@ -49,8 +49,14 @@ const quests = defineCollection({
   loader: glob({ base: "./src/content/quests", pattern: "**/*.md" }),
   schema: z.object({
     ...common,
-    status: z.enum(["conosciuta", "in corso", "completata"]).default("conosciuta"),
-    giver: z.string().optional()
+    status: z.enum([
+      "conosciuta",
+      "accettata",
+      "in corso",
+      "completata"
+    ]).default("conosciuta"),
+    contractor: z.string().optional(),
+    reward: z.string().optional()
   })
 });
 

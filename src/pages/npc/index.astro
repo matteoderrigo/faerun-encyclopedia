@@ -5,6 +5,10 @@ import { getCollection } from "astro:content";
 
 const entries = await getCollection("people");
 
+const groups = [...new Set(
+  entries.map((p) => p.data.group || "Altri personaggi")
+)];
+
 const getImageSrc = (image) => {
   if (!image) return "";
 
@@ -28,8 +32,14 @@ const getImageSrc = (image) => {
     autorità e figure di Phandalin e dintorni.
   </p>
 
-  <div class="npc-grid">
-    {entries.map((p) => (
+  {groups.map((group) => (
+  <section class="npc-section">
+    <h2 class="npc-section-title">{group}</h2>
+
+    <div class="npc-grid">
+      {entries
+        .filter((p) => (p.data.group || "Altri personaggi") === group)
+        .map((p) => (
       <article class="npc-card">
 
         <header class="npc-header">
@@ -67,6 +77,8 @@ const getImageSrc = (image) => {
       </article>
     ))}
   </div>
+</section>
+))}
 </div>
 
 </BaseLayout>
@@ -79,6 +91,18 @@ const getImageSrc = (image) => {
     margin-top: 32px;
     align-items: start;
   }
+
+  .npc-section {
+  margin-top: 42px;
+}
+
+.npc-section-title {
+  font: 600 30px 'Spectral', serif;
+  color: var(--gold);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  margin-bottom: 22px;
+}
 
   .npc-card {
     overflow: hidden;

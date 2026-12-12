@@ -17,6 +17,8 @@ const people = defineCollection({
     age: z.string().optional(),
     soundtrack: z.string().optional(),
     group: z.string().optional(),
+    groupOrder: z.number().optional(),
+    order: z.number().optional(),
     soundtrackLabel: z.string().optional(),
     location: z.string().optional()
   })

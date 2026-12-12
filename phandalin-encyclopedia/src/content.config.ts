@@ -1,0 +1,51 @@
+import { defineCollection, z } from "astro:content";
+import { glob } from "astro/loaders";
+
+const common = {
+  title: z.string(),
+  summary: z.string().optional(),
+  image: z.string().optional(),
+  updated: z.coerce.date().optional()
+};
+
+const people = defineCollection({
+  loader: glob({ base: "./src/content/people", pattern: "**/*.md" }),
+  schema: z.object({
+    ...common,
+    role: z.string().optional(),
+    soundtrack: z.string().optional(),
+    soundtrackLabel: z.string().optional(),
+    location: z.string().optional()
+  })
+});
+
+const places = defineCollection({
+  loader: glob({ base: "./src/content/places", pattern: "**/*.md" }),
+  schema: z.object({
+    ...common,
+    category: z.string().optional(),
+    region: z.string().optional()
+  })
+});
+
+const businesses = defineCollection({
+  loader: glob({ base: "./src/content/businesses", pattern: "**/*.md" }),
+  schema: z.object({
+    ...common,
+    category: z.string().optional(),
+    owner: z.string().optional(),
+    location: z.string().optional(),
+    soundtrack: z.string().optional()
+  })
+});
+
+const quests = defineCollection({
+  loader: glob({ base: "./src/content/quests", pattern: "**/*.md" }),
+  schema: z.object({
+    ...common,
+    status: z.enum(["conosciuta", "in corso", "completata"]).default("conosciuta"),
+    giver: z.string().optional()
+  })
+});
+
+export const collections = { people, places, businesses, quests };

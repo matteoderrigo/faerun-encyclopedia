@@ -1,0 +1,6 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+const entries = await getCollection("places");
+---
+<BaseLayout title="Atlante"><div class="page"><div class="eyebrow">GEOGRAFIA E LUOGHI</div><h1 class="page-title">Atlante</h1><p class="lead">Insediamenti, edifici e luoghi esplorati o di cui avete raccolto notizie.</p><div class="grid" style="margin-top:30px">{entries.map(p=><a class="card" href={`${import.meta.env.BASE_URL}atlante/${p.id}/`}><img src={p.data.image ?? "/images/atlas.jpg"} alt={p.data.title}/><div class="card-body"><span class="tag">{p.data.category ?? "LUOGO"}</span><h3>{p.data.title}</h3><p>{p.data.summary}</p></div></a>)}</div></div></BaseLayout>

@@ -1,0 +1,6 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+const entries=await getCollection("quests");
+---
+<BaseLayout title="Missioni"><div class="page"><div class="eyebrow">INCARICHI E OBIETTIVI</div><h1 class="page-title">Missioni</h1><p class="lead">Le richieste ricevute e gli obiettivi che gli avventurieri hanno deciso di seguire.</p><div class="list" style="margin-top:28px">{entries.map(q=><a class="list-row" href={`${import.meta.env.BASE_URL}missioni/${q.id}/`}><span><strong>{q.data.title}</strong><br/><small>{q.data.summary}</small></span><span class="tag">{q.data.status}</span></a>)}</div></div></BaseLayout>

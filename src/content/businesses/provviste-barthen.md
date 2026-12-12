@@ -5,7 +5,7 @@ owner: "Elmar Barthen"
 location: "Phandalin"
 summary: "Un piccolo avamposto commerciale che vende provviste e attrezzatura varia per gli avventurieri."
 order: 1
-image: "/images/armory.jpg"
+image: "/phandalin-encyclopedia/images/Luoghi/Emporio.png"
 soundtrack: ""
 ---
 

@@ -8,23 +8,6 @@ order: 1
 image: "/images/armory.jpg"
 soundtrack: ""
 ---
----
-title: "Le Provviste di Barthen"
-category: "Emporio"
-location: "Phandalin"
-owner: "Elmar Barthen"
-summary: "Un emporio che vende provviste, attrezzature e beni di uso quotidiano agli abitanti e ai viaggiatori di Phandalin."
-order: 2
----
-
----
-title: "Le Provviste di Barthen"
-category: "Emporio"
-location: "Phandalin"
-owner: "Elmar Barthen"
-summary: "Un emporio che vende provviste, attrezzature e beni di uso quotidiano agli abitanti e ai viaggiatori di Phandalin."
-order: 2
----
 
 ## Prodotti disponibili
 

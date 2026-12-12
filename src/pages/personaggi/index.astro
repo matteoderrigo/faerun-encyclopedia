@@ -67,18 +67,18 @@ const getImageSrc = (image) => {
 
 <style>
   .character-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
-    margin-top: 32px;
-    align-items: start;
-  }
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 32px;
+  align-items: stretch;
+}
 
   .character-card {
     display: flex;
     flex-direction: column;
     height: 100%;
-    min-height: 780px;
+    min-height: 600px;
     overflow: hidden;
     background: linear-gradient(145deg, #202830, #191f25);
     border: 1px solid var(--line);
@@ -125,12 +125,10 @@ const getImageSrc = (image) => {
   }
 
   .character-description {
-    color: #c1c7c7;
-    font: 14px/1.7 'Spectral', serif;
-    height: 100px;
-    overflow-y: auto;
-    margin: 0;
-  }
+  color: #c1c7c7;
+  font: 14px/1.7 'Spectral', serif;
+  margin: 0;
+}
 
   @media (max-width: 1000px) {
     .character-grid {

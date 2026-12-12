@@ -2,13 +2,14 @@
 const { title = "Enciclopedia di Phandalin", description = "Archivio degli avventurieri" } = Astro.props;
 const path = Astro.url.pathname;
 const nav = [
-  { href: "/", label: "Home", icon: "⌂" },
-  { href: "/atlante/", label: "Atlante", icon: "⌖" },
-  { href: "/personaggi/", label: "Personaggi", icon: "♙" },
-  { href: "/attivita/", label: "Attività e commerci", icon: "⚒" },
-  { href: "/missioni/", label: "Missioni", icon: "⚑" },
-  { href: "/diario/", label: "Diario", icon: "▤" },
-  { href: "/conoscenze/", label: "Conoscenze", icon: "✧" }
+const navItems = [
+  { href: import.meta.env.BASE_URL, label: "Home", icon: "⌂" },
+  { href: `${import.meta.env.BASE_URL}atlante/`, label: "Atlante", icon: "⌖" },
+  { href: `${import.meta.env.BASE_URL}personaggi/`, label: "Personaggi", icon: "♙" },
+  { href: `${import.meta.env.BASE_URL}attivita/`, label: "Attività e commerci", icon: "⚒" },
+  { href: `${import.meta.env.BASE_URL}missioni/`, label: "Missioni", icon: "⚑" },
+  { href: `${import.meta.env.BASE_URL}diario/`, label: "Diario", icon: "▤" },
+  { href: `${import.meta.env.BASE_URL}conoscenze/`, label: "Conoscenze", icon: "✧" }
 ];
 ---
 <!doctype html>

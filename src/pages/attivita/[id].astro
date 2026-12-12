@@ -52,13 +52,15 @@ const { Content } = await render(entry);
     margin: 25px 0 12px;
   }
 
-  .price-list table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 25px;
-    color: #e7e4dc;
-    font: 14px 'Spectral', serif;
-  }
+ .price-list table {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto 25px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: #e7e4dc;
+  font: 14px 'Spectral', serif;
+}
 
   .price-list th {
     color: var(--gold);

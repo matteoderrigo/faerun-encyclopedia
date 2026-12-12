@@ -5,9 +5,9 @@ role: "Commerciante"
 age: "??? anni"
 group: "Phandalin"
 groupOrder: 2
-order: 3
+order: 4
 summary: "Avventuriero a riposo, ex guerriero e araldo. Viva in una casa ai margini del frutteto di mele che gestisce"
-image: "/phandalin-encyclopedia/images/NPC/Darren.png"
+image: ""
 location: "Orco Barzotto"
 soundtrackLabel: "Tema di Toblen"
 soundtrack: "" 

@@ -1,7 +1,9 @@
 ---
 title: "Gundren Rockseeker"
 role: "Datore di lavoro"
-summary: "Nano che ha commissionato ai giocatori l'incarico di portare un carro di provviste e materiali da Neverwinter a Phandalin"
+race: "Nano"
+age: "142"
+summary: "Nano che vi ha commissionato l'incarico di portare un carro di provviste e materiali da Neverwinter a Phandalin"
 image: "/phandalin-encyclopedia/images/NPC/Gundren.png"
 location: "Locanda della Bestia, Neverwinter"
 soundtrackLabel: "Inserisci qui il titolo del tema musicale"

@@ -1,12 +1,12 @@
 ---
-title: "Qelline Alderleaf" 
+title: "??? Alderleaf" 
 race: "???"
 role: "Commerciante"
 age: "?? anni"
 group: "Phandalin"
 groupOrder: 2
 order: 6
-summary: "Semplice contadina di paese, si occupa della sua fattoria"
+summary: "Si occupa della sua fattoria in paese"
 image: ""
 location: "Orco Barzotto"
 soundtrackLabel: "Tema di Toblen"

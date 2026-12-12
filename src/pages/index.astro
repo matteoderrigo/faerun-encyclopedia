@@ -9,47 +9,31 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 >
   <div class="page">
     <div class="eyebrow">
-      ARCHIVIO DEGLI AVVENTURIERI · COSTA DELLA SPADA
+      REGISTRO DELLE AVVENTURE
     </div>
 
     <section class="hero">
       <div class="hero-image"></div>
 
       <div class="hero-copy">
-        <div class="eyebrow">LE CRONACHE DI</div>
-
-        <h1>Phandalin</h1>
+        <div class="eyebrow">LE CRONACHE DI PHANDALIN</div>
 
         <p>
           Tra le terre selvagge della Costa della Spada sorge
           un piccolo villaggio, crocevia di mercanti, viaggiatori
           e avventurieri. Dietro le sue strade polverose si
-          celano storie dimenticate, antichi segreti e nuove
+          celano storie dimenticate, antichi segreti, misteri e nuove
           opportunità.
-        </p>
-
-        <p>
-          Queste pagine raccolgono le testimonianze del viaggio:
-          gli incontri, i luoghi esplorati e le conoscenze
-          conquistate lungo il cammino.
         </p>
       </div>
     </section>
 
     <div class="home-divider"></div>
 
-    <div class="home-motto">
-      <p>
-        «Ogni viaggio lascia una traccia.<br />
-        Ogni scoperta merita di essere ricordata.»
-      </p>
-
-      <span>— Dalle Cronache degli Avventurieri</span>
-    </div>
 
     <div class="callout">
       Questo archivio contiene esclusivamente informazioni
-      rese note agli avventurieri. Ciò che ancora non conoscete
+      rese note ai giocatori. Tutto ciò che ancora non conoscete
       non è registrato qui.
     </div>
   </div>
@@ -69,12 +53,21 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     background: #202830;
   }
 
-  .hero-image {
-    position: absolute;
-    inset: 0;
-    background: #202830;
-  }
-
+.hero-image {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(16, 22, 27, 0.96) 0%,
+      rgba(16, 22, 27, 0.82) 48%,
+      rgba(16, 22, 27, 0.25) 100%
+    ),
+    url("/phandalin-encyclopedia/images/Sfondo.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
   .hero-copy {
     position: relative;
     z-index: 1;

@@ -1,12 +1,15 @@
 ---
 title: "Toblen Hillstone"
+race: "Umano"
+age: "48 anni"
 role: "Locandiere"
 group: "Phandalin"
-summary: "Il cordiale proprietario dell'Orco Barzotto, sempre curioso di conoscere le novità portate dai forestieri."
+order: 2
+summary: "Locandiere locale, proprietario dell'Orco Barzotto"
 image: "/images/toblen.jpg"
 location: "Orco Barzotto"
 soundtrackLabel: "Tema di Toblen"
-soundtrack: ""
+soundtrack: "https://open.spotify.com/embed/track/3myhAh1BYB8EkvzBlKGlCN?utm_source=generator&si=b2c3a5052dd341fc" 
 ---
 ## Chi è
 

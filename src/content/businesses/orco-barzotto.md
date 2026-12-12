@@ -3,7 +3,8 @@ title: "L'Orco Barzotto"
 category: "Locanda"
 owner: "Toblen Hillstone"
 location: "Phandalin"
-summary: "Una locanda accogliente e punto di ritrovo per viaggiatori e abitanti di Phandalin."
+summary: "Una locanda accogliente in cui è possibile mangiare e pernottare,
+          punto di ritrovo per viaggiatori e abitanti di Phandalin."
 image: "/images/tavern.jpg"
 soundtrack: ""
 ---

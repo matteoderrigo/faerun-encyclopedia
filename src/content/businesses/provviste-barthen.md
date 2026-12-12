@@ -28,10 +28,6 @@ order: 2
 
 ## Prodotti disponibili
 
-<div class="price-columns">
-
-<div>
-
 | Oggetto | Disponibilità | Costo | Peso |
 |---|---:|---:|---:|
 | Abaco | 3 | 2 mo | 1 kg |
@@ -55,13 +51,6 @@ order: 2
 | Corda di Canapa (15 m) | 4 | 1 mo | 5 kg |
 | Fiala | 2 | 1 mo | – |
 | Gavetta | 3 | 2 ma | 0,5 kg |
-
-</div>
-
-<div>
-
-| Oggetto | Disponibilità | Costo | Peso |
-|---|---:|---:|---:|
 | Giaciglio | 6 | 1 mo | 3,5 kg |
 | Lampada | 4 | 5 ma | 0,5 kg |
 | Manette | 2 | 2 mo | 3 kg |
@@ -81,11 +70,6 @@ order: 2
 | Torcia | 30 | 1 mr | 0,5 kg |
 | Vanga | 4 | 2 mo | 2,5 kg |
 | Zaino | 3 | 2 mo | 2,5 kg |
-
-</div>
-
-</div>
-
 ---
 
 *Tutto ciò che serve a un avventuriero per affrontare il mondo!*

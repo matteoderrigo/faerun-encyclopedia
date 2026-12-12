@@ -2,7 +2,6 @@
 const { title = "Enciclopedia di Phandalin", description = "Archivio degli avventurieri" } = Astro.props;
 const path = Astro.url.pathname;
 const nav = [
-const navItems = [
   { href: import.meta.env.BASE_URL, label: "Home", icon: "⌂" },
   { href: `${import.meta.env.BASE_URL}atlante/`, label: "Atlante", icon: "⌖" },
   { href: `${import.meta.env.BASE_URL}personaggi/`, label: "Personaggi", icon: "♙" },
@@ -24,7 +23,7 @@ const navItems = [
   <body>
     <div class="shell">
       <aside class="sidebar">
-        <a class="brand" href="/">
+        <a class="brand" href={import.meta.env.BASE_URL}>
           <span class="brand-mark">✦</span>
           <span><strong>PHANDALIN</strong><small>ENCICLOPEDIA</small></span>
         </a>

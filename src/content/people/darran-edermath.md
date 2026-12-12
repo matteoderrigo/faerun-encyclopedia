@@ -6,7 +6,7 @@ age: "??? anni"
 group: "Phandalin"
 groupOrder: 2
 order: 4
-summary: "Avventuriero a riposo, ex guerriero e araldo. Viva in una casa ai margini del frutteto di mele che gestisce"
+summary: "Avventuriero a riposo, ex guerriero e araldo. Vive in una casa ai margini del frutteto di mele che gestisce"
 image: ""
 location: "Orco Barzotto"
 soundtrackLabel: "Tema di Toblen"

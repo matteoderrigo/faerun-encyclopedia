@@ -62,11 +62,11 @@ const getImageSrc = (image) => {
         </header>
 
         <img
-          class="npc-image"
-          src={getImageSrc(p.data.image)}
-          alt={`Ritratto di ${p.data.title}`}
-          loading="lazy"
-        />
+        class="npc-image"
+        src={getImageSrc(p.data.image || "phandalyn-enciclopedia/images/NPC/Sconosciuto.png")}
+        alt={`Ritratto di ${p.data.title}`}
+        loading="lazy"
+      />
 
         <div class="npc-content">
           <p class="npc-description">{p.data.summary}</p>

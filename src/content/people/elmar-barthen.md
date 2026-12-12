@@ -1,7 +1,9 @@
 ---
 title: "Elmar Barthen"
 role: "Commerciante"
+age: 54 anni
 group: "Phandalin"
+order: 1
 summary: "Proprietario dell'avamposto commerciale 'Le Provviste di Barthen'.
           Vende equipaggiamento d'avventura e deve dei soldi al gruppo"
 image: "phandalin-encyclopedia/public/images/Barthen.png"

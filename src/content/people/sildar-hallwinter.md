@@ -4,6 +4,7 @@ role: "Scorta personale di Gundren"
 race: "Umano"
 age: "42 anni"
 group: "Neverwinter"
+groupOrder: 1
 order: 2
 summary: "Ex soldato e mercenario, si è offerto di scortare Gundren per il viaggio verso Phandalin"
 image: "/phandalin-encyclopedia/images/NPC/Sildar.png"

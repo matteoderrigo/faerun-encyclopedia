@@ -2,7 +2,7 @@
 title: "Gundren Rockseeker"
 role: "Amico e datore di lavoro"
 race: "Nano"
-age: "142 anni"
+age: "131 anni"
 group: "Neverwinter"
 summary: "Amico e conoscente di ognuno di voi, vi ha commissionato l'incarico di portare un carro di provviste e materiali da Neverwinter a Phandalin"
 image: "/phandalin-encyclopedia/images/NPC/Gundren.png"

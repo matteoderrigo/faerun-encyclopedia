@@ -1,21 +1,146 @@
 
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const entries = (await getCollection("characters"))
+  .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999));
+
+const getImageSrc = (image) => {
+  if (!image) return `${import.meta.env.BASE_URL}images/NPC/Sconosciuto.png`;
+
+  if (image.startsWith("http")) return image;
+
+  if (image.startsWith("/phandalin-encyclopedia/")) {
+    return image;
+  }
+
+  return `${import.meta.env.BASE_URL}${image.replace(/^\/+/, "")}`;
+};
 ---
 
 <BaseLayout title="Personaggi">
+
   <div class="page">
     <div class="eyebrow">GLI EROI DELLA CAMPAGNA</div>
-
     <h1 class="page-title">Personaggi</h1>
+    <p class="lead">
+      Gli avventurieri che hanno intrapreso il viaggio verso Phandalin.
+    </p>
 
-    <div class="characters-content"></div>
+    <div class="character-grid">
+      {entries.map((p) => (
+        <article class="character-card">
+
+          <header class="character-header">
+            <h2>{p.data.title}</h2>
+
+            <div class="character-details">
+              <span>{p.data.race ?? "Razza sconosciuta"}</span>
+              <span>{p.data.age ? p.data.age : "Età sconosciuta"}</span>
+            </div>
+          </header>
+
+          {p.data.image?.trim() ? (
+            <img
+              class="character-image"
+              src={getImageSrc(p.data.image)}
+              alt={`Ritratto di ${p.data.title}`}
+              loading="lazy"
+            />
+          ) : (
+            <div class="character-image character-image-empty"></div>
+          )}
+
+          <div class="character-content">
+            <p class="character-description">
+              {p.data.summary}
+            </p>
+          </div>
+
+        </article>
+      ))}
+    </div>
   </div>
+
 </BaseLayout>
 
 <style>
-  .characters-content {
-    min-height: 600px;
-    margin-top: 30px;
+  .character-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 32px;
+    align-items: start;
+  }
+
+  .character-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 780px;
+    overflow: hidden;
+    background: linear-gradient(145deg, #202830, #191f25);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  .character-header {
+    text-align: center;
+    padding: 20px 14px 16px;
+  }
+
+  .character-header h2 {
+    font: 600 25px 'Spectral', serif;
+    color: #f0eee7;
+    margin: 0 0 9px;
+  }
+
+  .character-details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: var(--gold2);
+    font-size: 12px;
+  }
+
+  .character-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1199 / 1312;
+    object-fit: contain;
+    background: #151b20;
+  }
+
+  .character-image-empty {
+    background: #151b20;
+  }
+
+  .character-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 18px;
+  }
+
+  .character-description {
+    color: #c1c7c7;
+    font: 14px/1.7 'Spectral', serif;
+    height: 100px;
+    overflow-y: auto;
+    margin: 0;
+  }
+
+  @media (max-width: 1000px) {
+    .character-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .character-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

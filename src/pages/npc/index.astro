@@ -21,7 +21,7 @@ const groups = [...new Set(
 });
 
 const getImageSrc = (image) => {
-  if (!image) return "";
+  if (!image) return `${import.meta.env.BASE_URL}images/NPC/Sconosciuto.png`;
 
   if (image.startsWith("http")) return image;
 

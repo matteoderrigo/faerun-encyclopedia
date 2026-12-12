@@ -1,7 +1,8 @@
 ---
 title: "Elmar Barthen"
+race: "Umano"
 role: "Commerciante"
-age: 54 anni
+age: "54 anni"
 group: "Phandalin"
 order: 1
 summary: "Proprietario dell'avamposto commerciale 'Le Provviste di Barthen'.

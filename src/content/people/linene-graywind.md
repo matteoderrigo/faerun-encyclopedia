@@ -6,11 +6,11 @@ age: "34 anni"
 group: "Phandalin"
 groupOrder: 2
 order: 5
-summary: "https://open.spotify.com/embed/track/0eSKFjwdh7uOJZ7me6YbaN?utm_source=generator&si=5221eb819a864090"
+summary: ""
 image: ""
 location: "Orco Barzotto"
 soundtrackLabel: "Tema di Toblen"
-soundtrack: "" 
+soundtrack: "https://open.spotify.com/embed/track/0eSKFjwdh7uOJZ7me6YbaN?utm_source=generator&si=5221eb819a864090" 
 ---
 ## Chi è
 

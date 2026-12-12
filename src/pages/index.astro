@@ -1,121 +1,259 @@
-
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+// DATI DELLA CAMPAGNA: MODIFICALI QUANDO VUOI
+const campaignTitle = "Viaggio a Phandalin";
+const campaignSubtitle = "Consegna pericolosa";
+
+// Breve riassunto dello stato attuale della campagna
+const campaignSummary = `
+Partiti da Neverwinter ormai 4 giorni fa, il gruppo si è diviso: Bardon, Geralt (che ha addomesticato un lupo di nome Nettolemo)
+e Gustav sono andati ad esplorare il nascondiglio dei goblin, seguendo le tracce che portavano alla caverna; mentre Illuminazione
+Cosmica ha ultimato la consegna del carro. Nella caverna, i tre sono riusciti a progredire: usando il trasformismo di Bardon,
+ora sanno che nella caverna ci sono 12 goblin, un vice-capo, un grande capo e tre lupi (che sono stati liberati). Illuminazione
+invece, una volta arrivato a Phandalin, ha ricevuto solo 15 mo a persona (e non 20 come preventivato), si è stabilito
+dall'Orco Barzotto ed ha chiesto informazioni sul Borgomastro.
+`;
+
+// Informazioni sulle sessioni
+const sessionsPlayed = 2;
+const nextSession = "Dom 20/12";
+const latestEvent = "Esplorazione della caverna ed arrivo a Phandalin";
 ---
 
 <BaseLayout
-  title="Le Cronache di Phandalin"
-  description="Un archivio delle vicende e delle scoperte degli avventurieri."
+  title={campaignTitle}
+  description="Il diario delle avventure degli eroi lungo la Costa della Spada."
 >
   <div class="page">
-    <div class="eyebrow">
-      REGISTRO DELLE AVVENTURE
-    </div>
 
-    <section class="hero">
-      <div class="hero-image"></div>
-
-      <div class="hero-copy">
-        <div class="eyebrow">LE CRONACHE DI PHANDALIN</div>
-
-        <p>
-          Tra le terre selvagge della Costa della Spada sorge
-          un piccolo villaggio, crocevia di mercanti, viaggiatori
-          e avventurieri. Dietro le sue strade polverose si
-          celano storie dimenticate, antichi segreti, misteri e nuove
-          opportunità.
-        </p>
-      </div>
+    <!-- IMMAGINE DI COPERTINA -->
+    <section class="home-cover">
+      <img
+        src={`${import.meta.env.BASE_URL}images/Sfondo.png`}
+        alt="Paesaggio delle avventure"
+      />
     </section>
 
-    <div class="home-divider"></div>
+    <!-- TITOLO -->
+    <header class="home-heading">
+      <div class="eyebrow">UNA CAMPAGNA DI DUNGEONS & DRAGONS</div>
 
+      <h1>{campaignTitle}</h1>
 
-    <div class="callout">
-      Questo archivio contiene esclusivamente informazioni
-      rese note ai giocatori. Tutto ciò che ancora non conoscete
-      non è registrato qui.
+      <p class="home-subtitle">{campaignSubtitle}</p>
+    </header>
+
+    <div class="ornament">
+      <span></span>
+      <span class="ornament-symbol">✦</span>
+      <span></span>
     </div>
+
+    <!-- STATO DELLA CAMPAGNA -->
+    <section class="campaign-section">
+      <div class="section-label">IL VIAGGIO FINORA</div>
+
+      <p class="campaign-summary">{campaignSummary}</p>
+    </section>
+
+    <!-- INFORMAZIONI -->
+    <section class="campaign-stats">
+
+      <div class="stat-card">
+        <span class="stat-icon">📖</span>
+        <span class="stat-label">SESSIONI GIOCATE</span>
+        <strong class="stat-value">{sessionsPlayed}</strong>
+        <span class="stat-description">Capitoli della nostra storia</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-icon">🗓</span>
+        <span class="stat-label">PROSSIMA SESSIONE</span>
+        <strong class="stat-value stat-date">{nextSession}</strong>
+        <span class="stat-description">Il prossimo capitolo ci attende</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-icon">⚔</span>
+        <span class="stat-label">ULTIMO EVENTO</span>
+        <strong class="stat-value stat-event">{latestEvent}</strong>
+        <span class="stat-description">Dove si è fermato il racconto</span>
+      </div>
+
+    </section>
+
+    <div class="home-footer">
+      «Le grandi avventure iniziano sempre con un primo passo.»
+    </div>
+
   </div>
 </BaseLayout>
 
 <style>
-  .hero {
-    position: relative;
-    min-height: 480px;
-    display: flex;
-    align-items: center;
-    padding: 55px;
-    margin-top: 25px;
+  /* COPERTINA */
+
+  .home-cover {
+    width: 100%;
+    height: 300px;
+    margin-top: 20px;
     overflow: hidden;
     border: 1px solid var(--line);
     border-radius: 14px;
-    background: #202830;
+    background: #151b20;
   }
 
-.hero-image {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(
-      90deg,
-      rgba(16, 22, 27, 0.96) 0%,
-      rgba(16, 22, 27, 0.82) 48%,
-      rgba(16, 22, 27, 0.25) 100%
-    ),
-    url("/phandalin-encyclopedia/images/Sfondo.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-  .hero-copy {
-    position: relative;
-    z-index: 1;
-    max-width: 600px;
-  }
-
-  .hero h1 {
-    color: #f0eee7;
-    font: 600 clamp(48px, 7vw, 76px) 'Spectral', serif;
-    line-height: 1.05;
-    margin: 15px 0 25px;
-  }
-
-  .hero-copy p {
-    color: #c1c7c7;
-    font: 17px/1.8 'Spectral', serif;
-    max-width: 540px;
-  }
-
-  .home-divider {
+  .home-cover img {
     width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* TITOLO */
+
+  .home-heading {
+    text-align: center;
+    margin: 40px auto 25px;
+  }
+
+  .home-heading h1 {
+    color: #f0eee7;
+    font: 600 clamp(30px, 5vw, 48px) 'Spectral', serif;
+    line-height: 1.2;
+    margin: 14px 0 8px;
+  }
+
+  .home-subtitle {
+    color: var(--gold);
+    font: italic 17px 'Spectral', serif;
+    letter-spacing: 1px;
+    margin: 0;
+  }
+
+  /* DECORAZIONE */
+
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    max-width: 350px;
+    margin: 35px auto 40px;
+  }
+
+  .ornament span:not(.ornament-symbol) {
+    flex: 1;
     height: 1px;
     background: var(--line);
-    margin: 45px 0;
   }
 
-  .home-motto {
+  .ornament-symbol {
+    color: var(--gold);
+    font-size: 15px;
+  }
+
+  /* RIASSUNTO */
+
+  .campaign-section {
+    max-width: 850px;
+    margin: 0 auto;
     text-align: center;
-    margin: 45px auto;
+    padding: 10px 20px 30px;
   }
 
-  .home-motto p {
-    color: #e7d3aa;
-    font: italic 25px/1.6 'Spectral', serif;
+  .section-label {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    margin-bottom: 20px;
   }
 
-  .home-motto span {
+  .campaign-summary {
+    color: #d0d2cf;
+    font: 17px/1.9 'Spectral', serif;
+    white-space: pre-line;
+  }
+
+  /* RIQUADRI INFORMATIVI */
+
+  .campaign-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 35px;
+  }
+
+  .stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 190px;
+    padding: 25px 18px;
+    text-align: center;
+    background: linear-gradient(145deg, #202830, #191f25);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  .stat-icon {
+    font-size: 25px;
+    margin-bottom: 14px;
+  }
+
+  .stat-label {
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    margin-bottom: 12px;
+  }
+
+  .stat-value {
+    color: #f0eee7;
+    font: 600 32px 'Spectral', serif;
+  }
+
+  .stat-date,
+  .stat-event {
+    font-size: 20px;
+  }
+
+  .stat-description {
     color: var(--muted);
     font: 12px 'Spectral', serif;
+    margin-top: 10px;
   }
 
-  @media (max-width: 650px) {
-    .hero {
-      min-height: 400px;
-      padding: 30px;
+  /* FRASE FINALE */
+
+  .home-footer {
+    color: #e7d3aa;
+    font: italic 16px 'Spectral', serif;
+    text-align: center;
+    margin: 55px 0 20px;
+    opacity: 0.85;
+  }
+
+  /* RESPONSIVE */
+
+  @media (max-width: 750px) {
+    .home-cover {
+      height: 220px;
     }
 
-    .hero-copy p {
+    .campaign-stats {
+      grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+      min-height: 150px;
+    }
+
+    .campaign-summary {
       font-size: 15px;
     }
   }

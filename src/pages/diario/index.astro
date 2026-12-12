@@ -13,6 +13,16 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       Tutte le notizie e le informazioni che avete ottenuto durante l'avventura
     </p>
 
+    <section class="diary-section">
+
+       <h2 class="diary-section-title">Gundren e Sildar</h2>
+
+        <p>
+        Il nano e l'umano sono partiti prima di voi per Phandalin, ma non sono mai arrivati a destinazione.
+        I goblin li hanno rapiti come era stato ordinato
+        </p>
+    </section>
+
     <div class="diary-content">
       <h2>Gundren e Sildar</h2>
 
@@ -55,4 +65,17 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   .diary-content p {
     margin-bottom: 18px;
   }
+
+  .diary-section {
+  margin-top: 42px;
+}
+
+.diary-section-title {
+  font: 600 30px 'Spectral', serif;
+  color: var(--gold);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  margin-bottom: 22px;
+}
+  
 </style>

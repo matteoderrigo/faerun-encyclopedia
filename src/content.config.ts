@@ -1,3 +1,4 @@
+
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 
@@ -21,6 +22,16 @@ const people = defineCollection({
     order: z.number().optional(),
     soundtrackLabel: z.string().optional(),
     location: z.string().optional()
+  })
+});
+
+const characters = defineCollection({
+  loader: glob({ base: "./src/content/characters", pattern: "**/*.md" }),
+  schema: z.object({
+    ...common,
+    race: z.string().optional(),
+    age: z.string().optional(),
+    order: z.number().optional()
   })
 });
 
@@ -60,4 +71,4 @@ const quests = defineCollection({
   })
 });
 
-export const collections = { people, places, businesses, quests };
+export const collections = { people, characters, places, businesses, quests };

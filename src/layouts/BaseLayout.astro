@@ -1,14 +1,17 @@
 ---
 const { title = "Enciclopedia di Phandalin", description = "Archivio degli avventurieri" } = Astro.props;
 const path = Astro.url.pathname;
+const base = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
 const nav = [
-  { href: import.meta.env.BASE_URL, label: "Home", icon: "⌂" },
-  { href: `${import.meta.env.BASE_URL}atlante/`, label: "Atlante", icon: "⌖" },
-  { href: `${import.meta.env.BASE_URL}personaggi/`, label: "Personaggi", icon: "♙" },
-  { href: `${import.meta.env.BASE_URL}attivita/`, label: "Attività e commerci", icon: "⚒" },
-  { href: `${import.meta.env.BASE_URL}missioni/`, label: "Missioni", icon: "⚑" },
-  { href: `${import.meta.env.BASE_URL}diario/`, label: "Diario", icon: "▤" },
-  { href: `${import.meta.env.BASE_URL}conoscenze/`, label: "Conoscenze", icon: "✧" }
+  { href: base, label: "Home", icon: "⌂" },
+  { href: `${base}atlante/`, label: "Atlante", icon: "⌖" },
+  { href: `${base}/personaggi/`, label: "Personaggi", icon: "♙" },
+  { href: `${base}/attivita/`, label: "Attività e commerci", icon: "⚒" },
+  { href: `${base}/missioni/`, label: "Missioni", icon: "⚑" },
+  { href: `${base}/diario/`, label: "Diario", icon: "▤" },
+  { href: `${base}/conoscenze/`, label: "Conoscenze", icon: "✧" }
 ];
 ---
 <!doctype html>
@@ -23,7 +26,7 @@ const nav = [
   <body>
     <div class="shell">
       <aside class="sidebar">
-        <a class="brand" href={import.meta.env.BASE_URL}>
+        <a class="brand" href={base}>
           <span class="brand-mark">✦</span>
           <span><strong>PHANDALIN</strong><small>ENCICLOPEDIA</small></span>
         </a>

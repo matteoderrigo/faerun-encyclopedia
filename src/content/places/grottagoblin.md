@@ -1,7 +1,7 @@
 ---
 title: "Nascondiglio dei Goblin"
-category: "Insediamento"
+category: "Sistema di caverne"
 region: "Costa della Spada"
-summary: "Un piccolo insediamento di frontiera sorto sulle rovine di una città più antica."
+summary: ""
 image: "/phandalin-encyclopedia/images/Mappe/grottagoblin.png"
 ---

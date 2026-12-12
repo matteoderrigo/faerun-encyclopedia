@@ -33,27 +33,6 @@ const { Content } = await render(entry);
   </div>
 </BaseLayout>
 
-/* Tabelle affiancate */
-.price-list :global(.price-columns) {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  align-items: start;
-}
-
-.price-list :global(.price-columns table) {
-  width: 100%;
-  margin: 0 0 25px;
-  table-layout: auto;
-}
-
-/* Schermi piccoli: tabelle una sotto l'altra */
-@media (max-width: 900px) {
-  .price-list :global(.price-columns) {
-    grid-template-columns: 1fr;
-  }
-}
-
 <style>
 .price-list {
   margin-top: 30px;

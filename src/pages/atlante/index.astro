@@ -24,6 +24,16 @@ const { Content: NordContent } = nord
   ? await render(nord)
   : { Content: null };
 
+// ANAUROCH
+
+const anauroch = atlasContent.find(
+  (entry) => entry.id === "regioni/anauroch"
+);
+
+const { Content: AnaurochContent } = anauroch
+  ? await render(anauroch)
+  : { Content: null };
+
 // ELENCO DELLE REGIONI
 
 const regions = [

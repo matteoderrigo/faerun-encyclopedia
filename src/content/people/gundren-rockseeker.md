@@ -7,7 +7,7 @@ group: "Neverwinter"
 groupOrder: 1
 order: 1
 summary: "Amico e conoscente di ognuno di voi, vi ha commissionato l'incarico di portare un carro di provviste e materiali da Neverwinter a Phandalin"
-image: "/phandalin-encyclopedia/images/NPC/Gundren.png"
+image: "/faerun-encyclopedia/images/NPC/Gundren.png"
 location: "Locanda della Bestia, Neverwinter"
 # Per Spotify: incolla l'URL embed, non il normale link del brano.
 # Esempio: https://open.spotify.com/embed/track/ID_DEL_BRANO

@@ -7,7 +7,7 @@ group: "Phandalin"
 groupOrder: 2
 order: 2
 summary: "Locandiere locale, proprietario dell'Orco Barzotto"
-image: "/phandalin-encyclopedia/images/NPC/Toblen.png"
+image: "/faerun-encyclopedia/images/NPC/Toblen.png"
 location: "Orco Barzotto"
 soundtrackLabel: "Tema di Toblen"
 soundtrack: "https://open.spotify.com/embed/track/3myhAh1BYB8EkvzBlKGlCN?utm_source=generator&si=b2c3a5052dd341fc" 

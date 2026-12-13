@@ -1,6 +1,6 @@
 
 ---
-const { title = "Enciclopedia di Phandalin", description = "Archivio degli avventurieri" } = Astro.props;
+const { title = "Enciclopedia di Faerûn", description = "Archivio degli avventurieri" } = Astro.props;
 
 const path = Astro.url.pathname.replace(import.meta.env.BASE_URL, "/");
 
@@ -9,15 +9,46 @@ const base = import.meta.env.BASE_URL.endsWith("/")
   : `${import.meta.env.BASE_URL}/`;
 
 const nav = [
-  { href: base, label: "Home", icon: "⌂" },
-  { href: `${base}atlante/`, label: "Atlante", icon: "⌖" },
-  { href: `${base}npc/`, label: "NPC", icon: "♙" },
-  { href: `${base}attivita/`, label: "Attività e commerci", icon: "⚒" },
-  { href: `${base}missioni/`, label: "Missioni", icon: "⚑" },
-  { href: `${base}diario/`, label: "Diario", icon: "▤" },
-  { href: `${base}personaggi/`, label: "Personaggi", icon: "✧" }
+  {
+    href: base,
+    label: "Home",
+    icon: "⌂"
+  },
+  {
+    section: "IL MONDO",
+    items: [
+      { href: `${base}atlante/`, label: "Atlante", icon: "⌖" },
+      { href: `${base}storia/`, label: "Storia", icon: "▤" }
+    ]
+  },
+  {
+    section: "NPC",
+    items: [
+      { href: `${base}personaggi/`, label: "Personaggi", icon: "✧" },
+      { href: `${base}attivita/`, label: "Attività e commerci", icon: "⚒" }
+    ]
+  },
+  {
+    section: "COMPENDIO",
+    items: [
+      { href: `${base}missioni/`, label: "Missioni", icon: "⚑" },
+      { href: `${base}diario/`, label: "Diario", icon: "▤" },
+      { href: `${base}giocatori/`, label: "Giocatori", icon: "♙" }
+    ]
+  },
+  {
+    href: `${base}info/`,
+    label: "Info",
+    icon: "ⓘ"
+  }
 ];
----
+
+const isActive = (href) => {
+  const pagePath = href.replace(import.meta.env.BASE_URL, "/");
+
+  return path === pagePath ||
+    (href !== base && path.startsWith(pagePath));
+};---
 
 <!doctype html>
 <html lang="it">
@@ -26,7 +57,7 @@ const nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#756451" />
-    <title>{title} · Enciclopedia di Phandalin</title>
+    <title>{title} · Enciclopedia di Faerûn</title>
   </head>
 
   <body>
@@ -36,31 +67,46 @@ const nav = [
         <a class="brand" href={base}>
           <span class="brand-mark">✦</span>
           <span>
-            <strong>PHANDALIN</strong>
+            <strong>FAERÛN</strong>
             <small>ENCICLOPEDIA</small>
           </span>
         </a>
 
         <div class="side-label">ARCHIVIO</div>
 
-        <nav>
-          {nav.map((item) => (
-            <a
-              class:list={[
-                "nav-link",
-                path === item.href.replace(import.meta.env.BASE_URL, "/") ||
-                (item.href !== base && path.startsWith(item.href.replace(import.meta.env.BASE_URL, "/")))
-                  ? "active"
-                  : ""
-              ]}
-              href={item.href}
-            >
-              <span class="nav-icon">{item.icon}</span>
-              {item.label}
-            </a>
-          ))}
-        </nav>
+       <nav>
+  {nav.map((group) => (
+    group.items ? (
+      <div class="nav-group">
+        <div class="nav-group-label">{group.section}</div>
 
+        {group.items.map((item) => (
+          <a
+            class:list={[
+              "nav-link",
+              isActive(item.href) ? "active" : ""
+            ]}
+            href={item.href}
+          >
+            <span class="nav-icon">{item.icon}</span>
+            {item.label}
+          </a>
+        ))}
+      </div>
+    ) : (
+      <a
+        class:list={[
+          "nav-link",
+          isActive(group.href) ? "active" : ""
+        ]}
+        href={group.href}
+      >
+        <span class="nav-icon">{group.icon}</span>
+        {group.label}
+      </a>
+    )
+  ))}
+</nav>
         <div class="side-footer">Un mondo in continua scoperta</div>
       </aside>
 
@@ -75,7 +121,7 @@ const nav = [
         <slot />
 
         <footer class="footer">
-          <span>ENCICLOPEDIA DI PHANDALIN</span>
+          <span>ENCICLOPEDIA DI FAERÛN</span>
           <span>Le pagine raccolgono ciò che gli avventurieri conoscono.</span>
         </footer>
       </main>
@@ -228,6 +274,20 @@ select {
 .sidebar nav {
   display: grid;
   gap: 5px;
+}
+
+.nav-group {
+  display: grid;
+  gap: 5px;
+}
+
+.nav-group-label {
+  padding: 0 12px;
+  margin: 18px 0 5px;
+  color: #C7B69A;
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 700;
 }
 
 .nav-link {
@@ -693,19 +753,32 @@ select {
   }
 
   .sidebar nav {
-    display: flex;
-    overflow-x: auto;
-  }
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  overflow-x: auto;
+}
+
+.nav-group {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  gap: 5px;
+}
+
+.nav-group-label {
+  margin: 4px 8px;
+  font-size: 8px;
+}
 
   .nav-link {
     white-space: nowrap;
     padding: 9px;
   }
 
-  .side-footer,
-  .side-label {
-    display: none;
-  }
+  .side-footer {
+  display: none;
+}
 
   .main {
     margin: 0;

@@ -58,26 +58,27 @@ const latestEvent = "Esplorazione della caverna ed arrivo a Phandalin";
 <section class="campaign-stats">
 
   <div class="stat-item">
-    <span class="stat-label">SESSIONI GIOCATE</span>
-    <strong class="stat-value">{sessionsPlayed.toString().padStart(2, "0")}</strong>
-    <span class="stat-description">Capitoli della storia</span>
+    <div class="stat-medallion">
+      <div class="stat-medallion-inner">
+        <strong>{sessionsPlayed.toString().padStart(2, "0")}</strong>
+        <span>SESSIONI</span>
+      </div>
+    </div>
+    <span class="stat-description">Giocate</span>
   </div>
 
   <div class="stat-item">
-    <span class="stat-label">PROSSIMA SESSIONE</span>
-    <strong class="stat-value stat-date">{nextSession}</strong>
-    <span class="stat-description">Il prossimo capitolo vi attende</span>
-  </div>
-
-  <div class="stat-item">
-    <span class="stat-label">ULTIMO EVENTO</span>
-    <strong class="stat-value stat-event">{latestEvent}</strong>
-    <span class="stat-description">Dove si è fermato il racconto</span>
+    <div class="stat-medallion">
+      <div class="stat-medallion-inner">
+        <strong>20/12</strong>
+        <span>DOMENICA</span>
+      </div>
+    </div>
+    <span class="stat-description">Prossima sessione</span>
   </div>
 
 </section>
-
-    <div class="home-footer">
+<div class="home-footer">
       Tutto ciò che sapete sulla campagna è racchiuso qui.
     </div>
 
@@ -199,66 +200,64 @@ const latestEvent = "Esplorazione della caverna ed arrivo a Phandalin";
 
   /* INFORMAZIONI CAMPAGNA */
 
+  /* MEDAGLIONI INFORMATIVI */
+
 .campaign-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: 25px;
-  padding: 22px 0;
-  border-top: 1px solid rgba(185, 167, 131, 0.45);
-  border-bottom: 1px solid rgba(185, 167, 131, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 90px;
+  margin-top: 35px;
+  padding: 20px 0;
 }
 
 .stat-item {
-  display: grid;
-  grid-template-rows: 28px minmax(55px, auto) auto;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-items: center;
-  text-align: center;
-  padding: 0 20px;
-  min-width: 0;
+  gap: 10px;
 }
 
-.stat-item:first-child {
-  padding-left: 0;
-}
-
-.stat-item:not(:last-child) {
-  border-right: 1px solid rgba(185, 167, 131, 0.35);
-}
-
-.stat-label {
-  color: var(--gold);
-  font: 700 10px 'Spectral', serif;
-  letter-spacing: 2px;
+.stat-medallion {
+  width: 100px;
+  height: 100px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
+  box-shadow:
+    0 0 0 4px rgba(199, 166, 106, 0.08),
+    inset 0 0 12px rgba(199, 166, 106, 0.08);
 }
 
-.stat-value {
-  color: #e5d2af;
-  font: 600 22px 'Spectral', serif;
-  line-height: 1.25;
+.stat-medallion-inner {
+  width: 86px;
+  height: 86px;
+  border: 1px solid rgba(185, 167, 131, 0.5);
+  border-radius: 50%;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  text-align: center;
+  gap: 2px;
+}
+
+.stat-medallion-inner strong {
+  color: #E5C98F;
+  font: 600 26px 'Spectral', serif;
+}
+
+.stat-medallion-inner span {
+  color: #D8C9AD;
+  font: 9px 'Spectral', serif;
+  letter-spacing: 1.5px;
 }
 
 .stat-description {
   color: var(--text-muted);
-  font: 12px 'Spectral', serif;
-  margin-top: 0;
-  text-align: center;
+  font: 13px 'Spectral', serif;
 }
-
-  .stat-event {
-  max-width: 100%;
-  overflow-wrap: anywhere;
-  text-wrap: balance;
-}
-
 
 
   /* FRASE FINALE */
@@ -279,25 +278,16 @@ const latestEvent = "Esplorazione della caverna ed arrivo a Phandalin";
     }
 
     .campaign-stats {
-      grid-template-columns: 1fr;
-      gap: 20px;
+      gap: 45px;
     }
 
-    .stat-item {
-      grid-template-rows: 28px 45px auto;
-      padding: 0 0 18px;
-      border-right: none;
-      border-bottom: 1px solid rgba(185, 167, 131, 0.25);
+    .stat-medallion {
+  width: 90px;
+  height: 90px;
 }
 
-    .stat-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
+.stat-medallion-inner {
+  width: 76px;
+  height: 76px;
 }
-
-
-    .campaign-summary {
-      font-size: 15px;
-    }
-  }
 </style>

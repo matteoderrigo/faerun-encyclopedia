@@ -24,7 +24,7 @@ const nav = [
   {
     section: "NPC",
     items: [
-      { href: `${base}personaggi/`, label: "Personaggi", icon: "✧" },
+      { href: `${base}npc/`, label: "Personaggi", icon: "✧" },
       { href: `${base}attivita/`, label: "Attività e commerci", icon: "⚒" }
     ]
   },
@@ -33,7 +33,7 @@ const nav = [
     items: [
       { href: `${base}missioni/`, label: "Missioni", icon: "⚑" },
       { href: `${base}diario/`, label: "Diario", icon: "▤" },
-      { href: `${base}giocatori/`, label: "Giocatori", icon: "♙" }
+      { href: `${base}personaggi/`, label: "Giocatori", icon: "♙" }
     ]
   },
   {
@@ -71,8 +71,6 @@ const isActive = (href) => {
             <small>ENCICLOPEDIA</small>
           </span>
         </a>
-
-        <div class="side-label">ARCHIVIO</div>
 
        <nav>
   {nav.map((group) => (
@@ -298,7 +296,7 @@ select {
   padding: 11px 12px;
   border-radius: 8px;
   color: #E0D4C1;
-  font-size: 13px;
+  font-size: 14px;
   display: flex;
   align-items: center;
   gap: 12px;

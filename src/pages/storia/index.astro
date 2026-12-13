@@ -1,0 +1,184 @@
+
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Storia"
+  description="Cronache ed eventi della storia di Faerûn"
+>
+  <div class="page">
+
+    <div class="eyebrow">IL MONDO · CRONOLOGIA</div>
+    <h1 class="page-title">La storia di Faerûn</h1>
+    <p class="lead">
+      Le ere, le civiltà e gli eventi che hanno plasmato il continente.
+      Un viaggio attraverso il passato del mondo, dalle sue origini
+      fino agli avvenimenti più recenti.
+    </p>
+
+    <div class="history-intro">
+      <span class="history-symbol">✦</span>
+      <p>
+        La storia di Faerûn attraversa millenni di guerre, imperi,
+        scoperte e cataclismi. Questa sezione raccoglie gli eventi
+        più significativi e ne ricostruisce la successione nel tempo.
+      </p>
+    </div>
+
+    <div class="section-head">
+      <h2>Le grandi ere</h2>
+    </div>
+
+    <div class="eras">
+
+      <article class="era">
+        <span class="era-number">I</span>
+        <div>
+          <span class="era-label">LE ORIGINI</span>
+          <h3>Le prime ere</h3>
+          <p>
+            Le origini del mondo e la nascita delle prime civiltà.
+            Un periodo remoto, avvolto da miti e racconti antichi.
+          </p>
+        </div>
+      </article>
+
+      <article class="era">
+        <span class="era-number">II</span>
+        <div>
+          <span class="era-label">LE CIVILTÀ ANTICHE</span>
+          <h3>L'ascesa degli imperi</h3>
+          <p>
+            La nascita e lo sviluppo delle grandi civiltà che
+            hanno lasciato un'impronta duratura nella storia di Faerûn.
+          </p>
+        </div>
+      </article>
+
+      <article class="era">
+        <span class="era-number">III</span>
+        <div>
+          <span class="era-label">L'ETÀ DEI REGNI</span>
+          <h3>Guerre e fondazioni</h3>
+          <p>
+            La formazione dei regni, le rivalità tra le potenze
+            e gli eventi che hanno ridisegnato il continente.
+          </p>
+        </div>
+      </article>
+
+      <article class="era">
+        <span class="era-number">IV</span>
+        <div>
+          <span class="era-label">L'ETÀ RECENTE</span>
+          <h3>Il mondo conosciuto</h3>
+          <p>
+            Gli avvenimenti più vicini al presente e le condizioni
+            politiche, sociali e magiche del mondo attuale.
+          </p>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="history-note">
+      <strong>Una storia ancora da raccontare</strong>
+      <p>
+        Questa cronologia verrà ampliata nel tempo, aggiungendo
+        eventi, personaggi e approfondimenti legati alle diverse
+        ambientazioni e campagne.
+      </p>
+    </div>
+
+  </div>
+</BaseLayout>
+
+<style>
+.history-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 22px;
+  margin-top: 35px;
+  background: rgba(242, 235, 217, 0.06);
+  border: 1px solid rgba(199, 166, 106, 0.3);
+  border-radius: 10px;
+}
+
+.history-symbol {
+  color: var(--gold-light);
+  font-size: 24px;
+}
+
+.history-intro p {
+  margin: 0;
+  color: #E5D9C5;
+  font: 15px/1.8 'Spectral', serif;
+}
+
+.eras {
+  display: grid;
+  gap: 0;
+  margin-top: 15px;
+}
+
+.era {
+  display: grid;
+  grid-template-columns: 55px 1fr;
+  gap: 20px;
+  padding: 25px 10px;
+  border-bottom: 1px solid rgba(199, 166, 106, 0.25);
+}
+
+.era-number {
+  color: var(--gold);
+  font: 500 30px 'Spectral', serif;
+}
+
+.era-label {
+  color: var(--gold-light);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.era h3 {
+  color: #F0E5D0;
+  font: 500 23px 'Spectral', serif;
+  margin: 5px 0 7px;
+}
+
+.era p {
+  color: #D8C9AD;
+  font: 14px/1.7 'Spectral', serif;
+  margin: 0;
+  max-width: 700px;
+}
+
+.history-note {
+  margin-top: 35px;
+  padding: 20px 22px;
+  border-left: 2px solid var(--gold);
+  background: rgba(242, 235, 217, 0.05);
+}
+
+.history-note strong {
+  color: var(--gold-light);
+  font: 600 17px 'Spectral', serif;
+}
+
+.history-note p {
+  color: #D8C9AD;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 8px 0 0;
+}
+
+@media (max-width: 560px) {
+  .era {
+    grid-template-columns: 35px 1fr;
+    gap: 12px;
+  }
+}
+</style>

@@ -29,25 +29,12 @@ const getImageSrc = (image) => {
     </p>
 
     <section class="world-map">
-      <div class="map-heading">
-        <div>
-          <span class="map-category">ATLANTE GENERALE</span>
-          <h2>Faerûn</h2>
-        </div>
-      </div>
-
-      <div class="world-map-image">
-        <img
-          src={"/phandalin-encyclopedia/images/Mappe/mappafaerun.jpg"}
-          alt="Mappa geografica del continente di Faerûn"
-          fetchpriority="high"
-        />
-      </div>
-
-      <div class="map-caption">
-        Mappa generale del continente
-      </div>
-    </section>
+  <img
+    src="/phandalin-encyclopedia/images/Mappe/mappafaerun.jpg"
+    alt="Mappa geografica del continente di Faerûn"
+    fetchpriority="high"
+  />
+</section>
 
     <section class="places-section">
       <div class="section-heading">
@@ -89,57 +76,44 @@ const getImageSrc = (image) => {
 </BaseLayout>
 
 <style>
-  .world-map {
-    margin-top: 32px;
-    padding: 22px;
-    background: linear-gradient(145deg, #202830, #191f25);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-  }
+  /* MAPPA DI FAERÛN */
 
-  .map-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 18px;
-  }
+.world-map {
+  position: relative;
+  width: 100%;
+  margin-top: 5px;
+  padding: 9px;
+  box-sizing: border-box;
+  overflow: hidden;
 
-  .map-heading h2 {
-    color: #f0eee7;
-    font: 600 30px 'Spectral', serif;
-    margin: 4px 0 0;
-  }
+  background: linear-gradient(
+    135deg,
+    #59452e,
+    #30271f 45%,
+    #493a2b
+  );
 
-  .map-category {
-    color: var(--gold);
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1.8px;
-    text-transform: uppercase;
-  }
+  border: 2px solid #9a8055;
+  border-radius: 4px;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    inset 0 0 12px rgba(0, 0, 0, 0.4);
+}
 
-  .world-map-image {
-    width: 100%;
-    overflow: hidden;
-    border-radius: 8px;
-    background: #151b20;
-    border: 1px solid var(--line);
-  }
+.world-map::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(199, 166, 106, 0.55);
+  pointer-events: none;
+  z-index: 1;
+}
 
-  .world-map-image img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  .map-caption {
-    margin-top: 12px;
-    color: #bfae90;
-    font-size: 11px;
-    text-align: right;
-    letter-spacing: 0.5px;
-  }
-
+.world-map img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
   .places-section {
     margin-top: 48px;
   }

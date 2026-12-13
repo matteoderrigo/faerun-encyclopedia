@@ -28,13 +28,51 @@ const getImageSrc = (image) => {
       Esplora le terre di Faerûn e scopri i luoghi di cui avete raccolto notizie.
     </p>
 
-    <section class="world-map">
-  <img
-    src="/faerun-encyclopedia/images/Mappe/mappafaerun.jpg"
-    alt="Mappa geografica del continente di Faerûn"
-    fetchpriority="high"
-  />
-</section>
+    <link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+    
+<section class="world-map">
+  <div id="faerun-map"></div>
+    </section>
+
+    <script
+  is:inline
+  src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+></script>
+
+<script is:inline>
+  document.addEventListener("DOMContentLoaded", () => {
+    const bounds = [
+      [0, 0],
+      [6600, 10200]
+    ];
+
+    const map = L.map("faerun-map", {
+      crs: L.CRS.Simple,
+      zoomControl: true,
+      attributionControl: false,
+      scrollWheelZoom: true,
+      minZoom: -5,
+      maxZoom: 5
+    });
+
+    L.imageOverlay(
+      "/faerun-encyclopedia/images/Mappe/mappafaerun.jpg",
+      bounds
+    ).addTo(map);
+
+    map.fitBounds(bounds);
+
+    const initialZoom = map.getZoom();
+
+    map.setMinZoom(initialZoom);
+    map.setMaxZoom(initialZoom + 4);
+    map.setMaxBounds(bounds);
+    map.setMaxBoundsViscosity(0.8);
+  });
+</script>
 
     <section class="places-section">
       <div class="section-heading">
@@ -109,10 +147,19 @@ const getImageSrc = (image) => {
   z-index: 1;
 }
 
-.world-map img {
+#faerun-map {
   width: 100%;
-  height: auto;
-  display: block;
+  height: 100%;
+  background: #151b20;
+}
+
+.world-map {
+  cursor: grab;
+  aspect-ratio: 10200 / 6600;
+}
+
+.world-map:active {
+  cursor: grabbing;
 }
   .places-section {
     margin-top: 48px;

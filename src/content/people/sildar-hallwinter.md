@@ -7,7 +7,7 @@ group: "Neverwinter"
 groupOrder: 1
 order: 2
 summary: "Ex soldato e mercenario, si è offerto di scortare Gundren per il viaggio verso Phandalin"
-image: "/phandalin-encyclopedia/images/NPC/Sildar.png"
+image: "/faerun-encyclopedia/images/NPC/Sildar.png"
 location: "Locanda della Bestia, Neverwinter"
 # Per Spotify: incolla l'URL embed, non il normale link del brano.
 # Esempio: https://open.spotify.com/embed/track/ID_DEL_BRANO

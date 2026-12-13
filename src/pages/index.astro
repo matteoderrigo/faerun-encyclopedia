@@ -87,37 +87,58 @@ const latestEvent = "Esplorazione della caverna ed arrivo a Phandalin";
 
 <style>
   /* COPERTINA */
-
   .home-cover {
-    width: 100%;
-    height: 300px;
-    margin-top: 20px;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: #151b20;
-  }
+  position: relative;
+  width: 100%;
+  height: 300px;
+  margin-top: 20px;
+  padding: 9px;
+  box-sizing: border-box;
+  overflow: hidden;
 
-  .home-cover img {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-    object-position: center;
-  }
+  background: linear-gradient(
+    135deg,
+    #59452e,
+    #30271f 45%,
+    #493a2b
+  );
+
+  border: 2px solid #9a8055;
+  border-radius: 4px;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    inset 0 0 12px rgba(0, 0, 0, 0.4);
+}
+
+.home-cover::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(199, 166, 106, 0.55);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.home-cover img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
 
   /* TITOLO */
 
   .home-heading {
     text-align: center;
-    margin: 40px auto 25px;
+    margin: 24px auto 18px;
   }
 
   .home-heading h1 {
     color: #f0eee7;
     font: 600 clamp(30px, 5vw, 48px) 'Spectral', serif;
-    line-height: 1.2;
-    margin: 14px 0 8px;
+    line-height: 1.15;
+    margin: 6px 0 2px;
   }
 
   .home-subtitle {
@@ -135,7 +156,7 @@ const latestEvent = "Esplorazione della caverna ed arrivo a Phandalin";
     justify-content: center;
     gap: 15px;
     max-width: 350px;
-    margin: 35px auto 40px;
+    margin: 22px auto 30px;
   }
 
   .ornament span:not(.ornament-symbol) {

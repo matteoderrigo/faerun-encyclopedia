@@ -1,9 +1,18 @@
 
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
 
 const entries = await getCollection("places");
+const atlasContent = await getCollection("atlas");
+
+const introduction = atlasContent.find(
+  (entry) => entry.id === "introduzione"
+);
+
+const { Content: IntroductionContent } = introduction
+  ? await render(introduction)
+  : { Content: null };
 
 const getImageSrc = (image) => {
   if (!image?.trim()) return "";
@@ -29,55 +38,61 @@ const getImageSrc = (image) => {
     </p>
 
     <link
-  rel="stylesheet"
-  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-/>
-    
-<section class="world-map">
-  <div id="faerun-map"></div>
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+
+    <section class="world-map">
+      <div id="faerun-map"></div>
     </section>
 
     <script
-  is:inline
-  src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-></script>
+      is:inline
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    ></script>
 
-<script is:inline>
-  document.addEventListener("DOMContentLoaded", () => {
-  const bounds = [
-    [0, 0],
-    [6600, 10200]
-  ];
+    <script is:inline>
+      document.addEventListener("DOMContentLoaded", () => {
+        const bounds = [
+          [0, 0],
+          [6600, 10200]
+        ];
 
-  const map = L.map("faerun-map", {
-    crs: L.CRS.Simple,
-    zoomControl: true,
-    attributionControl: false,
-    scrollWheelZoom: true,
-    zoomSnap: 0.01,
-    zoomDelta: 0.5,
-    minZoom: -5,
-    maxZoom: 5
-  });
+        const map = L.map("faerun-map", {
+          crs: L.CRS.Simple,
+          zoomControl: true,
+          attributionControl: false,
+          scrollWheelZoom: true,
+          zoomSnap: 0.01,
+          zoomDelta: 0.5,
+          minZoom: -5,
+          maxZoom: 5
+        });
 
-  L.imageOverlay(
-    "/faerun-encyclopedia/images/Mappe/mappafaerun.jpg",
-    bounds
-  ).addTo(map);
+        L.imageOverlay(
+          "/faerun-encyclopedia/images/Mappe/mappafaerun.jpg",
+          bounds
+        ).addTo(map);
 
-  requestAnimationFrame(() => {
-    map.invalidateSize();
-    map.fitBounds(bounds, { padding: [0, 0] });
+        requestAnimationFrame(() => {
+          map.invalidateSize();
+          map.fitBounds(bounds, { padding: [0, 0] });
 
-    const initialZoom = map.getZoom();
+          const initialZoom = map.getZoom();
 
-    map.setMinZoom(initialZoom);
-    map.setMaxZoom(initialZoom + 4);
-    map.setMaxBounds(bounds);
-    map.setMaxBoundsViscosity(0.8);
-  });
-});
-</script>
+          map.setMinZoom(initialZoom);
+          map.setMaxZoom(initialZoom + 4);
+          map.setMaxBounds(bounds);
+          map.setMaxBoundsViscosity(0.8);
+        });
+      });
+    </script>
+
+    {IntroductionContent && (
+      <section class="atlas-introduction">
+        <IntroductionContent />
+      </section>
+    )}
 
     <section class="places-section">
       <div class="section-heading">
@@ -121,52 +136,87 @@ const getImageSrc = (image) => {
 <style>
   /* MAPPA DI FAERÛN */
 
-.world-map {
-  position: relative;
-  width: 100%;
-  margin-top: 5px;
-  padding: 9px;
-  box-sizing: border-box;
-  overflow: hidden;
+  .world-map {
+    position: relative;
+    width: 100%;
+    margin-top: 5px;
+    padding: 9px;
+    box-sizing: border-box;
+    overflow: hidden;
 
-  background: linear-gradient(
-    135deg,
-    #59452e,
-    #30271f 45%,
-    #493a2b
-  );
+    background: linear-gradient(
+      135deg,
+      #59452e,
+      #30271f 45%,
+      #493a2b
+    );
 
-  border: 2px solid #9a8055;
-  border-radius: 4px;
-  box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.35),
-    inset 0 0 12px rgba(0, 0, 0, 0.4);
-}
+    border: 2px solid #9a8055;
+    border-radius: 4px;
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.35),
+      inset 0 0 12px rgba(0, 0, 0, 0.4);
 
-.world-map::before {
-  content: "";
-  position: absolute;
-  inset: 4px;
-  border: 1px solid rgba(199, 166, 106, 0.55);
-  pointer-events: none;
-  z-index: 1;
-}
+    cursor: grab;
+    aspect-ratio: 10200 / 6600;
+  }
 
-#faerun-map {
-  width: 100%;
-  height: 100%;
-  background: transparent;
-}
+  .world-map::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(199, 166, 106, 0.55);
+    pointer-events: none;
+    z-index: 1;
+  }
 
-.world-map {
-  cursor: grab;
-  aspect-ratio: 10200 / 6600;
-  background: #30271f;
-}
+  #faerun-map {
+    width: 100%;
+    height: 100%;
+    background: #30271f;
+  }
 
-.world-map:active {
-  cursor: grabbing;
-}
+  .world-map:active {
+    cursor: grabbing;
+  }
+
+  /* INTRODUZIONE ATLANTE */
+
+  .atlas-introduction {
+    margin-top: 42px;
+    color: #e0d4c1;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .atlas-introduction h1,
+  .atlas-introduction h2,
+  .atlas-introduction h3 {
+    color: #e5c98f;
+    font-family: 'Spectral', serif;
+  }
+
+  .atlas-introduction h1 {
+    font-size: 28px;
+    margin: 0 0 16px;
+  }
+
+  .atlas-introduction h2 {
+    font-size: 23px;
+    margin: 30px 0 12px;
+  }
+
+  .atlas-introduction h3 {
+    font-size: 19px;
+    margin: 24px 0 10px;
+  }
+
+  .atlas-introduction p {
+    margin: 0 0 16px;
+  }
+
+  /* LUOGHI CONOSCIUTI */
+
   .places-section {
     margin-top: 48px;
   }

@@ -14,6 +14,18 @@ const { Content: IntroductionContent } = introduction
   ? await render(introduction)
   : { Content: null };
 
+// CONTENUTO REGIONALE: IL NORD
+
+const nord = atlasContent.find(
+  (entry) => entry.id === "regioni/nord"
+);
+
+const { Content: NordContent } = nord
+  ? await render(nord)
+  : { Content: null };
+
+// ELENCO DELLE REGIONI
+
 const regions = [
   { id: "nord", title: "Il Nord" },
   { id: "anauroch", title: "Anauroch" },
@@ -138,9 +150,18 @@ const getImageSrc = (image) => {
             </a>
           ))}
         </div>
-
       </div>
     </section>
+
+    <!-- DESCRIZIONE DEL NORD -->
+
+    {NordContent && (
+      <section class="atlas-region" id="nord">
+        <NordContent />
+      </section>
+    )}
+
+    <!-- LUOGHI CONOSCIUTI -->
 
     <section class="places-section">
       <div class="section-heading">
@@ -350,12 +371,41 @@ const getImageSrc = (image) => {
     border-color: #c7a66a;
   }
 
-  .regions-footer {
-    margin: 22px 0 0;
-    color: #bfae90;
-    font-size: 12px;
-    font-style: italic;
-    text-align: center;
+  /* DESCRIZIONI REGIONALI */
+
+  .atlas-region {
+    margin-top: 48px;
+    padding-bottom: 30px;
+    color: #e0d4c1;
+    font-size: 15px;
+    line-height: 1.8;
+    scroll-margin-top: 30px;
+  }
+
+  .atlas-region h1,
+  .atlas-region h2,
+  .atlas-region h3 {
+    color: #e5c98f;
+    font-family: 'Spectral', serif;
+  }
+
+  .atlas-region h1 {
+    font-size: 28px;
+    margin: 0 0 18px;
+  }
+
+  .atlas-region h2 {
+    font-size: 23px;
+    margin: 0 0 14px;
+  }
+
+  .atlas-region h3 {
+    font-size: 19px;
+    margin: 24px 0 10px;
+  }
+
+  .atlas-region p {
+    margin: 0 0 16px;
   }
 
   /* LUOGHI CONOSCIUTI */

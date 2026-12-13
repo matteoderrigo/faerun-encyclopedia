@@ -1,3 +1,5 @@
 # Il Nord
 
+---
+
 Questa regione comprende la Valle del Vento Gelido, la città di Waterdeep, la Frontiera Selvaggia, le Marche d'Argento (Luruar), la Grande Foresta e la Brughiera Sterminata. Nonostante la diffusa civilizzazione del Faerûn, il Nord rimane una zona selvaggia, caratterizzata da alti picchi e catene montuose frastagliate perennemente innevate, da estati brevi e fredde, inverni lunghi e gelidi e da pianure spazzate dal vento del nord. Le poche città e i pochi insediamenti umani, elfici e nanici sono in perenne contesa con orchi, troll e con le tribù barbare; ma è anche una terra ricca di risorse minerarie. Nelle Marche d'Argento, neonata alleanza fra gli abitanti della zona, c'è la meravigliosa città di Silverymoon, la Gemma del Nord. I territori a nord lungo la Costa della Spada, decisamente più civilizzati, fanno eccezione, grazie alla presenza di città come Luskan, Neverwinter e Waterdeep (chiamata anche Città degli Splendori, è la città più importante del Faerûn con oltre 130.000 abitanti. Forzatamente ospita sotto di sé lo sterminato dungeon di Sottomonte); il clima meno rigido favorisce il commercio e consente condizioni di vita migliori.

@@ -150,41 +150,43 @@ const latestEvent = "Esplorazione della caverna ed arrivo a Phandalin";
   /* DECORAZIONE */
 
   .ornament {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 15px;
-    max-width: 350px;
-    margin: 18px 0 4px;
-  }
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  width: 100%;
+  max-width: 350px;
+  margin: 18px auto 4px;
+}
 
-  .ornament span:not(.ornament-symbol) {
-    flex: 1;
-    height: 1px;
-    background: var(--line);
-  }
+ .ornament span:not(.ornament-symbol) {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
 
   .ornament-symbol {
-    color: var(--gold);
-    font-size: 15px;
-  }
+  flex: 0 0 auto;
+  color: var(--gold);
+  font-size: 15px;
+}
 
   /* RIASSUNTO */
 
   .campaign-section {
-    max-width: 100%;
-    margin: 0 auto;
-    text-align: left;
-    padding: 0 5px 20px;
-  }
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: left;
+  padding: 0;
+}
 
-  .section-label {
+.section-label {
   color: var(--gold);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2.5px;
-  margin-bottom: 10px;
-  padding-bottom: 6px;
+  margin-bottom: 6px;
+  padding-bottom: 5px;
   border-bottom: 1px solid rgba(185, 167, 131, 0.45);
 }
 
@@ -194,7 +196,6 @@ const latestEvent = "Esplorazione della caverna ed arrivo a Phandalin";
     white-space: pre-line;
   }
 
-  /* RIQUADRI INFORMATIVI */
   /* INFORMAZIONI CAMPAGNA */
 
 .campaign-stats {
@@ -207,10 +208,10 @@ const latestEvent = "Esplorazione della caverna ed arrivo a Phandalin";
 }
 
 .stat-item {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: 28px 55px auto;
   align-items: center;
-  justify-content: flex-start;
+  justify-items: center;
   text-align: center;
   padding: 0 20px;
   min-width: 0;
@@ -225,7 +226,9 @@ const latestEvent = "Esplorazione della caverna ed arrivo a Phandalin";
 }
 
 .stat-label {
-  min-height: 24px;
+  color: var(--gold);
+  font: 700 10px 'Spectral', serif;
+  letter-spacing: 2px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -234,20 +237,22 @@ const latestEvent = "Esplorazione della caverna ed arrivo a Phandalin";
 
 .stat-value {
   color: #e5d2af;
-  font: 600 30px 'Spectral', serif;
-}
-
-.stat-date,
-.stat-event {
-  font-size: 19px;
-  line-height: 1.35;
+  font: 600 22px 'Spectral', serif;
+  line-height: 1.25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 .stat-description {
   color: var(--text-muted);
   font: 12px 'Spectral', serif;
-  margin-top: 8px;
+  margin-top: 0;
+  text-align: center;
 }
+
+
 
   /* FRASE FINALE */
 
@@ -272,19 +277,17 @@ const latestEvent = "Esplorazione della caverna ed arrivo a Phandalin";
     }
 
     .stat-item {
-  padding: 0 0 18px;
-  border-right: none !important;
-  border-bottom: 1px solid rgba(185, 167, 131, 0.25);
+      grid-template-rows: 28px 45px auto;
+      padding: 0 0 18px;
+      border-right: none;
+      border-bottom: 1px solid rgba(185, 167, 131, 0.25);
 }
 
-.stat-item:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
+    .stat-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
 }
 
-    .stat-card {
-      min-height: 150px;
-    }
 
     .campaign-summary {
       font-size: 15px;

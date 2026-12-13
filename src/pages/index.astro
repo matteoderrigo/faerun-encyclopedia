@@ -209,7 +209,7 @@ const latestEvent = "Esplorazione della caverna ed arrivo a Phandalin";
 
 .stat-item {
   display: grid;
-  grid-template-rows: 28px 55px auto;
+  grid-template-rows: 28px minmax(55px, auto) auto;
   align-items: center;
   justify-items: center;
   text-align: center;
@@ -250,6 +250,12 @@ const latestEvent = "Esplorazione della caverna ed arrivo a Phandalin";
   font: 12px 'Spectral', serif;
   margin-top: 0;
   text-align: center;
+}
+
+  .stat-event {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
 

@@ -44,28 +44,28 @@ const getImageSrc = (image) => {
 
 <script is:inline>
   document.addEventListener("DOMContentLoaded", () => {
-    const bounds = [
-      [0, 0],
-      [6600, 10200]
-    ];
+  const bounds = [
+    [0, 0],
+    [6600, 10200]
+  ];
 
-    const map = L.map("faerun-map", {
-      crs: L.CRS.Simple,
-      zoomControl: true,
-      attributionControl: false,
-      scrollWheelZoom: true,
-      minZoom: -5,
-      maxZoom: 5
-    });
+  const map = L.map("faerun-map", {
+    crs: L.CRS.Simple,
+    zoomControl: true,
+    attributionControl: false,
+    scrollWheelZoom: true,
+    minZoom: -5,
+    maxZoom: 5
+  });
 
-    L.imageOverlay(
-      "/faerun-encyclopedia/images/Mappe/mappafaerun.jpg",
-      bounds
-    ).addTo(map);
+  L.imageOverlay(
+    "/faerun-encyclopedia/images/Mappe/mappafaerun.jpg",
+    bounds
+  ).addTo(map);
 
-    map.fitBounds(bounds, { animate: false });
-
-    map.setZoom(map.getZoom() + 0.3);
+  requestAnimationFrame(() => {
+    map.invalidateSize();
+    map.fitBounds(bounds, { padding: [0, 0] });
 
     const initialZoom = map.getZoom();
 
@@ -74,6 +74,7 @@ const getImageSrc = (image) => {
     map.setMaxBounds(bounds);
     map.setMaxBoundsViscosity(0.8);
   });
+});
 </script>
 
     <section class="places-section">

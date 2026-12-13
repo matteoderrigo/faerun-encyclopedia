@@ -63,7 +63,9 @@ const getImageSrc = (image) => {
       bounds
     ).addTo(map);
 
-    map.fitBounds(bounds);
+    map.fitBounds(bounds, { animate: false });
+
+    map.setZoom(map.getZoom() + 0.3);
 
     const initialZoom = map.getZoom();
 
@@ -150,12 +152,13 @@ const getImageSrc = (image) => {
 #faerun-map {
   width: 100%;
   height: 100%;
-  background: #151b20;
+  background: transparent;
 }
 
 .world-map {
   cursor: grab;
   aspect-ratio: 10200 / 6600;
+  background: #30271f;
 }
 
 .world-map:active {

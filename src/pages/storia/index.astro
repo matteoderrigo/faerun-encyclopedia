@@ -1,6 +1,47 @@
 
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection, render } from "astro:content";
+
+const historyContent = await getCollection("history");
+
+// INTRODUZIONE
+
+const introduction = historyContent.find(
+  (entry) => entry.id === "introduzione"
+);
+
+const { Content: IntroductionContent } = introduction
+  ? await render(introduction)
+  : { Content: null };
+
+// ELENCO DELLE EPOCHE
+
+const epochs = [
+  { id: "origini", title: "Le Origini" },
+  { id: "antichi-imperi", title: "Antichi Imperi" },
+  { id: "ascesa-regni", title: "Ascesa dei Regni" },
+  { id: "catastrofi", title: "Le Catastrofi" },
+  { id: "epoca-attuale", title: "Epoca Attuale" }
+];
+
+// CARICAMENTO AUTOMATICO DEI CONTENUTI
+
+const epochContent = await Promise.all(
+  epochs.map(async (epoch) => {
+    const entry = historyContent.find(
+      (item) => item.id === `epoche/${epoch.id}`
+    );
+
+    if (!entry) {
+      return { ...epoch, Content: null };
+    }
+
+    const { Content } = await render(entry);
+
+    return { ...epoch, Content };
+  })
+);
 ---
 
 <BaseLayout title="Storia">
@@ -13,6 +54,12 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       Le origini, le civiltà e gli eventi che hanno plasmato la storia di Faerûn.
     </p>
 
+    {IntroductionContent && (
+      <section class="history-introduction">
+        <IntroductionContent />
+      </section>
+    )}
+
     <!-- INDICE DELLE EPOCHE -->
 
     <section class="history-index" id="history-index">
@@ -24,33 +71,49 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         </div>
 
         <div class="history-grid">
-          <a class="history-link" href="#origini">
-            Le Origini
-          </a>
-
-          <a class="history-link" href="#antichi-imperi">
-            Antichi Imperi
-          </a>
-
-          <a class="history-link" href="#ascesa-regni">
-            Ascesa dei Regni
-          </a>
-
-          <a class="history-link" href="#catastrofi">
-            Le Catastrofi
-          </a>
-
-          <a class="history-link" href="#epoca-attuale">
-            Epoca Attuale
-          </a>
+          {epochs.map((epoch) => (
+            <a
+              class="history-link"
+              href={`#${epoch.id}`}
+            >
+              {epoch.title}
+            </a>
+          ))}
         </div>
       </div>
     </section>
+
+    <!-- DESCRIZIONI DELLE EPOCHE -->
+
+    {epochContent.map((epoch) => {
+      const EpochContent = epoch.Content;
+
+      return EpochContent && (
+        <>
+          <section class="history-epoch" id={epoch.id}>
+            <EpochContent />
+          </section>
+
+          <div class="back-links">
+            <a href="#history-index">↑ Torna alla cronologia</a>
+          </div>
+        </>
+      );
+    })}
 
   </div>
 </BaseLayout>
 
 <style>
+  /* INTRODUZIONE */
+
+  .history-introduction {
+    margin-top: 30px;
+    color: #e0d4c1;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
   /* INDICE DELLE EPOCHE */
 
   .history-index {
@@ -137,6 +200,70 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     background: rgba(199, 166, 106, 0.16);
     border-color: #c7a66a;
   }
+
+  /* DESCRIZIONI DELLE EPOCHE */
+
+  .history-epoch {
+    margin-top: 30px;
+    color: #e0d4c1;
+    font-size: 15px;
+    line-height: 1.8;
+    scroll-margin-top: 30px;
+  }
+
+  .history-epoch h1,
+  .history-epoch h2,
+  .history-epoch h3 {
+    color: #e5c98f;
+    font-family: 'Spectral', serif;
+  }
+
+  .history-epoch h1 {
+    font-size: 28px;
+    margin: 0 0 18px;
+  }
+
+  .history-epoch h2 {
+    font-size: 23px;
+    margin: 0 0 14px;
+  }
+
+  .history-epoch h3 {
+    font-size: 19px;
+    margin: 24px 0 10px;
+  }
+
+  .history-epoch p {
+    margin: 0 0 16px;
+  }
+
+  .history-epoch :global(hr) {
+    border: none !important;
+    border-top: 1px solid #C7A66A !important;
+    margin: 18px 0;
+  }
+
+  /* COLLEGAMENTO PER TORNARE ALL'INDICE */
+
+  .back-links {
+    display: flex;
+    align-items: center;
+    margin-top: 8px;
+    margin-bottom: 20px;
+    font-size: 13px;
+  }
+
+  .back-links a {
+    color: #C7A66A;
+    text-decoration: underline;
+    transition: color 0.2s;
+  }
+
+  .back-links a:hover {
+    color: #E5C98F;
+  }
+
+  /* ADATTAMENTO A SCHERMI PIÙ PICCOLI */
 
   @media (max-width: 900px) {
     .history-grid {

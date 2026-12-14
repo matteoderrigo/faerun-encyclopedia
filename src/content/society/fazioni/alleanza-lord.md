@@ -6,8 +6,8 @@
 
 - **Quartier generale**: nessuna sede permanente
 - **Membri**: numero esatto sconosciuto, conta 10 città aderenti
-- **Gerarchia**: Consiglio dei Lord, Emissario, Delegati, Capitano d'Armi, Consigliere della Mercatura, Capitano di Corvetta,
-            Arcimago, Primo Ricognitore, Membri Permanenti, Reclute
+- **Gerarchia**: Consiglio dei Lord; Emissario; Delegati; Capitano d'Armi, Consigliere della Mercatura, Capitano di Corvetta,
+            Arcimago, Primo Ricognitore; Membri Permanenti; Reclute
 
 ## Descrizione
 

@@ -246,9 +246,11 @@ const epochContent = await Promise.all(
   .history-introduction :global(em),
   .history-introduction :global(i),
   .history-epoch :global(em),
-  .history-epoch :global(i) {
-    font-style: italic !important;
-    font-weight: normal;
+  .history-epoch :global(i),
+  .history-introduction :global(p em),
+  .history-epoch :global(p em) {
+    font-style: oblique !important;
+    font-weight: 400 !important;
   }
 
   .history-introduction :global(hr) {

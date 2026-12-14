@@ -1,3 +1,3 @@
-# L'Epoca Attuale
+# Epoca Attuale
 ----
 aaaah eccoci qua ad oggi

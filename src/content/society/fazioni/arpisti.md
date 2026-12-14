@@ -1,7 +1,19 @@
 # Arpisti
 
-*ueeee*
+*Una rete segreta di idealisti che difende la libertà, custodisce la conoscenza e si oppone alla tirannia*
 
 ---
 
-testo testo
+- **Quartier generale**: nessuna sede permanente, tante piccole cellule sparse
+- **Membri**: numero esatto sconosciuto
+- **Gerarchia**: Alti Arpisti, Arpisti, Adepti
+
+## Descrizione
+
+Gli Arpisti credono nel potenziale dei singoli individui, nell'equilibrio tra civiltà e terre selvagge e nel bene dell'umanità e delle creature sue alleate. Si occupano di preservare le gesta del passato in modo che la gente ricordi la lezione impartita da quegli eventi al momento di affrontare il presente. Gli Arpisti di solito agiscono in segreto, da soli o in piccoli gruppi, viaggiando per tutto il Nord e le Terre Centrali Occidentali. Molti dei loro membri sono elfi, ranger o bardi. Anche se non possiedono una base operativa principale, gli Arpisti sono spesso presenti a Berdusk e a Shadowdale. Gli Arpisti combattono contro le organizzazioni malvagie come il Culto del Drago, il Trono di Ferro, i Maghi Rossi, gli Zhentarim e, in modo particolare, contro la chiesa risorta di Bane. Gli Arpisti identificati dai loro nemici rischiano la morte e la tortura; la protezione della loro identità segreta da tutti coloro che potrebbero rivelare la loro appartenenza al gruppo è quindi necessaria. Nonostante questi pericoli, gli Arpisti sono coraggiosi, pronti ad affrontare i pericoli peggiori armati di poco più del loro cuore e delle loro mani nude. Gli Arpisti non hanno un equipaggiamento standard, anche se molti di loro sono abituati a fare uso di oggetti magici e i membri più potenti tendono a portarne con loro un gran numero: un agente Arpista potrebbe essere un guerriero elfico in armatura completa di mithral o uno squattrinato ranger umano vestito di cuoio. Gli Arpisti diffondono la conoscenza, aiutano la gente comune in molti piccoli modi, sventano le trame dei malvagi e manipolano gli affari delle razze civilizzate al fine di preservare il concetto dell'equilibrio. Oltre agli Arpisti attivi, molta gente comune collabora con loro come spie, offre loro riparo in caso di guai, sta di guardia per l'arrivo di possibili nemici o riferisce loro gli eventi più insoliti. Gli Arpisti spesso aiutano in segreto gli avventurieri e gli altri gruppi pronti a promuovere la causa del bene, sia che si tratti di indicare una locanda amica in una città ostile, far intervenire un chierico di passaggio proprio quando il gruppo è ferito o di scatenare un attacco a sorpresa contro un nemico comune. Gli Arpisti di rango più alto vengono chiamati **Alti Arpisti**, e hanno la responsabilità di pianificare a lungo termine le mosse dell'organizzazione. Alcuni degli Alti Arpisti ottengono il favore delle divinità che proteggono gli Arpisti, acquisendo poteri speciali e uno status che è molto simile a quello di Eletto di una divinità.
+
+
+## Statuto
+
+Gli Arpisti non possiedono un'organizzazione centralizzata né una rigida catena di comando. I membri operano prevalentemente in autonomia o all'interno di piccole cellule, mantenendo contatti con gli altri agenti attraverso una rete di informatori, messaggeri e luoghi sicuri. Gli **Alti Arpisti** costituiscono il principale organo direttivo dell'organizzazione. Sono responsabili della pianificazione delle iniziative a lungo termine e del coordinamento delle attività più importanti. La loro nomina avviene attraverso una votazione segreta alla quale partecipano gli Alti Arpisti già in carica, che valutano l'esperienza, la lealtà e la riservatezza dei candidati. Gli **Arpisti** costituiscono il corpo operativo dell'organizzazione. Agiscono come agenti indipendenti o in piccoli gruppi, raccogliendo informazioni, contrastando le minacce e collaborando quando necessario. Gli **Adepti** sono invece i membri in formazione, che apprendono i principi dell'organizzazione e le tecniche necessarie per svolgere le proprie attività. Ogni membro gode di una considerevole autonomia, ma è tenuto a rispettare gli ideali degli Arpisti e a mantenere riservate le informazioni relative all'organizzazione e ai suoi affiliati.
+

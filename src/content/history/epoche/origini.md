@@ -1,7 +1,6 @@
 # Le Origini
----
 *Dai tempi delle razze creatrici alla comparsa delle prime grandi civiltà.*
-
+---
 ## I Giorni del Tuono (−35.000 / −30.000 DR)
 Le prime testimonianze della storia del mondo di Toril risalgono a decine di migliaia di anni fa, quando le terre che oggi conosciamo come Faerûn, Kara-Tur, Zakhara e Maztica facevano ancora parte di un'unica enorme massa continentale.
 

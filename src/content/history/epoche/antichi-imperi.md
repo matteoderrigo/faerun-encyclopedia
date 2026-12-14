@@ -1,3 +1,3 @@
-# Gli Antichi Imperi
+# Antichi Imperi
 ---
 uaaaaaaaa

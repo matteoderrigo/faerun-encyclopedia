@@ -1,4 +1,4 @@
-# Ordine del Guanto
+# Ordine del Guanto d'Arme
 
 *ueeee*
 

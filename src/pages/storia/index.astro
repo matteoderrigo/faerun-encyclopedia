@@ -6,7 +6,6 @@ import { getCollection, render } from "astro:content";
 const historyContent = await getCollection("history");
 
 // INTRODUZIONE
-
 const introduction = historyContent.find(
   (entry) => entry.id === "introduzione"
 );
@@ -16,7 +15,6 @@ const { Content: IntroductionContent } = introduction
   : { Content: null };
 
 // ELENCO DELLE EPOCHE
-
 const epochs = [
   { id: "origini", title: "Le Origini" },
   { id: "antichi-imperi", title: "Antichi Imperi" },
@@ -26,7 +24,6 @@ const epochs = [
 ];
 
 // CARICAMENTO AUTOMATICO DEI CONTENUTI
-
 const epochContent = await Promise.all(
   epochs.map(async (epoch) => {
     const entry = historyContent.find(
@@ -46,6 +43,7 @@ const epochContent = await Promise.all(
 
 <BaseLayout title="Storia">
   <div class="page">
+
     <div class="eyebrow">IL MONDO · STORIA E CRONOLOGIA</div>
 
     <h1 class="page-title">Storia</h1>
@@ -64,6 +62,7 @@ const epochContent = await Promise.all(
 
     <section class="history-index" id="history-index">
       <div class="history-frame">
+
         <div class="history-heading">
           <span class="history-ornament">✦</span>
           <h2>Le epoche di Faerûn</h2>
@@ -72,14 +71,12 @@ const epochContent = await Promise.all(
 
         <div class="history-grid">
           {epochs.map((epoch) => (
-            <a
-              class="history-link"
-              href={`#${epoch.id}`}
-            >
+            <a class="history-link" href={`#${epoch.id}`}>
               {epoch.title}
             </a>
           ))}
         </div>
+
       </div>
     </section>
 
@@ -112,6 +109,13 @@ const epochContent = await Promise.all(
     color: #e0d4c1;
     font-size: 15px;
     line-height: 1.8;
+  }
+
+  .history-introduction :global(hr) {
+    border: none;
+    border-top: 1px solid #C7A66A;
+    margin: 18px 0;
+    opacity: 1;
   }
 
   /* INDICE DELLE EPOCHE */
@@ -211,70 +215,65 @@ const epochContent = await Promise.all(
     scroll-margin-top: 30px;
   }
 
-  .history-epoch h1,
-  .history-epoch h2,
-  .history-epoch h3 {
+  .history-epoch :global(h1),
+  .history-epoch :global(h2),
+  .history-epoch :global(h3) {
     color: #e5c98f;
     font-family: 'Spectral', serif;
   }
 
-  .history-epoch h1 {
+  /* TITOLO PRINCIPALE */
+
+  .history-epoch :global(h1) {
     font-size: 28px;
+    line-height: 1.2;
     margin: 0 0 2px !important;
-    line-height: 1.2;
   }
 
-  .history-epoch h1 + p {
-    font-size: 28px;
-    margin: 0 0 16px !important;
-    line-height: 1.2;
+  /* SOTTOTITOLO IN CORSIVO */
+
+  .history-epoch :global(h1 + p) {
+    font-size: 15px;
+    line-height: 1.4;
+    margin: 0 !important;
   }
 
-  .history-epoch h1 {
-  margin-bottom: 4px;
-}
-
-.history-epoch h1 + p {
-  margin-top: 0;
-}
-
-  .history-epoch h2 {
-    font-size: 23px;
-    margin: 0 0 14px;
-  }
-
-  .history-epoch h3 {
-    font-size: 19px;
-    margin: 24px 0 10px;
-  }
-
-  .history-epoch p {
-    margin: 0 0 16px;
-  }
+  /* LINEA ORIZZONTALE */
 
   .history-epoch :global(hr) {
     border: none !important;
     border-top: 1px solid #C7A66A !important;
-    margin: 8px 0 8px;
+    margin: 4px 0 8px !important;
   }
+
+  /* TITOLI INTERNI */
+
+  .history-epoch :global(h2) {
+    font-size: 23px;
+    margin: 0 0 14px;
+  }
+
+  .history-epoch :global(h3) {
+    font-size: 19px;
+    margin: 24px 0 10px;
+  }
+
+  /* PARAGRAFI */
+
+  .history-epoch :global(p) {
+    margin: 0 0 16px;
+  }
+
+  /* CORSIVO */
 
   .history-introduction :global(em),
   .history-introduction :global(i),
   .history-epoch :global(em),
-  .history-epoch :global(i),
-  .history-introduction :global(em),
-  .history-epoch :global(em) {
+  .history-epoch :global(i) {
     font-family: 'Spectral', serif !important;
     font-style: italic !important;
     font-weight: 400 !important;
   }
-
-  .history-introduction :global(hr) {
-  border: none;
-  border-top: 1px solid #C7A66A;
-  margin: 18px 0;
-  opacity: 1;
-}
 
   /* COLLEGAMENTO PER TORNARE ALL'INDICE */
 

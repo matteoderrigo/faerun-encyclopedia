@@ -1,0 +1,311 @@
+
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection, render } from "astro:content";
+
+const societyContent = await getCollection("society");
+
+// INTRODUZIONE
+const introduction = societyContent.find(
+  (entry) => entry.id === "introduzione"
+);
+
+const { Content: IntroductionContent } = introduction
+  ? await render(introduction)
+  : { Content: null };
+
+// ELENCO DELLE FAZIONI
+const factions = [
+  { id: "alleanza-lord", title: "Alleanza dei Lord" },
+  { id: "zhentarim", title: "Zhentarim" },
+  { id: "arpisti", title: "Arpisti" },
+  { id: "ordine-guanto", title: "Ordine del Guanto" },
+  { id: "enclave-smeraldo", title: "Enclave di Smeraldo" }
+];
+
+// CARICAMENTO AUTOMATICO DEI CONTENUTI
+const factionContent = await Promise.all(
+  factions.map(async (faction) => {
+    const entry = societyContent.find(
+      (item) => item.id === `fazioni/${faction.id}`
+    );
+
+    if (!entry) {
+      return { ...faction, Content: null };
+    }
+
+    const { Content } = await render(entry);
+    return { ...faction, Content };
+  })
+);
+---
+
+<BaseLayout title="Fazioni e Organizzazioni">
+  <div class="page">
+
+    <div class="eyebrow">IL MONDO · FAZIONI E ORGANIZZAZIONI</div>
+
+    <h1 class="page-title">Fazioni e Organizzazioni</h1>
+
+    <p class="lead">
+      Le principali organizzazioni e fazioni che influenzano gli equilibri
+      politici, economici e religiosi di Faerûn.
+    </p>
+
+    <!-- INTRODUZIONE -->
+    {IntroductionContent && (
+      <section class="society-introduction">
+        <IntroductionContent />
+      </section>
+    )}
+
+    <!-- INDICE DELLE FAZIONI -->
+    <section class="society-index" id="society-index">
+      <div class="society-frame">
+
+        <div class="society-heading">
+          <span class="society-ornament">✦</span>
+          <h2>Le fazioni di Faerûn</h2>
+          <span class="society-ornament">✦</span>
+        </div>
+
+        <div class="society-grid">
+          {factions.map((faction) => (
+            <a class="society-link" href={`#${faction.id}`}>
+              {faction.title}
+            </a>
+          ))}
+        </div>
+
+      </div>
+    </section>
+
+    <!-- DESCRIZIONI DELLE FAZIONI -->
+    {factionContent.map((faction) => {
+      const FactionContent = faction.Content;
+
+      return FactionContent && (
+        <>
+          <section class="society-faction" id={faction.id}>
+            <FactionContent />
+          </section>
+
+          <div class="back-links">
+            <a href="#society-index">↑ Torna alle fazioni</a>
+          </div>
+        </>
+      );
+    })}
+
+  </div>
+</BaseLayout>
+
+<style>
+/* INTRODUZIONE */
+.society-introduction {
+  margin-top: 30px;
+  color: #e0d4c1;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.society-introduction :global(h1),
+.society-introduction :global(h2),
+.society-introduction :global(h3) {
+  color: #e5c98f;
+  font-family: 'Spectral', serif;
+}
+
+.society-introduction :global(h1) {
+  font-size: 28px;
+  line-height: 1.2;
+  margin: 0 0 4px !important;
+}
+
+.society-introduction :global(hr) {
+  border: none !important;
+  border-top: 1px solid #C7A66A !important;
+  margin: 4px 0 8px !important;
+}
+
+.society-introduction :global(p) {
+  margin: 0 0 16px;
+}
+
+.society-introduction :global(em),
+.society-introduction :global(i) {
+  font-family: 'Spectral', serif !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+}
+
+/* INDICE */
+.society-index {
+  margin-top: 38px;
+}
+
+.society-frame {
+  position: relative;
+  padding: 38px 42px 32px;
+  background: linear-gradient(145deg, #59452e, #49392b 50%, #30271f);
+  border: 2px solid #9a8055;
+  border-radius: 7px;
+  box-shadow:
+    0 8px 24px rgba(0,0,0,.3),
+    inset 0 0 18px rgba(0,0,0,.3);
+}
+
+.society-frame::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(199,166,106,.55);
+  pointer-events: none;
+}
+
+.society-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.society-heading h2 {
+  margin: 0;
+  color: #e5c98f;
+  font: 600 25px 'Spectral', serif;
+  text-align: center;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.society-ornament {
+  color: #c7a66a;
+  font-size: 18px;
+}
+
+.society-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.society-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 72px;
+  padding: 12px;
+  box-sizing: border-box;
+  color: #e0d4c1;
+  background: rgba(25,20,15,.28);
+  border: 1px solid rgba(199,166,106,.3);
+  border-radius: 4px;
+  font: 500 16px 'Spectral', serif;
+  text-align: center;
+  text-decoration: none;
+  transition: background .2s, border-color .2s, color .2s;
+}
+
+.society-link:hover {
+  color: #f0d9a8;
+  background: rgba(199,166,106,.16);
+  border-color: #c7a66a;
+}
+
+/* DESCRIZIONI DELLE FAZIONI */
+.society-faction {
+  margin-top: 30px;
+  color: #e0d4c1;
+  font-size: 15px;
+  line-height: 1.8;
+  scroll-margin-top: 30px;
+}
+
+.society-faction :global(h1),
+.society-faction :global(h2),
+.society-faction :global(h3) {
+  color: #e5c98f;
+  font-family: 'Spectral', serif;
+}
+
+/* TITOLO PRINCIPALE */
+.society-faction :global(h1) {
+  font-size: 28px;
+  line-height: 1.2;
+  margin: 0 0 2px !important;
+}
+
+/* SOTTOTITOLO IN CORSIVO */
+.society-faction :global(h1 + p) {
+  font-size: 15px;
+  line-height: 1.4;
+  margin: 0 !important;
+}
+
+/* LINEA ORIZZONTALE */
+.society-faction :global(hr) {
+  border: none !important;
+  border-top: 1px solid #C7A66A !important;
+  margin: 4px 0 8px !important;
+}
+
+/* PARAGRAFI */
+.society-faction :global(p) {
+  margin: 0 0 16px;
+}
+
+.society-faction :global(em),
+.society-faction :global(i) {
+  font-family: 'Spectral', serif !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+}
+
+/* COLLEGAMENTO */
+.back-links {
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
+.back-links a {
+  color: #C7A66A;
+  text-decoration: underline;
+  transition: color .2s;
+}
+
+.back-links a:hover {
+  color: #E5C98F;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+  .society-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media(max-width: 600px) {
+  .society-frame {
+    padding: 24px 18px 18px;
+  }
+
+  .society-heading h2 {
+    font-size: 20px;
+  }
+
+  .society-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .society-link {
+    font-size: 14px;
+    min-height: 56px;
+  }
+}
+</style>

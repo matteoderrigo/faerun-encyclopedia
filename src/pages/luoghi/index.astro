@@ -1,0 +1,52 @@
+
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Luoghi conosciuti">
+  <div class="page">
+    <section class="world-map">
+      <img
+        src={`${import.meta.env.BASE_URL}images/Mappe/mappafaerun.jpg`}
+        alt="Mappa geografica del continente di Faerûn"
+        fetchpriority="high"
+      />
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+.world-map {
+  position: relative;
+  width: 100%;
+  margin-top: 5px;
+  padding: 9px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    #59452e,
+    #30271f 45%,
+    #493a2b
+  );
+  border: 2px solid #9a8055;
+  border-radius: 4px;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    inset 0 0 12px rgba(0, 0, 0, 0.4);
+}
+
+.world-map::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(199, 166, 106, 0.55);
+  pointer-events: none;
+}
+
+.world-map img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+</style>

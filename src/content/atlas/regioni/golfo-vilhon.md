@@ -1,1 +1,3 @@
-
+# Golfo di Vilhon
+---
+È chiamata così l'area, in cui il clima è umido e subtropicale, che circonda il Golfo di Vilhon, a sud del Mare delle Stelle Cadute. Ne fanno parte il Turmish, le Pianure Scintillanti, il Chondath e il Sespech. Famosa per la qualità dei suoi mercenari, è anche una terra di abili e cordiali mercanti. La città più importante è Alaghôn, capitale del Turmish, una grande città portuale; il territorio ospita altre poche città, la cui sicurezza è garantita da numerose milizie cittadine. Per il resto è campagna, pianure e alte montagne. Più che in ogni altra parte del Faerûn la natura è rispettata; l'Enclave di Smeraldo, una potente società di druidi, si occupa di mantenere intatti i territori selvaggi.

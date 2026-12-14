@@ -158,16 +158,26 @@ const knownPlaces = {
 .region-title {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  justify-content: center;
+  position: relative;
   min-height: 52px;
-  padding: 9px 12px;
+  padding: 9px 30px;
   box-sizing: border-box;
   cursor: pointer;
   list-style: none;
   color: #e0d4c1;
   font: 500 14px 'Spectral', serif;
   text-align: center;
+}
+
+.region-title span:first-child {
+  flex: 1;
+  text-align: center;
+}
+
+.region-title .region-arrow {
+  position: absolute;
+  right: 12px;
 }
 
 .region-title::-webkit-details-marker {

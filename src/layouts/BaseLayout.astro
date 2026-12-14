@@ -19,6 +19,7 @@ const nav = [
     items: [
       { href: `${base}atlante/`, label: "Atlante", icon: "⌖" },
       { href: `${base}storia/`, label: "Storia", icon: "▤" }
+      { href: `${base}societa/`, label: "Fazioni e Organizzazioni", icon: "⚜" }
     ]
   },
   {
@@ -175,13 +176,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background:
-    radial-gradient(
-      ellipse at 75% -15%,
-      #655440 0,
-      transparent 25%
-    ),
-    var(--bg);
+  background: var(--bg);
   color: var(--text-light);
 }
 
@@ -313,9 +308,11 @@ select {
 }
 
 .nav-icon {
-  width: 17px;
+  width: 22px;
+  min-width: 22px;
   text-align: center;
   color: var(--gold-light);
+  font-size: 20px;
 }
 
 .side-footer {

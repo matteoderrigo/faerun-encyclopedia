@@ -165,11 +165,17 @@ const getImageSrc = (image) => {
 
     <!-- DESCRIZIONE DEL NORD -->
 
-    {NordContent && (
-      <section class="atlas-region" id="nord">
-        <NordContent />
-      </section>
-    )}
+   {NordContent && (
+  <>
+    <section class="atlas-region" id="nord">
+      <NordContent />
+    </section>
+
+    <a href="#faerun-map" class="back-to-map">
+      ↑ Torna alla mappa
+    </a>
+  </>
+)}
 
     {AnaurochContent && (
       <section class="atlas-region" id="anauroch">
@@ -235,6 +241,21 @@ const getImageSrc = (image) => {
       #30271f 45%,
       #493a2b
     );
+
+    .back-to-map {
+  display: inline-block;
+  margin-top: 8px;
+  margin-bottom: 20px;
+  color: #C7A66A;
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.back-to-map:hover {
+  color: #E5C98F;
+  text-decoration: underline;
+}
 
     border: 2px solid #9a8055;
     border-radius: 4px;
@@ -391,7 +412,7 @@ const getImageSrc = (image) => {
 
   .atlas-region {
     margin-top: 12px;
-    padding-bottom: 30px;
+    padding-bottom: 0;
     color: #e0d4c1;
     font-size: 15px;
     line-height: 1.8;

@@ -151,25 +151,24 @@ const regionalContent = await Promise.all(
 
     <!-- DESCRIZIONI REGIONALI AUTOMATICHE -->
 
-{regionalContent.map((region) => {
-  const RegionContent = region.Content;
+    {regionalContent.map((region) => {
+      const RegionContent = region.Content;
 
-  return RegionContent && (
-    <>
-      <section class="atlas-region" id={region.id}>
-        <RegionContent />
-      </section>
+      return RegionContent && (
+        <>
+          <section class="atlas-region" id={region.id}>
+            <RegionContent />
+          </section>
 
-      <div class="back-links">
-        <a href="#faerun-map">↑ Torna alla mappa</a>
-        <span>·</span>
-        <a href="#regions-index">↑ Torna alle regioni</a>
-      </div>
-    </>
-  );
-})}
+          <div class="back-links">
+            <a href="#faerun-map">↑ Torna alla mappa</a>
+            <span>·</span>
+            <a href="#regions-index">↑ Torna alle regioni</a>
+          </div>
+        </>
+      );
+    })}
 
-    
   </div>
 </BaseLayout>
 
@@ -201,30 +200,6 @@ const regionalContent = await Promise.all(
     aspect-ratio: 10200 / 6600;
   }
 
-  .back-links {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 8px;
-  margin-bottom: 20px;
-  font-size: 13px;
-  color: #C7A66A;
-}
-
-.back-links a {
-  color: #C7A66A;
-  text-decoration: underline;
-  transition: color 0.2s;
-}
-
-.back-links a:hover {
-  color: #E5C98F;
-}
-
-.back-links span {
-  color: #8F7957;
-}
-
   .world-map::before {
     content: "";
     position: absolute;
@@ -242,6 +217,32 @@ const regionalContent = await Promise.all(
 
   .world-map:active {
     cursor: grabbing;
+  }
+
+  /* COLLEGAMENTI */
+
+  .back-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: #C7A66A;
+  }
+
+  .back-links a {
+    color: #C7A66A;
+    text-decoration: underline;
+    transition: color 0.2s;
+  }
+
+  .back-links a:hover {
+    color: #E5C98F;
+  }
+
+  .back-links span {
+    color: #8F7957;
   }
 
   /* INTRODUZIONE ATLANTE */
@@ -377,31 +378,45 @@ const regionalContent = await Promise.all(
     scroll-margin-top: 30px;
   }
 
-  .atlas-region h1,
-  .atlas-region h2,
-  .atlas-region h3 {
+  /* TITOLI DELLE REGIONI */
+
+  .atlas-region :global(h1) {
+    color: #E5C98F;
+    font-family: 'Spectral', serif;
+    font-size: 28px;
+    line-height: 1.2;
+    margin: 0 0 4px !important;
+  }
+
+  .atlas-region :global(h2) {
     color: #e5c98f;
     font-family: 'Spectral', serif;
-  }
-
-  .atlas-region h1 {
-    font-size: 28px;
-    margin: 0 0 18px;
-  }
-
-  .atlas-region h2 {
     font-size: 23px;
     margin: 0 0 14px;
   }
 
-  .atlas-region h3 {
+  .atlas-region :global(h3) {
+    color: #e5c98f;
+    font-family: 'Spectral', serif;
     font-size: 19px;
     margin: 24px 0 10px;
   }
 
-  .atlas-region p {
+  /* LINEA ORIZZONTALE E DISTANZE STANDARD */
+
+  .atlas-region :global(hr) {
+    border: none !important;
+    border-top: 1px solid #C7A66A !important;
+    margin: 4px 0 8px !important;
+  }
+
+  /* TESTO DELLE REGIONI */
+
+  .atlas-region :global(p) {
     margin: 0 0 16px;
   }
+
+  /* ADATTAMENTO A SCHERMI PIÙ PICCOLI */
 
   @media (max-width: 700px) {
     .regions-grid {
@@ -414,7 +429,6 @@ const regionalContent = await Promise.all(
   }
 
   @media (max-width: 550px) {
-
     .world-map {
       padding: 12px;
     }
@@ -432,10 +446,4 @@ const regionalContent = await Promise.all(
       padding: 8px 5px;
     }
   }
-
-  .atlas-region :global(hr) {
-  border: none !important;
-  border-top: 1px solid #C7A66A !important;
-  margin: 18px 0;
-}
 </style>

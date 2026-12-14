@@ -1,6 +1,6 @@
 # Alleanza dei Lord
 
-*ueeee*
+*Una coalizione di città libere unite per difendere i propri interessi e preservare la stabilità del Nord di Faerûn*
 
 ---
 

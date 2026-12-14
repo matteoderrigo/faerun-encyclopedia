@@ -1,6 +1,7 @@
 # Le Catastrofi
-*Un'epoca di sconvolgimenti che cambiò il volto del mondo.*
 ---
+*Un'epoca di sconvolgimenti che cambiò il volto del mondo.*
+
 ## Il Periodo dei Disordini (1.358 DR)
 
 Nel 1358 DR ebbe luogo il **Periodo dei Disordini**, una crisi divina che sconvolse l'intero mondo. In seguito al furto delle Tavole del Fato, il dio supremo Ao punì le divinità costringendole ad abbandonare i propri domini celesti e a camminare tra i mortali.

@@ -87,4 +87,14 @@ const history = defineCollection({
   })
 });
 
-export const collections = { people, characters, places, businesses, quests, atlas, history };
+
+const society = defineCollection({
+  loader: glob({ base: "./src/content/society", pattern: "**/*.md" }),
+  schema: z.object({
+    title: z.string().optional(),
+    order: z.number().optional()
+  })
+});
+
+
+export const collections = { people, characters, places, businesses, quests, atlas, history, society };

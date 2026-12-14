@@ -1,1 +1,3 @@
-
+# Terre Centrali Occidentali
+---
+Fanno parte di questa regione la **Costa della Spada** (con la famosa città di **Baldur's Gate**) e l'**Alta Brughiera**. È un territorio caratterizzato da terreni aperti, ampie e fertili pianure, lande interrotte da basse colline e vasti altopiani. Generalmente utilizzata come passaggio per raggiungere il Nord o le regioni del sud, è una regione che ospita numerosi e resistenti città indipendenti e villaggi fortificati. La sua storia vede imperi caduti (le cui rovine sono ancora visibili) e numerose battaglie, fra le quali la **Battaglia delle Ossa** (1090 CV, Anno della Strage). I castelli e le rovine, nonché i numerosi dungeon sotterranei, sono ottime opportunità per gli avventurieri. La Costa della Spada deve il suo nome alle altissime scogliere che la caratterizzano, che si stagliano sul mare come spade; questo impedisce alle navi di attraccare, e di conseguenza non vi sono città costiere

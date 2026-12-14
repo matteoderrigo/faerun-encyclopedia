@@ -1,6 +1,7 @@
 # Epoca Attuale
-*Un mondo ricostruito, ma ancora segnato dal proprio passato.*
 ---
+*Un mondo ricostruito, ma ancora segnato dal proprio passato.*
+
 ## Dopo la Seconda Frattura (dal 1.489 DR)
 
 Con la conclusione della Seconda Frattura, Faerûn entrò in una nuova fase storica. La separazione tra Toril e Abeir e il progressivo ripristino dell'ordine magico e divino riportarono il mondo a condizioni più vicine a quelle precedenti alla Piaga degli Incantesimi.

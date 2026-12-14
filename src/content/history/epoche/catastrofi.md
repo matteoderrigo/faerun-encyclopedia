@@ -14,6 +14,4 @@ Nel 1385 DR la morte di Mystra, dea della magia, provocò una catastrofe conosci
 
 ## La Seconda Frattura (1.482 / 1.489 DR)
 
-A partire dal 1482 DR ebbe inizio la **Seconda Frattura** (*Second Sundering*), una nuova serie di eventi che coinvolse gli dèi e i mondi di Toril e Abeir. Il processo portò al progressivo ristabilimento dell'equilibrio cosmico e alla separazione dei due mondi. Molti degli effetti della Piaga degli Incantesimi vennero annullati, mentre Mystra e altre divinità tornarono a occupare un ruolo centrale.
-
-Nel 1489 DR, con la conclusione della Seconda Frattura, terminò ufficialmente l'Era degli Sconvolgimenti. Faerûn entrò così in una nuova fase della propria storia.
+A partire dal 1482 DR ebbe inizio la **Seconda Frattura** (*Second Sundering*), una nuova serie di eventi che coinvolse gli dèi e i mondi di Toril e Abeir. Il processo portò al progressivo ristabilimento dell'equilibrio cosmico e alla separazione dei due mondi. Molti degli effetti della Piaga degli Incantesimi vennero annullati, mentre Mystra e altre divinità tornarono a occupare un ruolo centrale. Nel 1489 DR, con la conclusione della Seconda Frattura, terminò ufficialmente l'Era degli Sconvolgimenti. Faerûn entrò così in una nuova fase della propria storia.

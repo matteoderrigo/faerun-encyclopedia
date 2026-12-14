@@ -71,9 +71,8 @@ const factionContent = await Promise.all(
 
         <div class="society-grid">
           {factions.map((faction) => (
-            <a class="society-link" href={`#${faction.id}`}>
-            <img src={faction.logo} alt={`Emblema ${faction.title}`} />
-            <span>{faction.title}</span>
+           <a class="society-link" href={`#${faction.id}`}>
+            {faction.title}
           </a>
           ))}
         </div>
@@ -87,10 +86,9 @@ const factionContent = await Promise.all(
 
       return FactionContent && (
         <>
-          <section class="society-faction" id={faction.id}>
+          <section class="society-faction" id={faction.id} style={`--faction-logo: url('${faction.logo}')`}>
             <FactionContent />
           </section>
-
           <div class="back-links">
             <a href="#society-index">↑ Torna alle fazioni</a>
           </div>
@@ -289,6 +287,42 @@ const factionContent = await Promise.all(
 
 .back-links a:hover {
   color: #E5C98F;
+}
+
+.society-faction-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 12px;
+}
+
+.society-faction-heading h2 {
+  margin: 0;
+}
+
+.society-faction-logo {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.society-faction :global(h1:first-child) {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.society-faction :global(h1:first-child)::after {
+  content: "";
+  display: block;
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+  background-image: var(--faction-logo);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
 }
 
 /* RESPONSIVE */

@@ -325,6 +325,20 @@ const factionContent = await Promise.all(
   background-size: contain;
 }
 
+.society-faction :global(a) {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.society-faction :global(a:hover) {
+  color: var(--gold-light);
+  text-decoration-color: var(--gold-light);
+}
+
 /* RESPONSIVE */
 @media(max-width: 900px) {
   .society-grid {

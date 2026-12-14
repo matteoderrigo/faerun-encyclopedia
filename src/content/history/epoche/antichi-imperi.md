@@ -1,6 +1,6 @@
 # Antichi imperi
-*L'età delle grandi civiltà elfiche, delle guerre ancestrali e dei primi imperi.*
 ---
+*L'età delle grandi civiltà elfiche, delle guerre ancestrali e dei primi imperi.*
 
 ## La Prima Fioritura (−24.000 / −12.000 DR)
 

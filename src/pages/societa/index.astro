@@ -16,10 +16,10 @@ const { Content: IntroductionContent } = introduction
 
 // ELENCO DELLE FAZIONI
 const factions = [
-  { id: "alleanza-lord", title: "Alleanza dei Lord" },
+  { id: "alleanza-lord", title: "Alleanza dei Lord", logo: "/faerun-encyclopedia/images/Fazioni/alleanza-lord-logo.png" },
   { id: "zhentarim", title: "Zhentarim" },
   { id: "arpisti", title: "Arpisti" },
-  { id: "ordine-guanto", title: "Ordine del Guanto" },
+  { id: "ordine-guanto", title: "Ordine del Guanto d'Arme" },
   { id: "enclave-smeraldo", title: "Enclave di Smeraldo" }
 ];
 
@@ -72,8 +72,9 @@ const factionContent = await Promise.all(
         <div class="society-grid">
           {factions.map((faction) => (
             <a class="society-link" href={`#${faction.id}`}>
-              {faction.title}
-            </a>
+            <img src={faction.logo} alt={`Emblema ${faction.title}`} />
+            <span>{faction.title}</span>
+          </a>
           ))}
         </div>
 
@@ -206,6 +207,14 @@ const factionContent = await Promise.all(
   text-align: center;
   text-decoration: none;
   transition: background .2s, border-color .2s, color .2s;
+}
+
+.society-link img {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 12px;
 }
 
 .society-link:hover {

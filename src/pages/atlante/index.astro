@@ -3,7 +3,6 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection, render } from "astro:content";
 
-const entries = await getCollection("places");
 const atlasContent = await getCollection("atlas");
 
 const introduction = atlasContent.find(
@@ -53,17 +52,6 @@ const regionalContent = await Promise.all(
   })
 );
 
-const getImageSrc = (image) => {
-  if (!image?.trim()) return "";
-
-  if (image.startsWith("http")) return image;
-
-  if (image.startsWith("/faerun-encyclopedia/")) {
-    return image;
-  }
-
-  return `${import.meta.env.BASE_URL}${image.replace(/^\/+/, "")}`;
-};
 ---
 
 <BaseLayout title="Atlante">
@@ -181,44 +169,7 @@ const getImageSrc = (image) => {
   );
 })}
 
-    <!-- LUOGHI CONOSCIUTI -->
-
-    <section class="places-section">
-      <div class="section-heading">
-        <div class="eyebrow">ESPLORAZIONE</div>
-        <h2>Luoghi conosciuti</h2>
-        <p>Regioni, città e località scoperte o di cui avete sentito parlare.</p>
-      </div>
-
-      <div class="map-grid">
-        {entries.map((p) => (
-          <a
-            class="map-card"
-            href={`${import.meta.env.BASE_URL}/atlante/${p.id}/`}
-          >
-            <div class="map-image-container">
-              {p.data.image?.trim() ? (
-                <img
-                  src={getImageSrc(p.data.image)}
-                  alt={`Mappa di ${p.data.title}`}
-                  loading="lazy"
-                />
-              ) : (
-                <div class="map-image-empty"></div>
-              )}
-            </div>
-
-            <div class="map-card-body">
-              <span class="map-category">
-                {p.data.category ?? "LUOGO"}
-              </span>
-
-              <h3>{p.data.title}</h3>
-            </div>
-          </a>
-        ))}
-      </div>
-    </section>
+    
   </div>
 </BaseLayout>
 
@@ -452,93 +403,6 @@ const getImageSrc = (image) => {
     margin: 0 0 16px;
   }
 
-  /* LUOGHI CONOSCIUTI */
-
-  .places-section {
-    margin-top: 48px;
-  }
-
-  .section-heading {
-    margin-bottom: 22px;
-  }
-
-  .section-heading h2 {
-    color: #f0eee7;
-    font: 600 26px 'Spectral', serif;
-    margin: 5px 0;
-  }
-
-  .section-heading p {
-    color: #bfae90;
-    font-size: 14px;
-    margin: 0;
-  }
-
-  .map-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-  }
-
-  .map-card {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    background: linear-gradient(145deg, #202830, #191f25);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    text-decoration: none;
-    transition: transform 0.2s, border-color 0.2s;
-  }
-
-  .map-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--gold);
-  }
-
-  .map-image-container {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    background: #151b20;
-  }
-
-  .map-image-container img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center;
-  }
-
-  .map-image-empty {
-    width: 100%;
-    height: 100%;
-    background: #151b20;
-  }
-
-  .map-card-body {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    padding: 16px;
-  }
-
-  .map-card-body h3 {
-    color: #f0eee7;
-    font: 600 21px 'Spectral', serif;
-    margin: 0;
-  }
-
-  @media (max-width: 900px) {
-    .map-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
   @media (max-width: 700px) {
     .regions-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -550,9 +414,6 @@ const getImageSrc = (image) => {
   }
 
   @media (max-width: 550px) {
-    .map-grid {
-      grid-template-columns: 1fr;
-    }
 
     .world-map {
       padding: 12px;

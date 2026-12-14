@@ -1,1 +1,3 @@
-
+# Sottosuolo
+---
+Sotto Faerûn si estende un sub-continente fatto di un infinito dedalo di gallerie, tunnel e gigantesche caverne, la maggior parte delle quali collegate fra loro, scavato nella terra dai nani e da altre razze antiche. Il termine originariamente apparso per AD&D 1ª edizione nel "Dungeoneer's Survival Guide" e come parte integrante di Greyhawk, è universalmente riconosciuta da tutti gli abitanti come la zona più pericolosa di Faerûn. Località importanti sono Menzoberranzan (la città drow più grande), Mithral Hall e Skullport (chiamato Porto dell'Ombra, è il "negativo" sotterraneo di Waterdeep situato al terzo livello di Sottomonte).

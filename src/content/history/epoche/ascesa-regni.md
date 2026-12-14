@@ -1,8 +1,6 @@
 # Ascesa dei Regni
-
-*L'espansione delle civiltà umane e la nascita delle grandi potenze di Faerûn.*
-
 ---
+*L'espansione delle civiltà umane e la nascita delle grandi potenze di Faerûn.*
 
 ## L'Era dell'Umanità (−3.000 / 1.000 DR)
 

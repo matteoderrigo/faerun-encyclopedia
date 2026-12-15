@@ -1,12 +1,7 @@
-
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
-const places = [
-  "Costa della Spada",
-  "Neverwinter",
-  "Phandalin"
-];
+const base = import.meta.env.BASE_URL;
 ---
 
 <BaseLayout title="Luoghi conosciuti">
@@ -17,78 +12,212 @@ const places = [
     <h1 class="page-title">Luoghi Conosciuti</h1>
 
     <p class="lead">
-      Tutti i luoghi che avete esplorato durante le vostre avventure
+      Le terre esplorate e i luoghi scoperti durante le vostre avventure.
     </p>
 
-    <section class="known-places-grid">
-      {places.map((place) => (
-        <div class="known-place-card">
-          <span>{place}</span>
-        </div>
-      ))}
+    <!-- COSTA DELLA SPADA -->
+    <section class="region-section" id="costa-della-spada">
+
+      <h2 class="region-title">Costa della Spada</h2>
+
+      <p class="region-subtitle">
+        Una vasta distesa di terre lungo la costa occidentale di Faerûn,
+        tra città commerciali, insediamenti isolati e territori selvaggi.
+      </p>
+
+      <hr />
+
+      <!-- MAPPA REGIONALE -->
+      <figure class="region-map">
+        <img
+          src={`${base}images/Mappe/costaspada2.jpg`}
+          alt="Mappa della Costa della Spada settentrionale e della Valle del Dessarin"
+          loading="lazy"
+        />
+        <figcaption>
+          La Costa della Spada settentrionale e le terre circostanti.
+        </figcaption>
+      </figure>
+
+      <!-- DESCRIZIONE -->
+      <div class="region-description">
+
+        <h3>La regione</h3>
+
+        <p>
+          La <strong>Costa della Spada</strong> si estende lungo il litorale
+          occidentale di Faerûn, affacciandosi sul Mare delle Spade.
+          È una regione vasta e variegata, caratterizzata da importanti
+          città costiere, piccoli villaggi, antiche foreste e territori
+          ancora selvaggi.
+        </p>
+
+        <p>
+          Le strade e le rotte commerciali collegano numerosi insediamenti,
+          favorendo gli scambi tra le comunità della costa e quelle
+          dell'entroterra. Tuttavia, lontano dai centri abitati, non mancano
+          pericoli: bande di predoni, creature mostruose e antiche rovine
+          rendono molti territori difficili da attraversare.
+        </p>
+
+        <p>
+          Tra le località che avete già avuto modo di conoscere si trovano
+          <a href={`${base}luoghi/neverwinter/`}>Neverwinter</a>,
+          importante città della costa settentrionale, e
+          <a href={`${base}luoghi/phandalin/`}>Phandalin</a>,
+          un piccolo insediamento situato nell'entroterra, nei pressi
+          delle Montagne della Spada.
+        </p>
+
+        <h3>Territori conosciuti</h3>
+
+        <p>
+          L'area settentrionale della regione comprende il Bosco di
+          Neverwinter, le Montagne della Spada e la Valle del Dessarin.
+          Questi territori costituiscono lo scenario delle prime avventure
+          intraprese dal gruppo.
+        </p>
+
+      </div>
+
+      <!-- MAPPA DI DETTAGLIO -->
+      <div class="detail-map-section">
+
+        <h3>L'area di Neverwinter e Phandalin</h3>
+
+        <p>
+          Una rappresentazione più dettagliata dei territori attorno
+          a Neverwinter e Phandalin, con le principali strade,
+          foreste, montagne e località circostanti.
+        </p>
+
+        <figure class="region-map detail-map">
+          <img
+            src={`${base}images/Mappe/costaspada.png`}
+            alt="Mappa dettagliata del Bosco di Neverwinter e dei territori attorno a Phandalin"
+            loading="lazy"
+          />
+          <figcaption>
+            Il Bosco di Neverwinter e i territori circostanti.
+          </figcaption>
+        </figure>
+
+      </div>
+
     </section>
 
   </div>
 </BaseLayout>
 
 <style>
-.known-places-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-  margin-top: 35px;
+.region-section {
+  margin-top: 42px;
 }
 
-.known-place-card {
-  min-height: 105px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 15px;
-  box-sizing: border-box;
+.region-title {
+  margin: 0;
+  color: #E5C98F;
+  font-family: 'Spectral', serif;
+  font-size: 30px;
+  font-weight: 600;
+}
 
-  background: linear-gradient(
-    145deg,
-    #59452e,
-    #49392b 50%,
-    #30271f
-  );
+.region-subtitle {
+  margin: 4px 0 0;
+  color: #D8C9AD;
+  font-family: 'Spectral', serif;
+  font-size: 17px;
+  font-style: italic;
+}
 
-  border: 2px solid #9a8055;
+.region-section > hr {
+  border: 0;
+  border-top: 1px solid #C7A66A;
+  margin: 12px 0 24px;
+}
+
+.region-map {
+  margin: 25px 0 35px;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid #9A8055;
   border-radius: 4px;
-
-  box-shadow:
-    0 5px 16px rgba(0, 0, 0, 0.25),
-    inset 0 0 10px rgba(0, 0, 0, 0.2);
-
-  color: #e5c98f;
-  font: 600 18px 'Spectral', serif;
   text-align: center;
-
-  transition:
-    border-color 0.2s ease,
-    background 0.2s ease;
 }
 
-.known-place-card:hover {
-  border-color: #e5c98f;
-  background: linear-gradient(
-    145deg,
-    #655037,
-    #51402f 50%,
-    #382d22
-  );
+.region-map img {
+  display: block;
+  width: 100%;
+  max-height: 650px;
+  object-fit: contain;
+  margin: 0 auto;
 }
 
-@media (max-width: 900px) {
-  .known-places-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.region-map figcaption {
+  margin-top: 10px;
+  color: #BFAE90;
+  font-family: 'Spectral', serif;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.region-description {
+  max-width: 100%;
+}
+
+.region-description h3,
+.detail-map-section h3 {
+  margin: 30px 0 10px;
+  color: #E5C98F;
+  font-family: 'Spectral', serif;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.region-description p,
+.detail-map-section p {
+  color: #D8C9AD;
+  font-size: 16px;
+  line-height: 1.8;
+  text-align: justify;
+  margin: 0 0 16px;
+}
+
+.region-description strong {
+  color: #E5C98F;
+  font-weight: 600;
+}
+
+.detail-map-section {
+  margin-top: 38px;
+}
+
+.detail-map {
+  max-width: 720px;
+  margin: 25px auto 0;
+}
+
+.detail-map img {
+  max-height: 850px;
+}
+
+@media (max-width: 700px) {
+  .region-title {
+    font-size: 26px;
   }
-}
 
-@media (max-width: 550px) {
-  .known-places-grid {
-    grid-template-columns: 1fr;
+  .region-subtitle {
+    font-size: 15px;
+  }
+
+  .region-map {
+    padding: 6px;
+  }
+
+  .region-description p,
+  .detail-map-section p {
+    text-align: left;
+    font-size: 15px;
   }
 }
 </style>

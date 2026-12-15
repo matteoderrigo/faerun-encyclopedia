@@ -8,7 +8,7 @@ title: Il Nord
 
 ## Le Città
 
-Attraversata dalla Strada Alta, alla foce dell'omonimo fiume sorge la città di [**Neverwinter**](/faerun-encyclopedia/luoghi/#neverwinter), detta anche *il Gioiello del Nord*. Le calde acque del fiume, riscaldate dal vulcano Hotenow, mantengono la temperatura mite per tutto l'anno favorendo la presenza di giardini, coltivazioni ed aree verdi. Alle pendici delle Montagne della Spada si trova invece il piccolo insediamento di [**Phandalin**](/faerun-encyclopedia/luoghi/#phandalin), una comunità di frontiera composta da agricoltori, artigiani, mercanti, minatori e cercatori di fortuna. L'attuale villaggio sorge sui resti di quello che doveva essere un antico insediamento più grande andato distrutto nel tempo. 
+Attraversata dalla Strada Alta, alla foce dell'omonimo fiume sorge la città di [**Neverwinter**](/faerun-encyclopedia/luoghi/neverwinter), detta anche *il Gioiello del Nord*. Le calde acque del fiume, riscaldate dal vulcano Hotenow, mantengono la temperatura mite per tutto l'anno favorendo la presenza di giardini, coltivazioni ed aree verdi. Alle pendici delle Montagne della Spada si trova invece il piccolo insediamento di [**Phandalin**](/faerun-encyclopedia/luoghi/phandalin), una comunità di frontiera composta da agricoltori, artigiani, mercanti, minatori e cercatori di fortuna. L'attuale villaggio sorge sui resti di quello che doveva essere un antico insediamento più grande andato distrutto nel tempo. 
 
 ## La Regione
 

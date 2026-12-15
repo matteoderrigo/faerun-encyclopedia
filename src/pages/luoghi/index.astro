@@ -1,4 +1,3 @@
-
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection, render } from "astro:content";
@@ -15,6 +14,32 @@ const { Content } = nord
   <div class="page">
 
     <div class="eyebrow">IL MONDO · LUOGHI CONOSCIUTI</div>
+
+    <section class="known-places">
+      <div class="known-places-frame">
+        <div class="known-places-heading">
+          <span class="ornament">✦</span>
+          <h2>Insediamenti conosciuti</h2>
+          <span class="ornament">✦</span>
+        </div>
+
+        <div class="known-places-grid">
+          <a
+            class="known-place-link"
+            href={`${import.meta.env.BASE_URL}luoghi/neverwinter/`}
+          >
+            Neverwinter
+          </a>
+
+          <a
+            class="known-place-link"
+            href={`${import.meta.env.BASE_URL}luoghi/phandalin/`}
+          >
+            Phandalin
+          </a>
+        </div>
+      </div>
+    </section>
 
     <h1 class="page-title">Il Nord</h1>
 
@@ -40,6 +65,94 @@ const { Content } = nord
 </BaseLayout>
 
 <style>
+/* INSEDIAMENTI CONOSCIUTI */
+
+.known-places {
+  margin-top: 28px;
+  margin-bottom: 30px;
+}
+
+.known-places-frame {
+  position: relative;
+  padding: 28px 30px 20px;
+  background: linear-gradient(
+    145deg,
+    #59452e,
+    #49392b 50%,
+    #30271f
+  );
+  border: 2px solid #9a8055;
+  border-radius: 7px;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.3),
+    inset 0 0 18px rgba(0, 0, 0, 0.3);
+}
+
+.known-places-frame::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(199, 166, 106, 0.55);
+  pointer-events: none;
+}
+
+.known-places-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.known-places-heading h2 {
+  margin: 0;
+  color: #e5c98f;
+  font: 600 25px 'Spectral', serif;
+  text-align: center;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.known-places-heading .ornament {
+  color: #c7a66a;
+  font-size: 18px;
+}
+
+.known-places-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+.known-place-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 9px 10px;
+  box-sizing: border-box;
+  color: #e0d4c1;
+  background: rgba(25, 20, 15, 0.28);
+  border: 1px solid rgba(199, 166, 106, 0.3);
+  border-radius: 4px;
+  font: 500 14px 'Spectral', serif;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.known-place-link:hover {
+  color: #f0d9a8;
+  background: rgba(199, 166, 106, 0.16);
+  border-color: #c7a66a;
+}
+
+
+/* MAPPA E DESCRIZIONE DELLA REGIONE */
+
 .region-layout {
   display: block;
   margin-top: 30px;
@@ -67,14 +180,6 @@ const { Content } = nord
     #30271f 45%,
     #493a2b
   );
-
-  border: 2px solid #9a8055;
-  border-radius: 4px;
-
-  box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.35),
-    inset 0 0 12px rgba(0, 0, 0, 0.4);
-}  
 
   border: 2px solid #9a8055;
   border-radius: 4px;
@@ -150,6 +255,9 @@ const { Content } = nord
   color: var(--gold-light);
 }
 
+
+/* TITOLO DELLA PAGINA */
+
 .page-title {
   position: relative;
   padding-bottom: 14px;
@@ -172,6 +280,9 @@ const { Content } = nord
   );
 }
 
+
+/* RESPONSIVE */
+
 @media (max-width: 850px) {
   .region-map {
     float: none;
@@ -181,7 +292,26 @@ const { Content } = nord
   }
 }
 
+@media (max-width: 700px) {
+  .known-places-frame {
+    padding: 24px 18px 18px;
+  }
+}
+
 @media (max-width: 550px) {
+  .known-places-heading h2 {
+    font-size: 20px;
+  }
+
+  .known-places-grid {
+    gap: 8px;
+  }
+
+  .known-place-link {
+    font-size: 13px;
+    padding: 8px 5px;
+  }
+
   .region-description {
     font-size: 15px;
   }

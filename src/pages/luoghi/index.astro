@@ -6,25 +6,25 @@ import { getCollection, render } from "astro:content";
 const base = import.meta.env.BASE_URL;
 
 const places = await getCollection("places");
-const costa = places.find((place) => place.id === "costa-spada");
+const nord = places.find((place) => place.id === "nord");
 
-const { Content } = costa
-  ? await render(costa)
+const { Content } = nord
+  ? await render(nord)
   : { Content: null };
 ---
 
-<BaseLayout title="Costa della Spada">
+<BaseLayout title="Il Nord">
   <div class="page">
 
     <div class="eyebrow">IL MONDO · LUOGHI CONOSCIUTI</div>
 
-    <h1 class="page-title">Costa della Spada</h1>
+    <h1 class="page-title">Il Nord</h1>
 
     <section class="region-layout">
 
       <figure class="region-map">
         <img
-          src="/faerun-encyclopedia/images/Mappe/costaspada.png"
+          src="/faerun-encyclopedia/images/Mappe/nord.png"
           alt="Mappa della regione attorno a Neverwinter e Phandalin"
         />
         <figcaption>

@@ -17,9 +17,9 @@ export async function getStaticPaths() {
 const { place } = Astro.props;
 const { Content } = await render(place);
 
-const base = import.meta.env.BASE_URL;
+
 const isCity = ["Città", "Villaggio"].includes(place.data.category);
-const mapSrc = `${base}images/Mappe/${place.id}.png`;
+const mapSrc = "/faerun-encyclopedia/images/Mappe/phandalin.png";
 ---
 
 <BaseLayout title={place.data.title}>

@@ -41,16 +41,22 @@ const { Content } = nord
 
 <style>
 .region-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
-  gap: 30px;
-  align-items: start;
+  display: block;
   margin-top: 30px;
+}
+
+.region-layout::after {
+  content: "";
+  display: block;
+  clear: both;
 }
 
 .region-map {
   position: relative;
-  margin: 0;
+  float: left;
+  width: 40%;
+  max-width: 420px;
+  margin: 0 28px 18px 0;
   padding: 9px;
   box-sizing: border-box;
   overflow: hidden;
@@ -61,6 +67,14 @@ const { Content } = nord
     #30271f 45%,
     #493a2b
   );
+
+  border: 2px solid #9a8055;
+  border-radius: 4px;
+
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    inset 0 0 12px rgba(0, 0, 0, 0.4);
+}  
 
   border: 2px solid #9a8055;
   border-radius: 4px;
@@ -103,9 +117,17 @@ const { Content } = nord
 
 .region-description :global(h2) {
   margin: 0 0 12px;
+  padding-bottom: 9px;
   color: #E5C98F;
   font-family: 'Spectral', serif;
   font-size: 23px;
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(
+    to right,
+    #C7A66A,
+    #E5C98F 50%,
+    transparent
+  ) 1;
 }
 
 .region-description :global(h2:not(:first-child)) {
@@ -151,13 +173,11 @@ const { Content } = nord
 }
 
 @media (max-width: 850px) {
-  .region-layout {
-    grid-template-columns: 1fr;
-  }
-
   .region-map {
+    float: none;
+    width: 100%;
     max-width: 520px;
-    margin: 0 auto;
+    margin: 0 auto 24px;
   }
 }
 

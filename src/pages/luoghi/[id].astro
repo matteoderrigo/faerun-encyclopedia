@@ -6,7 +6,9 @@ import { getCollection, render } from "astro:content";
 export async function getStaticPaths() {
   const places = await getCollection("places");
 
-  return places.map((place) => ({
+ return places
+  .filter((place) => ["Città", "Villaggio"].includes(place.data.category))
+  .map((place) => ({
     params: { id: place.id },
     props: { place },
   }));
@@ -31,38 +33,41 @@ const mapSrc = `${base}images/Mappe/${place.id}.png`;
 
     <section class="place-layout">
 
-      {#if isCity}
-        <article class="place-info">
-          <Content />
-        </article>
+  {isCity ? (
+    <>
+      <article class="place-info">
+        <Content />
+      </article>
 
-        <figure class="place-map">
-          <img
-            src={mapSrc}
-            alt={`Mappa di ${place.data.title}`}
-          />
-          <figcaption>
-            Mappa di {place.data.title}.
-          </figcaption>
-        </figure>
-      {:else}
-        <figure class="place-map region-map">
-          <img
-            src={mapSrc}
-            alt={`Mappa di ${place.data.title}`}
-          />
-          <figcaption>
-            Territorio del {place.data.title}.
-          </figcaption>
-        </figure>
+      <figure class="place-map">
+        <img
+          src={mapSrc}
+          alt={`Mappa di ${place.data.title}`}
+        />
+        <figcaption>
+          Mappa di {place.data.title}.
+        </figcaption>
+      </figure>
+    </>
+  ) : (
+    <>
+      <figure class="place-map region-map">
+        <img
+          src={mapSrc}
+          alt={`Mappa di ${place.data.title}`}
+        />
+        <figcaption>
+          Territorio del {place.data.title}.
+        </figcaption>
+      </figure>
 
-        <article class="place-description">
-          <Content />
-        </article>
-      {/if}
+      <article class="place-description">
+        <Content />
+      </article>
+    </>
+  )}
 
-    </section>
-
+</section>
   </div>
 </BaseLayout>
 

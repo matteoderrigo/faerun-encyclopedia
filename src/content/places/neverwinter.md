@@ -5,7 +5,7 @@ category: Città
 region: Il Nord
 ---
 
-**Popolazione:** 23192
+**Popolazione:** 23.192
 
 **Razze:** Umani e Mezzelfi, in minoranza Nani, Dragonidi, Tiefling, Orchi e Mezzorchi
 

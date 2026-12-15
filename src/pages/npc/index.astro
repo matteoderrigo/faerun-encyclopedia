@@ -53,27 +53,46 @@ const getImageSrc = (image) => {
           .map((p) => (
             <article class="npc-card">
 
-              <header class="npc-header">
-                <h2>{p.data.title}</h2>
-                <div class="npc-details">
-                  <span>{p.data.race ?? "Razza sconosciuta"}</span>
-                  <span>{p.data.age ? `${p.data.age}` : "Età sconosciuta"}</span>
-                </div>
-              </header>
-
-              {p.data.image?.trim() ? (
-              <img
-                class="npc-image"
-                src={getImageSrc(p.data.image)}
-                alt={`Ritratto di ${p.data.title}`}
-                loading="lazy"
-              />
-              ) : (
-                <div class="npc-image npc-image-empty"></div>
-              )}
+              <div class="npc-image-container">
+                {p.data.image?.trim() ? (
+                  <img
+                    class="npc-image"
+                    src={getImageSrc(p.data.image)}
+                    alt={`Ritratto di ${p.data.title}`}
+                    loading="lazy"
+                  />
+                ) : (
+                  <img
+                    class="npc-image"
+                    src={getImageSrc(null)}
+                    alt="Ritratto non disponibile"
+                    loading="lazy"
+                  />
+                )}
+              </div>
 
               <div class="npc-content">
-                <p class="npc-description">{p.data.summary}</p>
+
+                <header class="npc-header">
+                  <h2>{p.data.title}</h2>
+
+                  <div class="npc-details">
+                    <span>
+                      <strong>Razza:</strong> {p.data.race ?? "Sconosciuta"}
+                    </span>
+                    <span>
+                      <strong>Età:</strong> {p.data.age ?? "Sconosciuta"}
+                    </span>
+                  </div>
+                </header>
+
+                <div class="npc-separator"></div>
+
+                <p class="npc-description">
+                  {p.data.summary}
+                </p>
+
+                <div class="npc-separator"></div>
 
                 <div class="npc-music">
                   <div class="music-label">♫ COLONNA SONORA</div>
@@ -87,8 +106,8 @@ const getImageSrc = (image) => {
                     ></iframe>
                   )}
                 </div>
-              </div>
 
+              </div>
             </article>
           ))}
       </div>
@@ -100,11 +119,10 @@ const getImageSrc = (image) => {
 
 <style>
   .npc-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex;
+    flex-direction: column;
     gap: 22px;
-    margin-top: 32px;
-    align-items: start;
+    margin-top: 28px;
   }
 
   .npc-section {
@@ -119,34 +137,38 @@ const getImageSrc = (image) => {
     margin-bottom: 22px;
   }
 
+  /* SCHEDA NPC */
+
   .npc-card {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    min-height: 780px;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 0;
     overflow: hidden;
-    background: linear-gradient(145deg, #202830, #191f25);
+
+    background: linear-gradient(
+      145deg,
+      #49392b,
+      #30271f 55%,
+      #252019
+    );
+
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: 8px;
+
+    box-shadow:
+      0 6px 18px rgba(0, 0, 0, 0.25),
+      inset 0 0 12px rgba(0, 0, 0, 0.15);
   }
 
-  .npc-header {
-    text-align: center;
-    padding: 20px 14px 16px;
-  }
+  /* RITRATTO */
 
-  .npc-header h2 {
-    font: 600 25px 'Spectral', serif;
-    color: #f0eee7;
-    margin: 0 0 9px;
-  }
-
-  .npc-details {
+  .npc-image-container {
     display: flex;
-    flex-direction: column;
-    gap: 5px;
-    color: var(--gold2);
-    font-size: 12px;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 14px;
+    background: rgba(20, 16, 12, 0.25);
+    border-right: 1px solid rgba(199, 166, 106, 0.3);
   }
 
   .npc-image {
@@ -155,70 +177,146 @@ const getImageSrc = (image) => {
     height: auto;
     aspect-ratio: 1199 / 1312;
     object-fit: contain;
-    background: #151b20;
+
+    border: 1px solid rgba(199, 166, 106, 0.45);
+    border-radius: 4px;
+
+    background: #30271f;
   }
 
-  .npc-image-empty {
-    background: #151b20;
-  }
+  /* CONTENUTO */
 
   .npc-content {
     display: flex;
     flex-direction: column;
-    flex: 1;
-    padding: 18px;
+    min-width: 0;
+    padding: 20px 24px;
   }
 
-  .npc-music {
-    margin-top: auto;
-    padding-top: 20px;
+  .npc-header {
+    margin-bottom: 14px;
   }
+
+  .npc-header h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+
+    font: 600 27px 'Spectral', serif;
+    color: #E5C98F;
+    margin: 0 0 8px;
+  }
+
+  .npc-details {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 26px;
+
+    color: #D8C9AD;
+    font: 14px 'Spectral', serif;
+  }
+
+  .npc-details strong {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* SEPARATORI */
+
+  .npc-separator {
+    width: 100%;
+    height: 1px;
+    flex-shrink: 0;
+
+    background: linear-gradient(
+      to right,
+      #C7A66A,
+      rgba(199, 166, 106, 0.35),
+      transparent
+    );
+
+    margin: 4px 0 14px;
+  }
+
+  /* DESCRIZIONE */
 
   .npc-description {
-    color: #c1c7c7;
-    font: 14px/1.7 'Spectral', serif;
-    height: 100px;
-    overflow-y: auto;
-    margin: 0;
+    color: #D8C9AD;
+    font: 15px/1.7 'Spectral', serif;
+
+    margin: 0 0 14px;
   }
 
+  /* COLONNA SONORA */
+
   .npc-music {
-    margin-top: 20px;
-    padding-top: 15px;
-    border-top: 1px solid var(--line);
+    margin-top: 0;
   }
 
   .music-label {
     color: var(--gold);
-    font-size: 9px;
+    font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.8px;
     margin-bottom: 8px;
   }
 
-  .npc-music strong {
-    display: block;
-    color: #e7d3aa;
-    font: 17px 'Spectral', serif;
-    margin-bottom: 10px;
-  }
-
   .npc-music iframe {
+    display: block;
     width: 100%;
-    height: 152px;
+    max-width: 100%;
+    height: 80px;
+
     border: 0;
-    border-radius: 9px;
+    border-radius: 8px;
   }
 
-  @media (max-width: 1000px) {
-    .npc-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* TABLET */
+
+  @media (max-width: 800px) {
+    .npc-card {
+      grid-template-columns: 180px minmax(0, 1fr);
+    }
+
+    .npc-content {
+      padding: 17px;
+    }
+
+    .npc-header h2 {
+      font-size: 24px;
     }
   }
 
+  /* SMARTPHONE */
+
   @media (max-width: 600px) {
-    .npc-grid {
+    .npc-card {
       grid-template-columns: 1fr;
+    }
+
+    .npc-image-container {
+      border-right: none;
+      border-bottom: 1px solid rgba(199, 166, 106, 0.3);
+      padding: 16px;
+    }
+
+    .npc-image {
+      width: 55%;
+      max-width: 220px;
+    }
+
+    .npc-content {
+      padding: 18px;
+    }
+
+    .npc-header h2 {
+      font-size: 25px;
+    }
+
+    .npc-details {
+      gap: 8px 18px;
     }
   }
 </style>

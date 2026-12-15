@@ -51,11 +51,34 @@ const { Content } = costa
 }
 
 .region-map {
+  position: relative;
   margin: 0;
-  padding: 10px;
-  background: rgba(0, 0, 0, 0.18);
-  border: 1px solid #9A8055;
+  padding: 9px;
+  box-sizing: border-box;
+  overflow: hidden;
+
+  background: linear-gradient(
+    135deg,
+    #59452e,
+    #30271f 45%,
+    #493a2b
+  );
+
+  border: 2px solid #9a8055;
   border-radius: 4px;
+
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    inset 0 0 12px rgba(0, 0, 0, 0.4);
+}
+
+.region-map::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(199, 166, 106, 0.55);
+  pointer-events: none;
+  z-index: 1;
 }
 
 .region-map img {

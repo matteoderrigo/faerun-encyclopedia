@@ -1,6 +1,12 @@
-# Phandalin 
 
 ---
+title: Phandalin
+category: Villaggio
+region: Il Nord
+---
 
-bla bla
+**Popolazione:** ≈300
 
+**Razze:** principalmente Umani, Mezzelfi, Gnomi, Halfling, Nani ed Elfi
+
+**Autorità locale:** Harbin Wester, Borgomastro

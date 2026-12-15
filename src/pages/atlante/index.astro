@@ -1,323 +1,449 @@
+
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection, render } from "astro:content";
 
-const places = await getCollection("places");
-const nord = places.find((place) => place.id === "nord");
+const atlasContent = await getCollection("atlas");
 
-const { Content } = nord
-  ? await render(nord)
+const introduction = atlasContent.find(
+  (entry) => entry.id === "introduzione"
+);
+
+const { Content: IntroductionContent } = introduction
+  ? await render(introduction)
   : { Content: null };
+
+// ELENCO DELLE REGIONI
+
+const regions = [
+  { id: "nord", title: "Il Nord" },
+  { id: "anauroch", title: "Anauroch" },
+  { id: "terre-centrali-occidentali", title: "Terre Centrali Occidentali" },
+  { id: "terre-intrigo", title: "Terre dell'Intrigo" },
+  { id: "terre-centrali", title: "Terre Centrali" },
+  { id: "costa-drago", title: "Costa del Drago" },
+  { id: "golfo-vilhon", title: "Golfo di Vilhon" },
+  { id: "splendente-sud", title: "Lo Splendente Sud" },
+  { id: "regni-confine", title: "Regni di Confine" },
+  { id: "vast", title: "Il Vast" },
+  { id: "terre-fredde", title: "Terre Fredde" },
+  { id: "antichi-imperi", title: "Antichi Imperi" },
+  { id: "irraggiungibile-est", title: "Irraggiungibile Est" },
+  { id: "terre-orda", title: "Terre dell'Orda" },
+  { id: "regni-isole", title: "Regni delle Isole" },
+  { id: "sottosuolo", title: "Sottosuolo" }
+];
+
+// CARICAMENTO AUTOMATICO DELLE DESCRIZIONI REGIONALI
+
+const regionalContent = await Promise.all(
+  regions.map(async (region) => {
+    const entry = atlasContent.find(
+      (item) => item.id === `regioni/${region.id}`
+    );
+
+    if (!entry) {
+      return { ...region, Content: null };
+    }
+
+    const { Content } = await render(entry);
+
+    return { ...region, Content };
+  })
+);
+
 ---
 
-<BaseLayout title="Il Nord">
+<BaseLayout title="Atlante">
   <div class="page">
+    <div class="eyebrow">IL MONDO · GEOGRAFIA E LUOGHI</div>
 
-    <div class="eyebrow">IL MONDO · LUOGHI CONOSCIUTI</div>
+    <h1 class="page-title">Atlante</h1>
 
-    <section class="known-places">
-      <div class="known-places-frame">
-        <div class="known-places-heading">
+    <p class="lead">
+      Le terre e le regioni del vasto continente di Faerûn.
+    </p>
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+
+    <section class="world-map">
+      <div id="faerun-map"></div>
+    </section>
+
+    <script
+      is:inline
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    ></script>
+
+    <script is:inline>
+      document.addEventListener("DOMContentLoaded", () => {
+        const bounds = [
+          [0, 0],
+          [6600, 10200]
+        ];
+
+        const map = L.map("faerun-map", {
+          crs: L.CRS.Simple,
+          zoomControl: true,
+          attributionControl: false,
+          scrollWheelZoom: true,
+          zoomSnap: 0.01,
+          zoomDelta: 0.5,
+          minZoom: -5,
+          maxZoom: 5
+        });
+
+        L.imageOverlay(
+          "/faerun-encyclopedia/images/Mappe/mappafaerun.jpg",
+          bounds
+        ).addTo(map);
+
+        requestAnimationFrame(() => {
+          map.invalidateSize();
+          map.fitBounds(bounds, { padding: [0, 0] });
+
+          setTimeout(() => {
+            map.invalidateSize();
+            map.fitBounds(bounds, { padding: [0, 0] });
+
+            const initialZoom = map.getZoom();
+
+            map.setMinZoom(initialZoom);
+            map.setMaxZoom(initialZoom + 4);
+            map.setMaxBounds(bounds);
+            map.setMaxBoundsViscosity(0.8);
+          }, 300);
+        });
+      });
+    </script>
+
+    {IntroductionContent && (
+      <section class="atlas-introduction">
+        <IntroductionContent />
+      </section>
+    )}
+
+    <!-- INDICE DELLE REGIONI -->
+
+    <section class="regions-index" id="regions-index">
+      <div class="regions-frame">
+        <div class="regions-heading">
           <span class="ornament">✦</span>
-          <h2>Insediamenti conosciuti</h2>
+          <h2>Le regioni di Faerûn</h2>
           <span class="ornament">✦</span>
         </div>
 
-        <div class="known-places-grid">
-          <a
-            class="known-place-link"
-            href={`${import.meta.env.BASE_URL}luoghi/neverwinter/`}
-          >
-            Neverwinter
-          </a>
-
-          <a
-            class="known-place-link"
-            href={`${import.meta.env.BASE_URL}luoghi/phandalin/`}
-          >
-            Phandalin
-          </a>
+        <div class="regions-grid">
+          {regions.map((region) => (
+            <a
+              class="region-link"
+              href={`#${region.id}`}
+            >
+              {region.title}
+            </a>
+          ))}
         </div>
       </div>
     </section>
 
-    <h1 class="page-title">Il Nord</h1>
+    <!-- DESCRIZIONI REGIONALI AUTOMATICHE -->
 
-    <section class="region-layout">
+    {regionalContent.map((region) => {
+      const RegionContent = region.Content;
 
-      <figure class="region-map">
-        <img
-          src="/faerun-encyclopedia/images/Mappe/nord.png"
-          alt="Mappa del Nord, con Neverwinter e Phandalin"
-        />
-        <figcaption>
-          Le terre del Nord, tra Neverwinter e Phandalin.
-        </figcaption>
-      </figure>
+      return RegionContent && (
+        <>
+          <section class="atlas-region" id={region.id}>
+            <RegionContent />
+          </section>
 
-      <article class="region-description">
-        {Content && <Content />}
-      </article>
-
-    </section>
+          <div class="back-links">
+            <a href="#faerun-map">↑ Torna alla mappa</a>
+            <span>·</span>
+            <a href="#regions-index">↑ Torna alle regioni</a>
+          </div>
+        </>
+      );
+    })}
 
   </div>
 </BaseLayout>
 
 <style>
-/* INSEDIAMENTI CONOSCIUTI */
+  /* MAPPA DI FAERÛN */
 
-.known-places {
-  margin-top: 28px;
-  margin-bottom: 30px;
-}
-
-.known-places-frame {
-  position: relative;
-  padding: 28px 30px 20px;
-  background: linear-gradient(
-    145deg,
-    #59452e,
-    #49392b 50%,
-    #30271f
-  );
-  border: 2px solid #9a8055;
-  border-radius: 7px;
-  box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.3),
-    inset 0 0 18px rgba(0, 0, 0, 0.3);
-}
-
-.known-places-frame::before {
-  content: "";
-  position: absolute;
-  inset: 6px;
-  border: 1px solid rgba(199, 166, 106, 0.55);
-  pointer-events: none;
-}
-
-.known-places-heading {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  margin-bottom: 24px;
-}
-
-.known-places-heading h2 {
-  margin: 0;
-  color: #e5c98f;
-  font: 600 25px 'Spectral', serif;
-  text-align: center;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.known-places-heading .ornament {
-  color: #c7a66a;
-  font-size: 18px;
-}
-
-.known-places-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 14px;
-}
-
-.known-place-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 52px;
-  padding: 9px 10px;
-  box-sizing: border-box;
-  color: #e0d4c1;
-  background: rgba(25, 20, 15, 0.28);
-  border: 1px solid rgba(199, 166, 106, 0.3);
-  border-radius: 4px;
-  font: 500 14px 'Spectral', serif;
-  text-align: center;
-  text-decoration: none;
-  transition:
-    background 0.2s,
-    border-color 0.2s,
-    color 0.2s;
-}
-
-.known-place-link:hover {
-  color: #f0d9a8;
-  background: rgba(199, 166, 106, 0.16);
-  border-color: #c7a66a;
-}
-
-
-/* MAPPA E DESCRIZIONE DELLA REGIONE */
-
-.region-layout {
-  display: block;
-  margin-top: 30px;
-}
-
-.region-layout::after {
-  content: "";
-  display: block;
-  clear: both;
-}
-
-.region-map {
-  position: relative;
-  float: left;
-  width: 40%;
-  max-width: 420px;
-  margin: 0 28px 18px 0;
-  padding: 9px;
-  box-sizing: border-box;
-  overflow: hidden;
-
-  background: linear-gradient(
-    135deg,
-    #59452e,
-    #30271f 45%,
-    #493a2b
-  );
-
-  border: 2px solid #9a8055;
-  border-radius: 4px;
-
-  box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.35),
-    inset 0 0 12px rgba(0, 0, 0, 0.4);
-}
-
-.region-map::before {
-  content: "";
-  position: absolute;
-  inset: 4px;
-  border: 1px solid rgba(199, 166, 106, 0.55);
-  pointer-events: none;
-  z-index: 1;
-}
-
-.region-map img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-}
-
-.region-map figcaption {
-  margin-top: 10px;
-  color: #BFAE90;
-  font-family: 'Spectral', serif;
-  font-size: 13px;
-  font-style: italic;
-  text-align: center;
-}
-
-.region-description {
-  color: #D8C9AD;
-  font-size: 16px;
-  line-height: 1.8;
-}
-
-.region-description :global(h2) {
-  margin: 0 0 12px;
-  padding-bottom: 9px;
-  color: #E5C98F;
-  font-family: 'Spectral', serif;
-  font-size: 23px;
-  border-bottom: 1px solid transparent;
-  border-image: linear-gradient(
-    to right,
-    #C7A66A,
-    #E5C98F 50%,
-    transparent
-  ) 1;
-}
-
-.region-description :global(h2:not(:first-child)) {
-  margin-top: 28px;
-}
-
-.region-description :global(p) {
-  margin: 0 0 16px;
-  text-align: justify;
-}
-
-.region-description :global(a) {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: var(--gold);
-  text-underline-offset: 3px;
-}
-
-.region-description :global(a:hover) {
-  color: var(--gold-light);
-}
-
-
-/* TITOLO DELLA PAGINA */
-
-.page-title {
-  position: relative;
-  padding-bottom: 14px;
-  margin-bottom: 24px;
-}
-
-.page-title::after {
-  content: "";
-  display: block;
-  width: 100%;
-  height: 1px;
-  margin-top: 14px;
-  background: linear-gradient(
-    to right,
-    transparent,
-    #C7A66A 12%,
-    #E5C98F 50%,
-    #C7A66A 88%,
-    transparent
-  );
-}
-
-
-/* RESPONSIVE */
-
-@media (max-width: 850px) {
-  .region-map {
-    float: none;
+  .world-map {
+    position: relative;
     width: 100%;
-    max-width: 520px;
-    margin: 0 auto 24px;
-  }
-}
+    margin-top: 5px;
+    padding: 9px;
+    box-sizing: border-box;
+    overflow: hidden;
 
-@media (max-width: 700px) {
-  .known-places-frame {
-    padding: 24px 18px 18px;
-  }
-}
+    background: linear-gradient(
+      135deg,
+      #59452e,
+      #30271f 45%,
+      #493a2b
+    );
 
-@media (max-width: 550px) {
-  .known-places-heading h2 {
-    font-size: 20px;
+    border: 2px solid #9a8055;
+    border-radius: 4px;
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.35),
+      inset 0 0 12px rgba(0, 0, 0, 0.4);
+
+    cursor: grab;
+    aspect-ratio: 10200 / 6600;
   }
 
-  .known-places-grid {
-    gap: 8px;
+  .world-map::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(199, 166, 106, 0.55);
+    pointer-events: none;
+    z-index: 1;
   }
 
-  .known-place-link {
+  #faerun-map {
+    width: 100%;
+    height: 100%;
+    background: #30271f;
+  }
+
+  .world-map:active {
+    cursor: grabbing;
+  }
+
+  /* COLLEGAMENTI */
+
+  .back-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+    margin-bottom: 20px;
     font-size: 13px;
-    padding: 8px 5px;
+    color: #C7A66A;
   }
 
-  .region-description {
+  .back-links a {
+    color: #C7A66A;
+    text-decoration: underline;
+    transition: color 0.2s;
+  }
+
+  .back-links a:hover {
+    color: #E5C98F;
+  }
+
+  .back-links span {
+    color: #8F7957;
+  }
+
+  /* INTRODUZIONE ATLANTE */
+
+  .atlas-introduction {
+    margin-top: 42px;
+    color: #e0d4c1;
     font-size: 15px;
+    line-height: 1.8;
   }
 
-  .region-description :global(p) {
-    text-align: left;
+  .atlas-introduction h1,
+  .atlas-introduction h2,
+  .atlas-introduction h3 {
+    color: #e5c98f;
+    font-family: 'Spectral', serif;
   }
-}
+
+  .atlas-introduction h1 {
+    font-size: 28px;
+    margin: 0 0 16px;
+  }
+
+  .atlas-introduction h2 {
+    font-size: 23px;
+    margin: 30px 0 12px;
+  }
+
+  .atlas-introduction h3 {
+    font-size: 19px;
+    margin: 24px 0 10px;
+  }
+
+  .atlas-introduction p {
+    margin: 0 0 16px;
+  }
+
+  /* INDICE DELLE REGIONI */
+
+  .regions-index {
+    margin-top: 38px;
+  }
+
+  .regions-frame {
+    position: relative;
+    padding: 28px 30px 20px;
+    background: linear-gradient(
+      145deg,
+      #59452e,
+      #49392b 50%,
+      #30271f
+    );
+    border: 2px solid #9a8055;
+    border-radius: 7px;
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.3),
+      inset 0 0 18px rgba(0, 0, 0, 0.3);
+  }
+
+  .regions-frame::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(199, 166, 106, 0.55);
+    pointer-events: none;
+  }
+
+  .regions-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+
+  .regions-heading h2 {
+    margin: 0;
+    color: #e5c98f;
+    font: 600 25px 'Spectral', serif;
+    text-align: center;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .ornament {
+    color: #c7a66a;
+    font-size: 18px;
+  }
+
+  .regions-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px 14px;
+  }
+
+  .region-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 9px 10px;
+    box-sizing: border-box;
+
+    color: #e0d4c1;
+    background: rgba(25, 20, 15, 0.28);
+    border: 1px solid rgba(199, 166, 106, 0.3);
+    border-radius: 4px;
+
+    font: 500 14px 'Spectral', serif;
+    text-align: center;
+    text-decoration: none;
+
+    transition:
+      background 0.2s,
+      border-color 0.2s,
+      color 0.2s;
+  }
+
+  .region-link:hover {
+    color: #f0d9a8;
+    background: rgba(199, 166, 106, 0.16);
+    border-color: #c7a66a;
+  }
+
+  /* DESCRIZIONI REGIONALI */
+
+  .atlas-region {
+    margin-top: 12px;
+    padding-bottom: 0;
+    color: #e0d4c1;
+    font-size: 15px;
+    line-height: 1.8;
+    scroll-margin-top: 30px;
+  }
+
+  /* TITOLI DELLE REGIONI */
+
+  .atlas-region :global(h1) {
+    color: #E5C98F;
+    font-family: 'Spectral', serif;
+    font-size: 28px;
+    line-height: 1.2;
+    margin: 0 0 4px !important;
+  }
+
+  .atlas-region :global(h2) {
+    color: #e5c98f;
+    font-family: 'Spectral', serif;
+    font-size: 23px;
+    margin: 0 0 14px;
+  }
+
+  .atlas-region :global(h3) {
+    color: #e5c98f;
+    font-family: 'Spectral', serif;
+    font-size: 19px;
+    margin: 24px 0 10px;
+  }
+
+  /* LINEA ORIZZONTALE E DISTANZE STANDARD */
+
+  .atlas-region :global(hr) {
+    border: none !important;
+    border-top: 1px solid #C7A66A !important;
+    margin: 4px 0 8px !important;
+  }
+
+  /* TESTO DELLE REGIONI */
+
+  .atlas-region :global(p) {
+    margin: 0 0 16px;
+  }
+
+  /* ADATTAMENTO A SCHERMI PIÙ PICCOLI */
+
+  @media (max-width: 700px) {
+    .regions-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .regions-frame {
+      padding: 24px 18px 18px;
+    }
+  }
+
+  @media (max-width: 550px) {
+    .world-map {
+      padding: 12px;
+    }
+
+    .regions-heading h2 {
+      font-size: 20px;
+    }
+
+    .regions-grid {
+      gap: 8px;
+    }
+
+    .region-link {
+      font-size: 13px;
+      padding: 8px 5px;
+    }
+  }
 </style>

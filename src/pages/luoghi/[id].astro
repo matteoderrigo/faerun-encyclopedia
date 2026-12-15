@@ -1,0 +1,201 @@
+
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const places = await getCollection("places");
+
+  return places.map((place) => ({
+    params: { id: place.id },
+    props: { place },
+  }));
+}
+
+const { place } = Astro.props;
+const { Content } = await render(place);
+
+const base = import.meta.env.BASE_URL;
+const isCity = ["Città", "Villaggio"].includes(place.data.category);
+const mapSrc = `${base}images/Mappe/${place.id}.png`;
+---
+
+<BaseLayout title={place.data.title}>
+  <div class="page">
+
+    <div class="eyebrow">
+      IL MONDO · LUOGHI CONOSCIUTI · {place.data.category ?? "REGIONE"}
+    </div>
+
+    <h1 class="page-title">{place.data.title}</h1>
+
+    <section class="place-layout">
+
+      {#if isCity}
+        <article class="place-info">
+          <Content />
+        </article>
+
+        <figure class="place-map">
+          <img
+            src={mapSrc}
+            alt={`Mappa di ${place.data.title}`}
+          />
+          <figcaption>
+            Mappa di {place.data.title}.
+          </figcaption>
+        </figure>
+      {:else}
+        <figure class="place-map region-map">
+          <img
+            src={mapSrc}
+            alt={`Mappa di ${place.data.title}`}
+          />
+          <figcaption>
+            Territorio del {place.data.title}.
+          </figcaption>
+        </figure>
+
+        <article class="place-description">
+          <Content />
+        </article>
+      {/if}
+
+    </section>
+
+  </div>
+</BaseLayout>
+
+<style>
+.place-layout {
+  margin-top: 30px;
+}
+
+.place-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-bottom: 30px;
+  color: #D8C9AD;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.place-info :global(p) {
+  margin: 0;
+}
+
+.place-info :global(strong) {
+  color: #E5C98F;
+}
+
+.place-map {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 9px;
+  box-sizing: border-box;
+  overflow: hidden;
+
+  background: linear-gradient(
+    135deg,
+    #59452e,
+    #30271f 45%,
+    #493a2b
+  );
+
+  border: 2px solid #9a8055;
+  border-radius: 4px;
+
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    inset 0 0 12px rgba(0, 0, 0, 0.4);
+}
+
+.place-map::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(199, 166, 106, 0.55);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.place-map img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.place-map figcaption {
+  margin-top: 10px;
+  color: #BFAE90;
+  font-family: 'Spectral', serif;
+  font-size: 13px;
+  font-style: italic;
+  text-align: center;
+}
+
+.place-description {
+  color: #D8C9AD;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.place-description :global(h2) {
+  margin: 0 0 12px;
+  padding-bottom: 9px;
+  color: #E5C98F;
+  font-family: 'Spectral', serif;
+  font-size: 23px;
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(
+    to right,
+    #C7A66A,
+    #E5C98F 50%,
+    transparent
+  ) 1;
+}
+
+.place-description :global(h2:not(:first-child)) {
+  margin-top: 28px;
+}
+
+.place-description :global(p) {
+  margin: 0 0 16px;
+  text-align: justify;
+}
+
+.page-title {
+  position: relative;
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+}
+
+.page-title::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin-top: 14px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    #C7A66A 12%,
+    #E5C98F 50%,
+    #C7A66A 88%,
+    transparent
+  );
+}
+
+@media (max-width: 550px) {
+  .place-description {
+    font-size: 15px;
+  }
+
+  .place-description :global(p) {
+    text-align: left;
+  }
+}
+</style>

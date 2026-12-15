@@ -31,7 +31,7 @@ const mapSrc = `${base}/images/Mappe/${place.id}.png`;
     </div>
 
     <a
-      class="text-link"
+      class="text-link place-back-link"
       href={`${import.meta.env.BASE_URL}/luoghi/`}
     >
       ← Luoghi conosciuti
@@ -106,6 +106,12 @@ const mapSrc = `${base}/images/Mappe/${place.id}.png`;
   display: inline-block;
   margin-top: 18px;
   margin-bottom: 12px;
+}
+
+.place-back-link {
+  display: inline-block;
+  margin-top: 30px !important;
+  margin-bottom: 18px !important;
 }
 
 .place-map {

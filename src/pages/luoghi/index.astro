@@ -1,108 +1,40 @@
+
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection, render } from "astro:content";
 
 const base = import.meta.env.BASE_URL;
+
+const places = await getCollection("places");
+const costa = places.find((place) => place.id === "costa-spada");
+
+const { Content } = costa
+  ? await render(costa)
+  : { Content: null };
 ---
 
-<BaseLayout title="Luoghi conosciuti">
+<BaseLayout title="Costa della Spada">
   <div class="page">
 
     <div class="eyebrow">IL MONDO · LUOGHI CONOSCIUTI</div>
 
-    <h1 class="page-title">Luoghi Conosciuti</h1>
+    <h1 class="page-title">Costa della Spada</h1>
 
-    <p class="lead">
-      Le terre esplorate e i luoghi scoperti durante le vostre avventure.
-    </p>
+    <section class="region-layout">
 
-    <!-- COSTA DELLA SPADA -->
-    <section class="region-section" id="costa-della-spada">
-
-      <h2 class="region-title">Costa della Spada</h2>
-
-      <p class="region-subtitle">
-        Una vasta distesa di terre lungo la costa occidentale di Faerûn,
-        tra città commerciali, insediamenti isolati e territori selvaggi.
-      </p>
-
-      <hr />
-
-      <!-- MAPPA REGIONALE -->
       <figure class="region-map">
         <img
-          src={`${base}images/Mappe/costaspada2.jpg`}
-          alt="Mappa della Costa della Spada settentrionale e della Valle del Dessarin"
-          loading="lazy"
+          src={`${base}images/Mappe/costaspada.png`}
+          alt="Mappa della regione attorno a Neverwinter e Phandalin"
         />
         <figcaption>
-          La Costa della Spada settentrionale e le terre circostanti.
+          Le terre attorno a Neverwinter e Phandalin.
         </figcaption>
       </figure>
 
-      <!-- DESCRIZIONE -->
-      <div class="region-description">
-
-        <h3>La regione</h3>
-
-        <p>
-          La <strong>Costa della Spada</strong> si estende lungo il litorale
-          occidentale di Faerûn, affacciandosi sul Mare delle Spade.
-          È una regione vasta e variegata, caratterizzata da importanti
-          città costiere, piccoli villaggi, antiche foreste e territori
-          ancora selvaggi.
-        </p>
-
-        <p>
-          Le strade e le rotte commerciali collegano numerosi insediamenti,
-          favorendo gli scambi tra le comunità della costa e quelle
-          dell'entroterra. Tuttavia, lontano dai centri abitati, non mancano
-          pericoli: bande di predoni, creature mostruose e antiche rovine
-          rendono molti territori difficili da attraversare.
-        </p>
-
-        <p>
-          Tra le località che avete già avuto modo di conoscere si trovano
-          <a href={`${base}luoghi/neverwinter/`}>Neverwinter</a>,
-          importante città della costa settentrionale, e
-          <a href={`${base}luoghi/phandalin/`}>Phandalin</a>,
-          un piccolo insediamento situato nell'entroterra, nei pressi
-          delle Montagne della Spada.
-        </p>
-
-        <h3>Territori conosciuti</h3>
-
-        <p>
-          L'area settentrionale della regione comprende il Bosco di
-          Neverwinter, le Montagne della Spada e la Valle del Dessarin.
-          Questi territori costituiscono lo scenario delle prime avventure
-          intraprese dal gruppo.
-        </p>
-
-      </div>
-
-      <!-- MAPPA DI DETTAGLIO -->
-      <div class="detail-map-section">
-
-        <h3>L'area di Neverwinter e Phandalin</h3>
-
-        <p>
-          Una rappresentazione più dettagliata dei territori attorno
-          a Neverwinter e Phandalin, con le principali strade,
-          foreste, montagne e località circostanti.
-        </p>
-
-        <figure class="region-map detail-map">
-          <img
-            src={`${base}images/Mappe/costaspada.png`}
-            alt="Mappa dettagliata del Bosco di Neverwinter e dei territori attorno a Phandalin"
-            loading="lazy"
-          />
-          <figcaption>
-            Il Bosco di Neverwinter e i territori circostanti.
-          </figcaption>
-        </figure>
-
-      </div>
+      <article class="region-description">
+        {Content && <Content />}
+      </article>
 
     </section>
 
@@ -110,47 +42,27 @@ const base = import.meta.env.BASE_URL;
 </BaseLayout>
 
 <style>
-.region-section {
-  margin-top: 42px;
-}
-
-.region-title {
-  margin: 0;
-  color: #E5C98F;
-  font-family: 'Spectral', serif;
-  font-size: 30px;
-  font-weight: 600;
-}
-
-.region-subtitle {
-  margin: 4px 0 0;
-  color: #D8C9AD;
-  font-family: 'Spectral', serif;
-  font-size: 17px;
-  font-style: italic;
-}
-
-.region-section > hr {
-  border: 0;
-  border-top: 1px solid #C7A66A;
-  margin: 12px 0 24px;
+.region-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+  gap: 30px;
+  align-items: start;
+  margin-top: 30px;
 }
 
 .region-map {
-  margin: 25px 0 35px;
-  padding: 12px;
+  margin: 0;
+  padding: 10px;
   background: rgba(0, 0, 0, 0.18);
   border: 1px solid #9A8055;
   border-radius: 4px;
-  text-align: center;
 }
 
 .region-map img {
   display: block;
   width: 100%;
-  max-height: 650px;
+  height: auto;
   object-fit: contain;
-  margin: 0 auto;
 }
 
 .region-map figcaption {
@@ -159,65 +71,60 @@ const base = import.meta.env.BASE_URL;
   font-family: 'Spectral', serif;
   font-size: 13px;
   font-style: italic;
+  text-align: center;
 }
 
 .region-description {
-  max-width: 100%;
-}
-
-.region-description h3,
-.detail-map-section h3 {
-  margin: 30px 0 10px;
-  color: #E5C98F;
-  font-family: 'Spectral', serif;
-  font-size: 22px;
-  font-weight: 600;
-}
-
-.region-description p,
-.detail-map-section p {
   color: #D8C9AD;
   font-size: 16px;
   line-height: 1.8;
-  text-align: justify;
-  margin: 0 0 16px;
 }
 
-.region-description strong {
+.region-description :global(h2) {
+  margin: 0 0 12px;
   color: #E5C98F;
-  font-weight: 600;
+  font-family: 'Spectral', serif;
+  font-size: 23px;
 }
 
-.detail-map-section {
-  margin-top: 38px;
+.region-description :global(h2:not(:first-child)) {
+  margin-top: 28px;
 }
 
-.detail-map {
-  max-width: 720px;
-  margin: 25px auto 0;
+.region-description :global(p) {
+  margin: 0 0 16px;
+  text-align: justify;
 }
 
-.detail-map img {
-  max-height: 850px;
+.region-description :global(a) {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
 }
 
-@media (max-width: 700px) {
-  .region-title {
-    font-size: 26px;
-  }
+.region-description :global(a:hover) {
+  color: var(--gold-light);
+}
 
-  .region-subtitle {
-    font-size: 15px;
+@media (max-width: 850px) {
+  .region-layout {
+    grid-template-columns: 1fr;
   }
 
   .region-map {
-    padding: 6px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 550px) {
+  .region-description {
+    font-size: 15px;
   }
 
-  .region-description p,
-  .detail-map-section p {
+  .region-description :global(p) {
     text-align: left;
-    font-size: 15px;
   }
 }
 </style>

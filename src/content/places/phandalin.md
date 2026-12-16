@@ -21,4 +21,4 @@ region: Il Nord
 
 ## Personaggi conosciuti
 
-## Attività commerciali
+## Attività commerciali {#attivita-commerciali}

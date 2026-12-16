@@ -121,7 +121,7 @@ const mapSrc = `${base}/images/Mappe/${place.id}.png`;
   padding: 0 0 18px;
   border-bottom: 1px solid #C7A66A;
   font-family: 'Spectral', serif;
-  font-size: 16px;
+  font-size: 18px;
   letter-spacing: 0.3px;
 }
 
@@ -168,8 +168,11 @@ const mapSrc = `${base}/images/Mappe/${place.id}.png`;
   color: #E5C98F;
 }
 
+/* CORNICE DELLE MAPPE INSERITE NEL MARKDOWN */
+
 .place-content :global(img) {
   display: block;
+  position: relative;
   max-width: 100%;
   height: auto;
   margin: 24px auto;
@@ -200,23 +203,14 @@ const mapSrc = `${base}/images/Mappe/${place.id}.png`;
   color: #E5C98F;
   font-family: 'Spectral', serif;
   font-size: 23px;
-  border-bottom: 1px solid transparent;
-  border-image: linear-gradient(
-    to right,
-    #C7A66A,
-    #E5C98F 50%,
-    transparent
-  ) 1;
+  border-bottom: 1px solid #C7A66A;
 }
 
 .place-description :global(h2:not(:first-child)) {
   margin-top: 28px;
 }
 
-.place-description :global(p) {
-  margin: 0 0 16px;
-  text-align: justify;
-}
+/* CORNICE DELLE MAPPE REGIONALI */
 
 .place-map {
   position: relative;
@@ -225,14 +219,17 @@ const mapSrc = `${base}/images/Mappe/${place.id}.png`;
   padding: 9px;
   box-sizing: border-box;
   overflow: hidden;
+
   background: linear-gradient(
     135deg,
     #59452e,
     #30271f 45%,
     #493a2b
   );
+
   border: 2px solid #9a8055;
   border-radius: 4px;
+
   box-shadow:
     0 8px 24px rgba(0, 0, 0, 0.35),
     inset 0 0 12px rgba(0, 0, 0, 0.4);
@@ -276,7 +273,7 @@ const mapSrc = `${base}/images/Mappe/${place.id}.png`;
 
   .city-nav {
     gap: 9px;
-    font-size: 14px;
+    font-size: 16px;
   }
 }
 </style>

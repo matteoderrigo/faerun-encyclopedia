@@ -83,6 +83,19 @@ const getImageSrc = (image) => {
               {people.map((p) => (
                 <article class="npc-card">
 
+                  <header class="npc-header">
+                    <h2>{p.data.title}</h2>
+
+                    <div class="npc-details">
+                      <span>
+                        <strong>Razza:</strong> {p.data.race ?? "Sconosciuta"}
+                      </span>
+                      <span>
+                        <strong>Età:</strong> {p.data.age ?? "Sconosciuta"}
+                      </span>
+                    </div>
+                  </header>
+
                   <div class="npc-image-container">
                     <img
                       class="npc-image"
@@ -92,43 +105,10 @@ const getImageSrc = (image) => {
                     />
                   </div>
 
-                  <div class="npc-content">
+                  <p class="npc-description">
+                    {p.data.summary}
+                  </p>
 
-                    <header class="npc-header">
-                      <h2>{p.data.title}</h2>
-
-                      <div class="npc-details">
-                        <span>
-                          <strong>Razza:</strong> {p.data.race ?? "Sconosciuta"}
-                        </span>
-                        <span>
-                          <strong>Età:</strong> {p.data.age ?? "Sconosciuta"}
-                        </span>
-                      </div>
-                    </header>
-
-                    <div class="npc-separator"></div>
-
-                    <p class="npc-description">
-                      {p.data.summary}
-                    </p>
-
-                    <div class="npc-separator"></div>
-
-                    <div class="npc-music">
-                      <div class="music-label">♫ COLONNA SONORA</div>
-
-                      {p.data.soundtrack && (
-                        <iframe
-                          src={p.data.soundtrack}
-                          title={`Colonna sonora di ${p.data.title}`}
-                          loading="lazy"
-                          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                        ></iframe>
-                      )}
-                    </div>
-
-                  </div>
                 </article>
               ))}
             </div>
@@ -282,11 +262,11 @@ const getImageSrc = (image) => {
     inset 0 0 12px rgba(0, 0, 0, 0.4);
 }
 
-/* SCHEDE NPC */
+/* GRIGLIA NPC */
 
 .npc-grid {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
   margin-top: 20px;
 }
@@ -295,11 +275,17 @@ const getImageSrc = (image) => {
   margin-bottom: 34px;
 }
 
+/* SCHEDA NPC */
+
 .npc-card {
-  display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  gap: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 480px;
+  min-width: 0;
+  box-sizing: border-box;
   overflow: hidden;
+  padding: 18px;
 
   background: linear-gradient(
     145deg,
@@ -316,54 +302,28 @@ const getImageSrc = (image) => {
     inset 0 0 12px rgba(0, 0, 0, 0.15);
 }
 
-.npc-image-container {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 14px;
-  background: rgba(20, 16, 12, 0.25);
-  border-right: 1px solid rgba(199, 166, 106, 0.3);
-}
-
-.npc-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1199 / 1312;
-  object-fit: contain;
-  border: 1px solid rgba(199, 166, 106, 0.45);
-  border-radius: 4px;
-  background: #30271f;
-}
-
-.npc-content {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: 20px 24px;
-}
+/* INTESTAZIONE */
 
 .npc-header {
+  width: 100%;
+  text-align: center;
   margin-bottom: 14px;
 }
 
 .npc-header h2 {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  flex-wrap: wrap;
-  font: 600 27px 'Spectral', serif;
+  font: 600 23px 'Spectral', serif;
   color: #E5C98F;
   margin: 0 0 8px;
 }
 
 .npc-details {
   display: flex;
-  align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
-  gap: 8px 26px;
+  gap: 4px 14px;
+
   color: #D8C9AD;
-  font: 14px 'Spectral', serif;
+  font: 13px 'Spectral', serif;
 }
 
 .npc-details strong {
@@ -371,44 +331,41 @@ const getImageSrc = (image) => {
   font-weight: 600;
 }
 
-.npc-separator {
+/* RITRATTO */
+
+.npc-image-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
-  height: 1px;
+  height: 215px;
   flex-shrink: 0;
-  background: linear-gradient(
-    to right,
-    #C7A66A,
-    rgba(199, 166, 106, 0.35),
-    transparent
-  );
-  margin: 4px 0 14px;
+  margin-bottom: 14px;
 }
+
+.npc-image {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  aspect-ratio: 1199 / 1312;
+  object-fit: contain;
+
+  border: 1px solid rgba(199, 166, 106, 0.45);
+  border-radius: 4px;
+
+  background: #30271f;
+}
+
+/* DESCRIZIONE */
 
 .npc-description {
-  color: #D8C9AD;
-  font: 15px/1.7 'Spectral', serif;
-  margin: 0 0 14px;
-}
-
-.npc-music {
-  margin-top: 0;
-}
-
-.music-label {
-  color: var(--gold);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.8px;
-  margin-bottom: 8px;
-}
-
-.npc-music iframe {
-  display: block;
   width: 100%;
-  max-width: 100%;
-  height: 80px;
-  border: 0;
-  border-radius: 8px;
+  color: #D8C9AD;
+  font: 14px/1.6 'Spectral', serif;
+  margin: 0;
+  overflow-y: auto;
 }
 
 /* MAPPE REGIONALI */
@@ -482,48 +439,25 @@ const getImageSrc = (image) => {
 
 /* TABLET */
 
-@media (max-width: 800px) {
-  .npc-card {
-    grid-template-columns: 180px minmax(0, 1fr);
-  }
-
-  .npc-content {
-    padding: 17px;
-  }
-
-  .npc-header h2 {
-    font-size: 24px;
+@media (max-width: 900px) {
+  .npc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 /* SMARTPHONE */
 
 @media (max-width: 600px) {
-  .npc-card {
+  .npc-grid {
     grid-template-columns: 1fr;
   }
 
-  .npc-image-container {
-    border-right: none;
-    border-bottom: 1px solid rgba(199, 166, 106, 0.3);
-    padding: 16px;
-  }
-
-  .npc-image {
-    width: 55%;
-    max-width: 220px;
-  }
-
-  .npc-content {
-    padding: 18px;
+  .npc-card {
+    height: 460px;
   }
 
   .npc-header h2 {
-    font-size: 25px;
-  }
-
-  .npc-details {
-    gap: 8px 18px;
+    font-size: 23px;
   }
 
   .place-content,

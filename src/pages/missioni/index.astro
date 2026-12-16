@@ -22,9 +22,15 @@ const getImageSrc = (image) => {
   return `${normalizedBase}${cleanImage}`;
 };
 
-const mainQuest = quests.find((quest) => quest.data.status === "in corso");
+// INCARICHI ATTIVI
+const activeQuests = quests
+  .filter((quest) =>
+    ["accettata", "in corso"].includes(quest.data.status)
+  )
+  .sort((a, b) => a.data.title.localeCompare(b.data.title));
 
-const otherQuests = quests
+// INCARICHI CONOSCIUTI
+const knownQuests = quests
   .filter((quest) => quest.data.status === "conosciuta")
   .sort((a, b) => a.data.title.localeCompare(b.data.title));
 ---
@@ -39,65 +45,28 @@ const otherQuests = quests
       Richieste, commissioni e lavori raccolti durante le vostre avventure.
     </p>
 
-    {mainQuest && (
-      <section class="main-quest-section">
-        <h2 class="section-title">Incarico principale</h2>
+    <!-- INCARICHI ATTIVI -->
+    {activeQuests.length > 0 && (
+      <section class="active-quests-section">
+        <h2 class="section-title">Incarichi attivi</h2>
 
-        <article class="main-quest-card">
-          {getImageSrc(mainQuest.data.image) ? (
-            <div class="main-quest-image">
-              <img
-                src={getImageSrc(mainQuest.data.image)}
-                alt={mainQuest.data.title}
-              />
-            </div>
-          ) : (
-            <div class="quest-image-placeholder">
-              <span>Immagine non disponibile</span>
-            </div>
-          )}
-
-          <div class="main-quest-content">
-            <h3>{mainQuest.data.title}</h3>
-
-            <p class="quest-contractor">
-              Contraente: <strong>{mainQuest.data.contractor ?? "Sconosciuto"}</strong>
-            </p>
-
-            <p class="quest-description">
-              {mainQuest.data.summary ?? "Nessuna descrizione disponibile."}
-            </p>
-
-            <div class="quest-reward">
-              <strong>Ricompensa: {mainQuest.data.reward ?? "Non specificata"}</strong>
-            </div>
-          </div>
-        </article>
-      </section>
-    )}
-
-    {otherQuests.length > 0 && (
-      <section class="other-quests-section">
-        <h2 class="section-title">Altri incarichi conosciuti</h2>
-
-        <div class="quest-grid">
-          {otherQuests.map((quest) => (
-            <article class="quest-card">
+        <div class="active-quest-grid">
+          {activeQuests.map((quest) => (
+            <article class="active-quest-card">
               {getImageSrc(quest.data.image) ? (
-                <div class="quest-card-image">
+                <div class="active-quest-image">
                   <img
                     src={getImageSrc(quest.data.image)}
                     alt={quest.data.title}
-                    loading="lazy"
                   />
                 </div>
               ) : (
-                <div class="quest-card-image quest-image-placeholder">
+                <div class="active-quest-image quest-image-placeholder">
                   <span>Immagine non disponibile</span>
                 </div>
               )}
 
-              <div class="quest-card-content">
+              <div class="active-quest-content">
                 <h3>{quest.data.title}</h3>
 
                 <p class="quest-contractor">
@@ -109,7 +78,9 @@ const otherQuests = quests
                 </p>
 
                 <div class="quest-reward">
-                  <strong>Ricompensa: {quest.data.reward ?? "Non specificata"}</strong>
+                  <strong>
+                    Ricompensa: {quest.data.reward ?? "Non specificata"}
+                  </strong>
                 </div>
               </div>
             </article>
@@ -117,12 +88,64 @@ const otherQuests = quests
         </div>
       </section>
     )}
+
+    <!-- INCARICHI CONOSCIUTI -->
+    {knownQuests.length > 0 && (
+      <section class="known-quests-section">
+        <h2 class="section-title">Incarichi conosciuti</h2>
+
+        <div class="known-quest-grid">
+          {knownQuests.map((quest) => (
+            <article class="known-quest-card">
+              {getImageSrc(quest.data.image) ? (
+                <div class="known-quest-image">
+                  <img
+                    src={getImageSrc(quest.data.image)}
+                    alt={quest.data.title}
+                    loading="lazy"
+                  />
+                </div>
+              ) : (
+                <div class="known-quest-image quest-image-placeholder">
+                  <span>Immagine non disponibile</span>
+                </div>
+              )}
+
+              <div class="known-quest-content">
+                <h3>{quest.data.title}</h3>
+
+                <p class="quest-contractor">
+                  Contraente: <strong>{quest.data.contractor ?? "Sconosciuto"}</strong>
+                </p>
+
+                <p class="quest-description">
+                  {quest.data.summary ?? "Nessuna descrizione disponibile."}
+                </p>
+
+                <div class="quest-reward">
+                  <strong>
+                    Ricompensa: {quest.data.reward ?? "Non specificata"}
+                  </strong>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
   </div>
 </BaseLayout>
 
 <style>
-  .main-quest-section {
+  /* TITOLI DELLE SEZIONI */
+
+  .active-quests-section {
     margin-top: 38px;
+  }
+
+  .known-quests-section {
+    margin-top: 55px;
   }
 
   .section-title {
@@ -134,51 +157,94 @@ const otherQuests = quests
     border-bottom: 1px solid #C7A66A;
   }
 
-  /* Scheda principale */
+  /* INCARICHI ATTIVI - DUE COLONNE */
 
-  .main-quest-card {
-    width: 58%;
-    max-width: 520px;
-    margin: 0 auto;
+  .active-quest-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .active-quest-card {
+    min-width: 0;
     overflow: hidden;
     background: linear-gradient(145deg, #49392b, #30271f 55%, #252019);
     border: 2px solid #9a8055;
     border-radius: 5px;
-    box-shadow: 0 6px 18px rgba(0,0,0,.3), inset 0 0 12px rgba(0,0,0,.2);
+    box-shadow:
+      0 6px 18px rgba(0,0,0,.3),
+      inset 0 0 12px rgba(0,0,0,.2);
   }
 
-  .main-quest-image,
-  .quest-card-image {
+  .active-quest-image {
     width: 100%;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
     background: #30271f;
   }
 
-  .main-quest-image {
-    aspect-ratio: 16 / 9;
-  }
-
-  .main-quest-image img,
-  .quest-card-image img {
+  .active-quest-image img,
+  .known-quest-image img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
 
-  .main-quest-content {
-    padding: 16px 20px 18px;
+  .active-quest-content {
+    padding: 20px 23px 22px;
     text-align: left;
   }
 
-  .main-quest-content h3 {
+  .active-quest-content h3 {
     color: #E5C98F;
-    font: 600 22px 'Spectral', serif;
+    font: 600 23px 'Spectral', serif;
     text-align: left;
-    margin: 0 0 6px;
+    margin: 0 0 7px;
   }
 
-  /* Contraente */
+  /* INCARICHI CONOSCIUTI - TRE COLONNE */
+
+  .known-quest-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .known-quest-card {
+    min-width: 0;
+    overflow: hidden;
+    background: linear-gradient(145deg, #49392b, #30271f 55%, #252019);
+    border: 2px solid #9a8055;
+    border-radius: 5px;
+    box-shadow:
+      0 6px 18px rgba(0,0,0,.3),
+      inset 0 0 12px rgba(0,0,0,.2);
+  }
+
+  .known-quest-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #30271f;
+  }
+
+  .known-quest-content {
+    padding: 15px 17px 18px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    height: 100%;
+  }
+
+  .known-quest-content h3 {
+    color: #E5C98F;
+    font: 600 20px 'Spectral', serif;
+    text-align: center;
+    margin: 0 0 7px;
+  }
+
+  /* ELEMENTI CONDIVISI */
 
   .quest-contractor {
     color: #D8C9AD;
@@ -194,16 +260,12 @@ const otherQuests = quests
     font-weight: 600;
   }
 
-  /* Descrizione */
-
   .quest-description {
     color: #D8C9AD;
     font: 13px/1.55 'Spectral', serif;
     text-align: left;
     margin: 12px 0;
   }
-
-  /* Ricompensa */
 
   .quest-reward {
     border-top: 1px solid #9a8055;
@@ -218,49 +280,6 @@ const otherQuests = quests
     font-weight: 600;
   }
 
-  /* Altri incarichi */
-
-  .other-quests-section {
-    margin-top: 48px;
-  }
-
-  .quest-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
-  }
-
-  .quest-card {
-    min-width: 0;
-    overflow: hidden;
-    background: linear-gradient(145deg, #49392b, #30271f 55%, #252019);
-    border: 2px solid #9a8055;
-    border-radius: 5px;
-    box-shadow: 0 6px 18px rgba(0,0,0,.3), inset 0 0 12px rgba(0,0,0,.2);
-  }
-
-  .quest-card-image {
-    aspect-ratio: 16 / 9;
-  }
-
-  .quest-card-content {
-    padding: 15px 17px 18px;
-    display: flex;
-    flex-direction: column;
-    box-sizing: border-box;
-  }
-
-  .quest-card-content h3 {
-    color: #E5C98F;
-    font: 600 20px 'Spectral', serif;
-    text-align: center;
-    margin: 0 0 7px;
-  }
-
-  .quest-card .quest-description {
-    flex: 1;
-  }
-
   .quest-image-placeholder {
     display: flex;
     align-items: center;
@@ -269,23 +288,21 @@ const otherQuests = quests
     font: italic 13px 'Spectral', serif;
   }
 
+  /* RESPONSIVE */
+
   @media (max-width: 1000px) {
-    .quest-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .active-quest-grid {
+      grid-template-columns: 1fr;
     }
 
-    .main-quest-card {
-      width: 75%;
+    .known-quest-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   @media (max-width: 600px) {
-    .quest-grid {
+    .known-quest-grid {
       grid-template-columns: 1fr;
-    }
-
-    .main-quest-card {
-      width: 100%;
     }
   }
 </style>

@@ -1,236 +1,115 @@
 
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection, render } from "astro:content";
+
+const infoEntries = await getCollection("info");
+const info = infoEntries[0];
+
+const { Content } = info
+  ? await render(info)
+  : { Content: null };
 ---
 
-<BaseLayout
-  title="Info"
-  description="Informazioni e guida alla consultazione di Faerûn Enciclopedia"
->
+<BaseLayout title="Info">
   <div class="page">
+    <div class="eyebrow">REGOLE E ACCORDI</div>
 
-    <div class="eyebrow">ENCICLOPEDIA · INFORMAZIONI</div>
-    <h1 class="page-title">Informazioni</h1>
-    <p class="lead">
-      Tutto quello che serve sapere per orientarsi nell'enciclopedia
-      e consultare le informazioni raccolte al suo interno.
-    </p>
+    <h1 class="page-title">Info</h1>
 
-    <div class="section-head">
-      <h2>Organizzazione dell'enciclopedia</h2>
-    </div>
+    <p class="lead">Regole concordate</p>
 
-    <div class="info-grid">
-
-      <article class="info-card">
-        <span class="info-icon">⌖</span>
-        <h3>Il Mondo</h3>
-        <p>
-          Raccoglie le informazioni geografiche e storiche
-          dell'ambientazione, attraverso mappe, luoghi e cronologie.
-        </p>
-      </article>
-
-      <article class="info-card">
-        <span class="info-icon">♙</span>
-        <h3>NPC</h3>
-        <p>
-          Contiene i personaggi non giocanti incontrati o conosciuti
-          durante le avventure, insieme alle attività e ai commerci.
-        </p>
-      </article>
-
-      <article class="info-card">
-        <span class="info-icon">⚑</span>
-        <h3>Compendio</h3>
-        <p>
-          Raccoglie missioni, diario degli eventi e informazioni
-          relative ai giocatori e alle loro avventure.
-        </p>
-      </article>
-
-    </div>
-
-    <div class="section-head">
-      <h2>Gestione delle missioni</h2>
-    </div>
-
-    <p class="info-description">
-      Le missioni sono organizzate in base al loro stato di avanzamento.
-      Le seguenti diciture indicano a che punto si trova ogni incarico.
-    </p>
-
-    <div class="status-list">
-
-      <div class="status-item">
-        <span class="status-dot known"></span>
-        <div>
-          <strong>Conosciuta</strong>
-          <p>Gli avventurieri sono a conoscenza dell'esistenza della missione.</p>
+    <article class="info-card">
+      {info ? (
+        <div class="info-content">
+          <Content />
         </div>
-      </div>
-
-      <div class="status-item">
-        <span class="status-dot accepted"></span>
-        <div>
-          <strong>Accettata</strong>
-          <p>Il gruppo ha deciso di occuparsi dell'incarico.</p>
-        </div>
-      </div>
-
-      <div class="status-item">
-        <span class="status-dot ongoing"></span>
-        <div>
-          <strong>In corso</strong>
-          <p>La missione è attualmente in fase di svolgimento.</p>
-        </div>
-      </div>
-
-      <div class="status-item">
-        <span class="status-dot completed"></span>
-        <div>
-          <strong>Completata</strong>
-          <p>L'incarico è stato portato a termine.</p>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="section-head">
-      <h2>Note di consultazione</h2>
-    </div>
-
-    <div class="info-note">
-      <p>
-        L'enciclopedia è un archivio in continua evoluzione.
-        Le informazioni vengono aggiornate man mano che le avventure
-        procedono e che nuovi luoghi, personaggi ed eventi vengono scoperti.
-      </p>
-      <p>
-        Non tutte le informazioni presenti nell'archivio sono
-        necessariamente conosciute da ogni avventuriero.
-      </p>
-    </div>
-
+      ) : (
+        <p class="info-empty">Nessuna informazione disponibile.</p>
+      )}
+    </article>
   </div>
 </BaseLayout>
 
 <style>
-.info-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 15px;
-  margin-top: 18px;
-}
+  .info-card {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 32px;
+    padding: 28px 32px;
+    background: linear-gradient(145deg, #49392b, #30271f 55%, #252019);
+    border: 2px solid #9a8055;
+    border-radius: 5px;
+    box-shadow:
+      0 6px 18px rgba(0,0,0,.3),
+      inset 0 0 12px rgba(0,0,0,.2);
+    position: relative;
+  }
 
-.info-card {
-  padding: 22px;
-  background: rgba(242, 235, 217, 0.06);
-  border: 1px solid rgba(199, 166, 106, 0.3);
-  border-radius: 10px;
-}
+  .info-card::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(199,166,106,.55);
+    pointer-events: none;
+  }
 
-.info-icon {
-  color: var(--gold-light);
-  font-size: 23px;
-}
+  .info-content {
+    position: relative;
+    z-index: 1;
+    color: #D8C9AD;
+    font: 15px/1.7 'Spectral', serif;
+  }
 
-.info-card h3 {
-  color: #F0E5D0;
-  font: 500 21px 'Spectral', serif;
-  margin: 14px 0 8px;
-}
+  .info-content :global(h2) {
+    color: #E5C98F;
+    font: 600 22px 'Spectral', serif;
+    margin: 22px 0 10px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #C7A66A;
+  }
 
-.info-card p,
-.info-description {
-  color: #D8C9AD;
-  font-size: 13px;
-  line-height: 1.7;
-}
+  .info-content :global(h3) {
+    color: #E5C98F;
+    font: 600 18px 'Spectral', serif;
+    margin: 18px 0 8px;
+  }
 
-.info-card p {
-  margin: 0;
-}
+  .info-content :global(p) {
+    margin: 0 0 14px;
+  }
 
-.info-description {
-  margin: 0 0 18px;
-}
+  .info-content :global(ul),
+  .info-content :global(ol) {
+    padding-left: 24px;
+    margin: 8px 0 16px;
+  }
 
-.status-list {
-  display: grid;
-  gap: 0;
-  border-top: 1px solid rgba(199, 166, 106, 0.25);
-}
+  .info-content :global(li) {
+    margin-bottom: 5px;
+  }
 
-.status-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 15px;
-  padding: 16px 10px;
-  border-bottom: 1px solid rgba(199, 166, 106, 0.25);
-}
+  .info-content :global(strong) {
+    color: #E5C98F;
+    font-weight: 600;
+  }
 
-.status-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  margin-top: 6px;
-  flex-shrink: 0;
-}
+  .info-empty {
+    color: #BFAE90;
+    font: italic 14px 'Spectral', serif;
+    margin: 0;
+  }
 
-.known {
-  background: #A8B69A;
-}
-
-.accepted {
+  .info-content :global(hr) {
+  border: none;
+  height: 1px;
   background: #C7A66A;
+  margin: 22px 0;
 }
 
-.ongoing {
-  background: #D69B62;
-}
-
-.completed {
-  background: #8FAF87;
-}
-
-.status-item strong {
-  color: #F0E5D0;
-  font: 600 16px 'Spectral', serif;
-}
-
-.status-item p {
-  color: #D8C9AD;
-  font-size: 12px;
-  line-height: 1.6;
-  margin: 3px 0 0;
-}
-
-.info-note {
-  padding: 20px 22px;
-  background: rgba(242, 235, 217, 0.06);
-  border-left: 2px solid var(--gold);
-}
-
-.info-note p {
-  color: #D8C9AD;
-  font: 14px/1.8 'Spectral', serif;
-  margin: 0 0 12px;
-}
-
-.info-note p:last-child {
-  margin-bottom: 0;
-}
-
-@media (max-width: 850px) {
-  .info-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  @media (max-width: 600px) {
+    .info-card {
+      padding: 22px 20px;
+    }
   }
-}
-
-@media (max-width: 560px) {
-  .info-grid {
-    grid-template-columns: 1fr;
-  }
-}
 </style>

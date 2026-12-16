@@ -21,5 +21,3 @@ region: Il Nord
 
 ## Personaggi Conosciuti
 
-## Esercizi Commerciali
-

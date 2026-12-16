@@ -7,3 +7,4 @@ groupOrder: 2
 order: 2
 summary: "Locandiere locale, proprietario dell'Orco Barzotto"
 image: "/faerun-encyclopedia/images/NPC/Toblen.png"
+---

@@ -4,161 +4,276 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 
 const quests = await getCollection("quests");
+
+const base = import.meta.env.BASE_URL;
+
+const getImageSrc = (image) => {
+  if (!image) return null;
+  if (image.startsWith("http")) return image;
+  if (image.startsWith(base)) return image;
+  return `${base}${image.replace(/^\/+/, "")}`;
+};
+
+const mainQuest = quests.find((quest) => quest.data.status === "in corso");
+
+const otherQuests = quests
+  .filter((quest) => quest.data.status === "conosciuta")
+  .sort((a, b) => a.data.title.localeCompare(b.data.title));
 ---
 
-<BaseLayout title="Missioni">
+<BaseLayout title="Incarichi">
   <div class="page">
     <div class="eyebrow">INCARICHI E AVVENTURE</div>
 
-    <h1 class="page-title">Missioni</h1>
+    <h1 class="page-title">Incarichi</h1>
 
     <p class="lead">
-      Gli incarichi e le richieste raccolte durante le vostre avventure.
+      Richieste, commissioni e lavori raccolti durante le vostre avventure.
     </p>
 
-    <div class="quest-grid">
-      {quests.map((quest) => (
-        <article class="quest-card">
-          <div class="quest-header">
-            <h2>{quest.data.title}</h2>
+    {mainQuest && (
+      <section class="main-quest-section">
+        <h2 class="section-title">Incarico principale</h2>
 
-            <span class={`quest-status status-${quest.data.status.replace(" ", "-")}`}>
-              {quest.data.status}
-            </span>
-          </div>
+        <article class="main-quest-card">
+          {getImageSrc(mainQuest.data.image) ? (
+            <div class="main-quest-image">
+              <img
+                src={getImageSrc(mainQuest.data.image)}
+                alt={mainQuest.data.title}
+              />
+            </div>
+          ) : (
+            <div class="quest-image-placeholder">
+              <span>Immagine non disponibile</span>
+            </div>
+          )}
 
-          <div class="quest-contractor">
-            <span>CONTRAENTE</span>
-            <strong>{quest.data.contractor ?? "Sconosciuto"}</strong>
-          </div>
+          <div class="main-quest-content">
+            <h3>{mainQuest.data.title}</h3>
 
-          <p class="quest-description">
-            {quest.data.summary ?? "Nessuna descrizione disponibile."}
-          </p>
+            <p class="quest-contractor">
+              Contraente: <strong>{mainQuest.data.contractor ?? "Sconosciuto"}</strong>
+            </p>
 
-          <div class="quest-reward">
-            <span>RICOMPENSA</span>
-            <strong>{quest.data.reward ?? "Non specificata"}</strong>
+            <p class="quest-description">
+              {mainQuest.data.summary ?? "Nessuna descrizione disponibile."}
+            </p>
+
+            <div class="quest-reward">
+              <span>RICOMPENSA</span>
+              <strong>{mainQuest.data.reward ?? "Non specificata"}</strong>
+            </div>
           </div>
         </article>
-      ))}
-    </div>
+      </section>
+    )}
+
+    {otherQuests.length > 0 && (
+      <section class="other-quests-section">
+        <h2 class="section-title">Altri incarichi conosciuti</h2>
+
+        <div class="quest-grid">
+          {otherQuests.map((quest) => (
+            <article class="quest-card">
+              {getImageSrc(quest.data.image) ? (
+                <div class="quest-card-image">
+                  <img
+                    src={getImageSrc(quest.data.image)}
+                    alt={quest.data.title}
+                    loading="lazy"
+                  />
+                </div>
+              ) : (
+                <div class="quest-card-image quest-image-placeholder">
+                  <span>Immagine non disponibile</span>
+                </div>
+              )}
+
+              <div class="quest-card-content">
+                <h3>{quest.data.title}</h3>
+
+                <p class="quest-contractor">
+                  Contraente: <strong>{quest.data.contractor ?? "Sconosciuto"}</strong>
+                </p>
+
+                <p class="quest-description">
+                  {quest.data.summary ?? "Nessuna descrizione disponibile."}
+                </p>
+
+                <div class="quest-reward">
+                  <span>RICOMPENSA</span>
+                  <strong>{quest.data.reward ?? "Non specificata"}</strong>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
   </div>
 </BaseLayout>
 
 <style>
-  .quest-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    margin-top: 30px;
+  .main-quest-section {
+    margin-top: 38px;
   }
 
-  .quest-card {
-    display: flex;
-    flex-direction: column;
-    background: linear-gradient(145deg, #202830, #191f25);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 20px;
-    min-width: 0;
+  .section-title {
+    color: #E5C98F;
+    font: 600 25px 'Spectral', serif;
+    text-align: center;
+    margin: 0 0 22px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #C7A66A;
   }
 
-  .quest-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .quest-header h2 {
-    color: #f0eee7;
-    font: 600 21px 'Spectral', serif;
-    margin: 0;
-  }
-
-  .quest-status {
-    flex-shrink: 0;
-    padding: 5px 9px;
+  .main-quest-card {
+    width: 68%;
+    max-width: 620px;
+    margin: 0 auto;
+    overflow: hidden;
+    background: linear-gradient(145deg, #49392b, #30271f 55%, #252019);
+    border: 2px solid #9a8055;
     border-radius: 5px;
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.3), inset 0 0 12px rgba(0,0,0,.2);
   }
 
-  .status-conosciuta {
-    color: #c5c9cc;
-    background: rgba(160, 170, 180, 0.15);
+  .main-quest-image,
+  .quest-card-image {
+    width: 100%;
+    overflow: hidden;
+    background: #30271f;
   }
 
-  .status-accettata {
-    color: #a9c8e8;
-    background: rgba(90, 145, 195, 0.16);
+  .main-quest-image {
+    aspect-ratio: 16 / 9;
   }
 
-  .status-in-corso {
-    color: #e8c77e;
-    background: rgba(190, 145, 55, 0.16);
+  .main-quest-image img,
+  .quest-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
-  .status-completata {
-    color: #a5d2ad;
-    background: rgba(90, 155, 100, 0.16);
+  .main-quest-content {
+    padding: 20px 24px 22px;
+    text-align: center;
+  }
+
+  .main-quest-content h3 {
+    color: #E5C98F;
+    font: 600 25px 'Spectral', serif;
+    margin: 0 0 6px;
   }
 
   .quest-contractor {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    margin-top: 16px;
-  }
-
-  .quest-contractor span,
-  .quest-reward span {
-    color: var(--gold);
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
+    color: #D8C9AD;
+    font: 14px 'Spectral', serif;
+    margin: 0;
   }
 
   .quest-contractor strong {
-    color: #e7d3aa;
-    font: 15px 'Spectral', serif;
+    color: #E5C98F;
+    font-weight: 600;
   }
 
   .quest-description {
-    color: #c1c7c7;
-    font: 14px/1.7 'Spectral', serif;
-    margin: 16px 0;
-    flex: 1;
+    color: #D8C9AD;
+    font: 14px/1.65 'Spectral', serif;
+    margin: 15px 0;
   }
 
   .quest-reward {
     display: flex;
     flex-direction: column;
     gap: 4px;
-    border-top: 1px solid var(--line);
-    padding-top: 13px;
-    margin-top: auto;
+    border-top: 1px solid #9a8055;
+    padding-top: 12px;
+    margin-top: 14px;
+  }
+
+  .quest-reward span {
+    color: #C7A66A;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
   }
 
   .quest-reward strong {
-    color: #e7d3aa;
+    color: #E5C98F;
     font: 15px 'Spectral', serif;
+  }
+
+  .other-quests-section {
+    margin-top: 48px;
+  }
+
+  .quest-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .quest-card {
+    min-width: 0;
+    overflow: hidden;
+    background: linear-gradient(145deg, #49392b, #30271f 55%, #252019);
+    border: 2px solid #9a8055;
+    border-radius: 5px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.3), inset 0 0 12px rgba(0,0,0,.2);
+  }
+
+  .quest-card-image {
+    aspect-ratio: 16 / 9;
+  }
+
+  .quest-card-content {
+    padding: 15px 17px 18px;
+    display: flex;
+    flex-direction: column;
+    height: calc(100% - 0px);
+    box-sizing: border-box;
+  }
+
+  .quest-card-content h3 {
+    color: #E5C98F;
+    font: 600 20px 'Spectral', serif;
+    text-align: center;
+    margin: 0 0 7px;
+  }
+
+  .quest-card .quest-description {
+    flex: 1;
+  }
+
+  .quest-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #BFAE90;
+    font: italic 13px 'Spectral', serif;
   }
 
   @media (max-width: 1000px) {
     .quest-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .main-quest-card {
+      width: 80%;
+    }
   }
 
   @media (max-width: 600px) {
     .quest-grid {
       grid-template-columns: 1fr;
+    }
+
+    .main-quest-card {
+      width: 100%;
     }
   }
 </style>

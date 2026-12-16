@@ -10,8 +10,16 @@ const base = import.meta.env.BASE_URL;
 const getImageSrc = (image) => {
   if (!image) return null;
   if (image.startsWith("http")) return image;
-  if (image.startsWith(base)) return image;
-  return `${base}${image.replace(/^\/+/, "")}`;
+
+  const normalizedBase = base.endsWith("/")
+    ? base
+    : `${base}/`;
+
+  const cleanImage = image.replace(/^\/+/, "");
+
+  if (image.startsWith(normalizedBase)) return image;
+
+  return `${normalizedBase}${cleanImage}`;
 };
 
 const mainQuest = quests.find((quest) => quest.data.status === "in corso");

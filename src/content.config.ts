@@ -103,5 +103,12 @@ const info = defineCollection({
   })
 });
 
+const home = defineCollection({
+  loader: glob({ base: "./src/content", pattern: "home.md" }),
+  schema: z.object({
+    title: z.string().optional()
+  })
+});
 
-export const collections = { people, characters, places, businesses, quests, atlas, history, society, info };
+
+export const collections = { people, characters, places, businesses, quests, atlas, history, society, info, home };

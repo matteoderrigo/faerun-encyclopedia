@@ -6,17 +6,16 @@ import { getCollection, render } from "astro:content";
 export async function getStaticPaths() {
   const places = await getCollection("places");
 
- return places
-  .filter((place) => ["Città", "Villaggio"].includes(place.data.category))
-  .map((place) => ({
-    params: { id: place.id },
-    props: { place },
-  }));
+  return places
+    .filter((place) => ["Città", "Villaggio"].includes(place.data.category))
+    .map((place) => ({
+      params: { id: place.id },
+      props: { place },
+    }));
 }
 
 const { place } = Astro.props;
 const { Content } = await render(place);
-
 
 const isCity = ["Città", "Villaggio"].includes(place.data.category);
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -37,45 +36,57 @@ const mapSrc = `${base}/images/Mappe/${place.id}.png`;
       ← Luoghi conosciuti
     </a>
 
-<h1 class="page-title">{place.data.title}</h1>
+    <h1 class="page-title">{place.data.title}</h1>
+
+    {isCity && (
+      <nav class="city-nav" aria-label="Navigazione della città">
+        <a href="#panoramica">Panoramica</a>
+        <span>·</span>
+        <a href="#mappa">Mappa</a>
+      </nav>
+    )}
 
     <section class="place-layout">
 
-  {isCity ? (
-    <>
-      <article class="place-info">
-        <Content />
-      </article>
+      {isCity ? (
+        <>
+          <article class="place-info" id="panoramica">
+            <Content />
+          </article>
 
-      <figure class="place-map">
-        <img
-          src={mapSrc}
-          alt={`Mappa di ${place.data.title}`}
-        />
-        <figcaption>
-          Mappa di {place.data.title}.
-        </figcaption>
-      </figure>
-    </>
-  ) : (
-    <>
-      <figure class="place-map region-map">
-        <img
-          src={mapSrc}
-          alt={`Mappa di ${place.data.title}`}
-        />
-        <figcaption>
-          Territorio del {place.data.title}.
-        </figcaption>
-      </figure>
+          <section id="mappa" class="map-section">
+            <h2>Mappa</h2>
 
-      <article class="place-description">
-        <Content />
-      </article>
-    </>
-  )}
+            <figure class="place-map">
+              <img
+                src={mapSrc}
+                alt={`Mappa di ${place.data.title}`}
+              />
+              <figcaption>
+                Mappa di {place.data.title}.
+              </figcaption>
+            </figure>
+          </section>
+        </>
+      ) : (
+        <>
+          <figure class="place-map region-map">
+            <img
+              src={mapSrc}
+              alt={`Mappa di ${place.data.title}`}
+            />
+            <figcaption>
+              Territorio del {place.data.title}.
+            </figcaption>
+          </figure>
 
-</section>
+          <article class="place-description">
+            <Content />
+          </article>
+        </>
+      )}
+
+    </section>
   </div>
 </BaseLayout>
 
@@ -88,10 +99,11 @@ const mapSrc = `${base}/images/Mappe/${place.id}.png`;
   display: flex;
   flex-wrap: wrap;
   gap: 12px 28px;
-  margin-bottom: 30px;
+  margin-bottom: 36px;
   color: #D8C9AD;
   font-size: 15px;
   line-height: 1.7;
+  scroll-margin-top: 30px;
 }
 
 .place-info :global(p) {
@@ -112,6 +124,53 @@ const mapSrc = `${base}/images/Mappe/${place.id}.png`;
   display: inline-block;
   margin-top: 30px !important;
   margin-bottom: 18px !important;
+}
+
+.city-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 0 0 30px;
+  padding: 0 0 18px;
+  border-bottom: 1px solid rgba(199, 166, 106, 0.45);
+  font-family: 'Spectral', serif;
+  font-size: 16px;
+  letter-spacing: 0.4px;
+}
+
+.city-nav a {
+  color: #E5C98F;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.city-nav a:hover {
+  color: #FFFFFF;
+}
+
+.city-nav span {
+  color: #9A8055;
+}
+
+.map-section {
+  scroll-margin-top: 30px;
+}
+
+.map-section h2 {
+  margin: 0 0 18px;
+  padding-bottom: 9px;
+  color: #E5C98F;
+  font-family: 'Spectral', serif;
+  font-size: 23px;
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(
+    to right,
+    #C7A66A,
+    #E5C98F 50%,
+    transparent
+  ) 1;
 }
 
 .place-map {
@@ -221,6 +280,11 @@ const mapSrc = `${base}/images/Mappe/${place.id}.png`;
 
   .place-description :global(p) {
     text-align: left;
+  }
+
+  .city-nav {
+    gap: 12px;
+    font-size: 15px;
   }
 }
 </style>

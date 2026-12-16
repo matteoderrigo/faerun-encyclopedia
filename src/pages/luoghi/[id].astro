@@ -42,51 +42,40 @@ const mapSrc = `${base}/images/Mappe/${place.id}.png`;
       <nav class="city-nav" aria-label="Navigazione della città">
         <a href="#panoramica">Panoramica</a>
         <span>·</span>
+        <a href="#storia">Storia</a>
+        <span>·</span>
         <a href="#mappa">Mappa</a>
+        <span>·</span>
+        <a href="#personaggi-conosciuti">Personaggi conosciuti</a>
+        <span>·</span>
+        <a href="#attivita-commerciali">Attività commerciali</a>
       </nav>
     )}
 
-    <section class="place-layout">
+    {isCity ? (
+      <article class="place-content">
+        <Content />
+      </article>
+    ) : (
+      <section class="place-layout">
 
-      {isCity ? (
-        <>
-          <article class="place-info" id="panoramica">
-            <Content />
-          </article>
+        <figure class="place-map region-map">
+          <img
+            src={mapSrc}
+            alt={`Mappa di ${place.data.title}`}
+          />
+          <figcaption>
+            Territorio del {place.data.title}.
+          </figcaption>
+        </figure>
 
-          <section id="mappa" class="map-section">
-            <h2>Mappa</h2>
+        <article class="place-description">
+          <Content />
+        </article>
 
-            <figure class="place-map">
-              <img
-                src={mapSrc}
-                alt={`Mappa di ${place.data.title}`}
-              />
-              <figcaption>
-                Mappa di {place.data.title}.
-              </figcaption>
-            </figure>
-          </section>
-        </>
-      ) : (
-        <>
-          <figure class="place-map region-map">
-            <img
-              src={mapSrc}
-              alt={`Mappa di ${place.data.title}`}
-            />
-            <figcaption>
-              Territorio del {place.data.title}.
-            </figcaption>
-          </figure>
+      </section>
+    )}
 
-          <article class="place-description">
-            <Content />
-          </article>
-        </>
-      )}
-
-    </section>
   </div>
 </BaseLayout>
 
@@ -95,22 +84,6 @@ const mapSrc = `${base}/images/Mappe/${place.id}.png`;
   margin-top: 30px;
 }
 
-.place-info {
-  display: block;
-  margin-bottom: 36px;
-  color: #D8C9AD;
-  font-size: 15px;
-  line-height: 1.7;
-  scroll-margin-top: 30px;
-}
-
-.place-info :global(p) {
-  margin: 0 0 10px;
-}
-
-.place-info :global(strong) {
-  color: #E5C98F;
-}
 .text-link {
   display: inline-block;
   margin-top: 18px;
@@ -123,18 +96,40 @@ const mapSrc = `${base}/images/Mappe/${place.id}.png`;
   margin-bottom: 18px !important;
 }
 
+.page-title {
+  position: relative;
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+}
+
+.page-title::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin-top: 14px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    #C7A66A 12%,
+    #E5C98F 50%,
+    #C7A66A 88%,
+    transparent
+  );
+}
+
 .city-nav {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 18px;
+  gap: 12px;
   margin: 0 0 30px;
   padding: 0 0 18px;
-  border-bottom: 1px solid rgba(199, 166, 106, 0.45);
+  border-bottom: 1px solid #C7A66A;
   font-family: 'Spectral', serif;
   font-size: 16px;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.3px;
 }
 
 .city-nav a {
@@ -151,12 +146,14 @@ const mapSrc = `${base}/images/Mappe/${place.id}.png`;
   color: #9A8055;
 }
 
-.map-section {
-  scroll-margin-top: 30px;
+.place-content {
+  color: #D8C9AD;
+  font-size: 16px;
+  line-height: 1.8;
 }
 
-.map-section h2 {
-  margin: 0 0 18px;
+.place-content :global(h2) {
+  margin: 34px 0 16px;
   padding-bottom: 9px;
   color: #E5C98F;
   font-family: 'Spectral', serif;
@@ -168,54 +165,40 @@ const mapSrc = `${base}/images/Mappe/${place.id}.png`;
     #E5C98F 50%,
     transparent
   ) 1;
+  scroll-margin-top: 30px;
 }
 
-.place-map {
-  position: relative;
-  max-width: 900px;
-  margin: 0 auto;
+.place-content :global(h2:first-child) {
+  margin-top: 0;
+}
+
+.place-content :global(p) {
+  margin: 0 0 16px;
+  text-align: justify;
+}
+
+.place-content :global(strong) {
+  color: #E5C98F;
+}
+
+.place-content :global(img) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 24px auto;
   padding: 9px;
   box-sizing: border-box;
-  overflow: hidden;
-
   background: linear-gradient(
     135deg,
     #59452e,
     #30271f 45%,
     #493a2b
   );
-
   border: 2px solid #9a8055;
   border-radius: 4px;
-
   box-shadow:
     0 8px 24px rgba(0, 0, 0, 0.35),
     inset 0 0 12px rgba(0, 0, 0, 0.4);
-}
-
-.place-map::before {
-  content: "";
-  position: absolute;
-  inset: 4px;
-  border: 1px solid rgba(199, 166, 106, 0.55);
-  pointer-events: none;
-  z-index: 1;
-}
-
-.place-map img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-}
-
-.place-map figcaption {
-  margin-top: 10px;
-  color: #BFAE90;
-  font-family: 'Spectral', serif;
-  font-size: 13px;
-  font-style: italic;
-  text-align: center;
 }
 
 .place-description {
@@ -248,40 +231,65 @@ const mapSrc = `${base}/images/Mappe/${place.id}.png`;
   text-align: justify;
 }
 
-.page-title {
+.place-map {
   position: relative;
-  padding-bottom: 14px;
-  margin-bottom: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 9px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    #59452e,
+    #30271f 45%,
+    #493a2b
+  );
+  border: 2px solid #9a8055;
+  border-radius: 4px;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    inset 0 0 12px rgba(0, 0, 0, 0.4);
 }
 
-.page-title::after {
+.place-map::before {
   content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(199, 166, 106, 0.55);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.place-map img {
   display: block;
   width: 100%;
-  height: 1px;
-  margin-top: 14px;
-  background: linear-gradient(
-    to right,
-    transparent,
-    #C7A66A 12%,
-    #E5C98F 50%,
-    #C7A66A 88%,
-    transparent
-  );
+  height: auto;
+  object-fit: contain;
+}
+
+.place-map figcaption {
+  margin-top: 10px;
+  color: #BFAE90;
+  font-family: 'Spectral', serif;
+  font-size: 13px;
+  font-style: italic;
+  text-align: center;
 }
 
 @media (max-width: 550px) {
+  .place-content,
   .place-description {
     font-size: 15px;
   }
 
+  .place-content :global(p),
   .place-description :global(p) {
     text-align: left;
   }
 
   .city-nav {
-    gap: 12px;
-    font-size: 15px;
+    gap: 9px;
+    font-size: 14px;
   }
 }
 </style>

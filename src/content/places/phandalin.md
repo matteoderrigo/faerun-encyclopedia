@@ -17,6 +17,8 @@ region: Il Nord
 
 ## Mappa
 
+![Mappa di Phandalin](/faerun-encyclopedia/images/Mappe/phandalin.png)
+
 ## Personaggi conosciuti
 
 ## Attività commerciali

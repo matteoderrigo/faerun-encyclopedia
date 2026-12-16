@@ -20,6 +20,25 @@ const { Content } = await render(place);
 const isCity = ["Città", "Villaggio"].includes(place.data.category);
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const mapSrc = `${base}/images/Mappe/${place.id}.png`;
+
+// NPC appartenenti alla città
+const people = isCity
+  ? (await getCollection("people"))
+      .filter((p) => p.data.group === place.data.title)
+      .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999))
+  : [];
+
+const getImageSrc = (image) => {
+  if (!image) return `${import.meta.env.BASE_URL}images/NPC/Sconosciuto.png`;
+
+  if (image.startsWith("http")) return image;
+
+  if (image.startsWith("/faerun-encyclopedia/")) {
+    return image;
+  }
+
+  return `${import.meta.env.BASE_URL}${image.replace(/^\/+/, "")}`;
+};
 ---
 
 <BaseLayout title={place.data.title}>
@@ -53,9 +72,69 @@ const mapSrc = `${base}/images/Mappe/${place.id}.png`;
     )}
 
     {isCity ? (
-      <article class="place-content">
-        <Content />
-      </article>
+      <>
+        <article class="place-content">
+          <Content />
+        </article>
+
+        {people.length > 0 && (
+          <div class="city-npc-list">
+            <div class="npc-grid">
+              {people.map((p) => (
+                <article class="npc-card">
+
+                  <div class="npc-image-container">
+                    <img
+                      class="npc-image"
+                      src={getImageSrc(p.data.image)}
+                      alt={`Ritratto di ${p.data.title}`}
+                      loading="lazy"
+                    />
+                  </div>
+
+                  <div class="npc-content">
+
+                    <header class="npc-header">
+                      <h2>{p.data.title}</h2>
+
+                      <div class="npc-details">
+                        <span>
+                          <strong>Razza:</strong> {p.data.race ?? "Sconosciuta"}
+                        </span>
+                        <span>
+                          <strong>Età:</strong> {p.data.age ?? "Sconosciuta"}
+                        </span>
+                      </div>
+                    </header>
+
+                    <div class="npc-separator"></div>
+
+                    <p class="npc-description">
+                      {p.data.summary}
+                    </p>
+
+                    <div class="npc-separator"></div>
+
+                    <div class="npc-music">
+                      <div class="music-label">♫ COLONNA SONORA</div>
+
+                      {p.data.soundtrack && (
+                        <iframe
+                          src={p.data.soundtrack}
+                          title={`Colonna sonora di ${p.data.title}`}
+                          loading="lazy"
+                          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                        ></iframe>
+                      )}
+                    </div>
+
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
+      </>
     ) : (
       <section class="place-layout">
 
@@ -78,6 +157,18 @@ const mapSrc = `${base}/images/Mappe/${place.id}.png`;
 
   </div>
 </BaseLayout>
+
+<script>
+  const heading = document.querySelector(
+    ".place-content h2#personaggi-conosciuti"
+  );
+
+  const npcList = document.querySelector(".city-npc-list");
+
+  if (heading && npcList) {
+    heading.after(npcList);
+  }
+</script>
 
 <style>
 .place-layout {
@@ -191,6 +282,137 @@ const mapSrc = `${base}/images/Mappe/${place.id}.png`;
     inset 0 0 12px rgba(0, 0, 0, 0.4);
 }
 
+/* SCHEDE NPC */
+
+.npc-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 20px;
+}
+
+.city-npc-list {
+  margin-bottom: 34px;
+}
+
+.npc-card {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 0;
+  overflow: hidden;
+
+  background: linear-gradient(
+    145deg,
+    #49392b,
+    #30271f 55%,
+    #252019
+  );
+
+  border: 1px solid var(--line);
+  border-radius: 8px;
+
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.25),
+    inset 0 0 12px rgba(0, 0, 0, 0.15);
+}
+
+.npc-image-container {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 14px;
+  background: rgba(20, 16, 12, 0.25);
+  border-right: 1px solid rgba(199, 166, 106, 0.3);
+}
+
+.npc-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1199 / 1312;
+  object-fit: contain;
+  border: 1px solid rgba(199, 166, 106, 0.45);
+  border-radius: 4px;
+  background: #30271f;
+}
+
+.npc-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 20px 24px;
+}
+
+.npc-header {
+  margin-bottom: 14px;
+}
+
+.npc-header h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  font: 600 27px 'Spectral', serif;
+  color: #E5C98F;
+  margin: 0 0 8px;
+}
+
+.npc-details {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  color: #D8C9AD;
+  font: 14px 'Spectral', serif;
+}
+
+.npc-details strong {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.npc-separator {
+  width: 100%;
+  height: 1px;
+  flex-shrink: 0;
+  background: linear-gradient(
+    to right,
+    #C7A66A,
+    rgba(199, 166, 106, 0.35),
+    transparent
+  );
+  margin: 4px 0 14px;
+}
+
+.npc-description {
+  color: #D8C9AD;
+  font: 15px/1.7 'Spectral', serif;
+  margin: 0 0 14px;
+}
+
+.npc-music {
+  margin-top: 0;
+}
+
+.music-label {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  margin-bottom: 8px;
+}
+
+.npc-music iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 80px;
+  border: 0;
+  border-radius: 8px;
+}
+
+/* MAPPE REGIONALI */
+
 .place-description {
   color: #D8C9AD;
   font-size: 16px;
@@ -209,8 +431,6 @@ const mapSrc = `${base}/images/Mappe/${place.id}.png`;
 .place-description :global(h2:not(:first-child)) {
   margin-top: 28px;
 }
-
-/* CORNICE DELLE MAPPE REGIONALI */
 
 .place-map {
   position: relative;
@@ -260,7 +480,52 @@ const mapSrc = `${base}/images/Mappe/${place.id}.png`;
   text-align: center;
 }
 
-@media (max-width: 550px) {
+/* TABLET */
+
+@media (max-width: 800px) {
+  .npc-card {
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+
+  .npc-content {
+    padding: 17px;
+  }
+
+  .npc-header h2 {
+    font-size: 24px;
+  }
+}
+
+/* SMARTPHONE */
+
+@media (max-width: 600px) {
+  .npc-card {
+    grid-template-columns: 1fr;
+  }
+
+  .npc-image-container {
+    border-right: none;
+    border-bottom: 1px solid rgba(199, 166, 106, 0.3);
+    padding: 16px;
+  }
+
+  .npc-image {
+    width: 55%;
+    max-width: 220px;
+  }
+
+  .npc-content {
+    padding: 18px;
+  }
+
+  .npc-header h2 {
+    font-size: 25px;
+  }
+
+  .npc-details {
+    gap: 8px 18px;
+  }
+
   .place-content,
   .place-description {
     font-size: 15px;

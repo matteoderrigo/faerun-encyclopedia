@@ -1,5 +1,5 @@
 ---
-title: "Problemi al Vecchio Gufo"
+title: "Sconosciuto"
 contractor: "Sconosciuto"
 summary: "Sconosciuto."
 reward: "Sconosciuta"

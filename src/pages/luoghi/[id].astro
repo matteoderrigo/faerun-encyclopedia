@@ -66,8 +66,6 @@ const getImageSrc = (image) => {
         <a href="#mappa">Mappa</a>
         <span>·</span>
         <a href="#personaggi-conosciuti">Personaggi Conosciuti</a>
-        <span>·</span>
-        <a href="#esercizi-commerciali">Esercizi Commerciali</a>
       </nav>
     )}
 
@@ -96,6 +94,12 @@ const getImageSrc = (image) => {
                     </div>
                   </header>
 
+                  <div class="npc-divider"></div>
+
+                  <p class="npc-description">
+                    {p.data.summary}
+                  </p>
+
                   <div class="npc-image-container">
                     <img
                       class="npc-image"
@@ -104,10 +108,6 @@ const getImageSrc = (image) => {
                       loading="lazy"
                     />
                   </div>
-
-                  <p class="npc-description">
-                    {p.data.summary}
-                  </p>
 
                 </article>
               ))}
@@ -280,12 +280,9 @@ const getImageSrc = (image) => {
 .npc-card {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  height: 480px;
   min-width: 0;
   box-sizing: border-box;
   overflow: hidden;
-  padding: 18px;
 
   background: linear-gradient(
     145deg,
@@ -294,26 +291,40 @@ const getImageSrc = (image) => {
     #252019
   );
 
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  border: 2px solid #9a8055;
+  border-radius: 5px;
 
   box-shadow:
-    0 6px 18px rgba(0, 0, 0, 0.25),
-    inset 0 0 12px rgba(0, 0, 0, 0.15);
+    0 6px 18px rgba(0, 0, 0, 0.3),
+    inset 0 0 12px rgba(0, 0, 0, 0.2);
+
+  position: relative;
+}
+
+/* SECONDA CORNICE INTERNA */
+
+.npc-card::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(199, 166, 106, 0.55);
+  pointer-events: none;
+  z-index: 2;
 }
 
 /* INTESTAZIONE */
 
 .npc-header {
   width: 100%;
+  box-sizing: border-box;
   text-align: center;
-  margin-bottom: 14px;
+  padding: 18px 14px 10px;
 }
 
 .npc-header h2 {
   font: 600 23px 'Spectral', serif;
   color: #E5C98F;
-  margin: 0 0 8px;
+  margin: 0 0 6px;
 }
 
 .npc-details {
@@ -331,41 +342,49 @@ const getImageSrc = (image) => {
   font-weight: 600;
 }
 
-/* RITRATTO */
+/* SEPARATORE */
 
-.npc-image-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 215px;
+.npc-divider {
+  height: 1px;
   flex-shrink: 0;
-  margin-bottom: 14px;
-}
-
-.npc-image {
-  display: block;
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  aspect-ratio: 1199 / 1312;
-  object-fit: contain;
-
-  border: 1px solid rgba(199, 166, 106, 0.45);
-  border-radius: 4px;
-
-  background: #30271f;
+  margin: 0 18px;
+  background: #C7A66A;
+  opacity: 0.8;
 }
 
 /* DESCRIZIONE */
 
 .npc-description {
+  box-sizing: border-box;
   width: 100%;
-  color: #D8C9AD;
-  font: 14px/1.6 'Spectral', serif;
+  min-height: 65px;
   margin: 0;
-  overflow-y: auto;
+  padding: 12px 18px;
+
+  color: #D8C9AD;
+  font: italic 14px/1.5 'Spectral', serif;
+  text-align: center;
+}
+
+/* RITRATTO A TUTTA LARGHEZZA */
+
+.npc-image-container {
+  width: 100%;
+  flex: 1;
+  min-height: 230px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.npc-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 230px;
+  object-fit: cover;
+  object-position: center top;
 }
 
 /* MAPPE REGIONALI */
@@ -450,10 +469,6 @@ const getImageSrc = (image) => {
 @media (max-width: 600px) {
   .npc-grid {
     grid-template-columns: 1fr;
-  }
-
-  .npc-card {
-    height: 460px;
   }
 
   .npc-header h2 {

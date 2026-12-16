@@ -1,19 +1,19 @@
+
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-
-// DATI DELLA CAMPAGNA: MODIFICALI QUANDO VUOI
-const campaignTitle = "Viaggio a Phandalin";
-const campaignSubtitle = "Consegna pericolosa";
-
-// Breve riassunto dello stato attuale della campagna
-const campaignSummary = `
-Partiti da Neverwinter ormai 4 giorni fa, il gruppo si è diviso: Bardon, Geralt (che ha addomesticato un lupo di nome Nettolemo) e Gustav sono andati ad esplorare il nascondiglio dei goblin, seguendo le tracce che portavano alla caverna; mentre Illuminazione Cosmica ha ultimato la consegna del carro. Nella caverna, i tre sono riusciti a progredire: usando il trasformismo di Bardon, ora sanno che nella caverna ci sono 12 goblin, un vice-capo, un grande capo e tre lupi (che sono stati liberati). Illuminazione invece, una volta arrivato a Phandalin, ha ricevuto solo 15 mo a persona (e non 20 come preventivato), si è stabilito dall'Orco Barzotto ed ha chiesto informazioni sul Borgomastro.
-`;
+import { getCollection, render } from "astro:content";
 
 // Informazioni sulle sessioni
+const campaignTitle = "Viaggio a Phandalin";
 const sessionsPlayed = 2;
-const nextSession = "Dom 20/12";
-const latestEvent = "Esplorazione della caverna ed arrivo a Phandalin";
+const nextSession = "20/12";
+
+const homeEntries = await getCollection("home");
+const home = homeEntries[0];
+
+const { Content } = home
+  ? await render(home)
+  : { Content: null };
 ---
 
 <BaseLayout
@@ -25,107 +25,97 @@ const latestEvent = "Esplorazione della caverna ed arrivo a Phandalin";
     <!-- IMMAGINE DI COPERTINA -->
     <section class="home-cover">
       <img
-        src={`/faerun-encyclopedia/images/Sfondo.png`}
+        src="/faerun-encyclopedia/images/Sfondo.png"
         alt="Paesaggio delle avventure"
       />
     </section>
 
     <!-- TITOLO -->
     <header class="home-heading">
-      <div class="eyebrow">UNA CAMPAGNA DI DUNGEONS & DRAGONS</div>
-
       <h1>{campaignTitle}</h1>
-
-      <p class="home-subtitle">{campaignSubtitle}</p>
     </header>
 
+    <!-- LINEA DIVISORIA -->
     <div class="ornament">
       <span></span>
       <span class="ornament-symbol">✦</span>
       <span></span>
     </div>
 
-    <!-- STATO DELLA CAMPAGNA -->
+    <!-- RIASSUNTO DA HOME.MD -->
     <section class="campaign-section">
-      <div class="section-label">IL VIAGGIO FINORA</div>
-
-      <p class="campaign-summary">{campaignSummary}</p>
+      <div class="campaign-summary">
+        {home ? (
+          <Content />
+        ) : (
+          <p>Nessun riepilogo disponibile.</p>
+        )}
+      </div>
     </section>
 
-    <!-- INFORMAZIONI -->
-    <!-- INFORMAZIONI -->
+    <!-- INFORMAZIONI SULLE SESSIONI -->
+    <section class="campaign-stats">
 
-<section class="campaign-stats">
-
-  <div class="stat-item">
-    <div class="stat-medallion">
-      <div class="stat-medallion-inner">
-        <strong>{sessionsPlayed.toString().padStart(2, "0")}</strong>
-        <span>SESSIONI</span>
+      <div class="stat-item">
+        <div class="stat-medallion">
+          <div class="stat-medallion-inner">
+            <strong>{sessionsPlayed.toString().padStart(2, "0")}</strong>
+            <span>SESSIONI</span>
+          </div>
+        </div>
+        <span class="stat-description">Giocate</span>
       </div>
-    </div>
-    <span class="stat-description">Giocate</span>
-  </div>
 
-  <div class="stat-item">
-    <div class="stat-medallion">
-      <div class="stat-medallion-inner">
-        <strong>20/12</strong>
-        <span>DOMENICA</span>
+      <div class="stat-item">
+        <div class="stat-medallion">
+          <div class="stat-medallion-inner">
+            <strong>{nextSession}</strong>
+            <span>PROSSIMA</span>
+          </div>
+        </div>
+        <span class="stat-description">Sessione</span>
       </div>
-    </div>
-    <span class="stat-description">Prossima sessione</span>
-  </div>
 
-</section>
-<div class="home-footer">
-      Tutto ciò che sapete sulla campagna è racchiuso qui.
-    </div>
+    </section>
 
   </div>
 </BaseLayout>
 
 <style>
   /* COPERTINA */
+
   .home-cover {
-  position: relative;
-  width: 100%;
-  height: 320px;
-  margin-top: 5px;
-  padding: 9px;
-  box-sizing: border-box;
-  overflow: hidden;
+    position: relative;
+    width: 100%;
+    height: 320px;
+    margin-top: 5px;
+    padding: 9px;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: linear-gradient(135deg, #59452e, #30271f 45%, #493a2b);
+    border: 2px solid #9a8055;
+    border-radius: 4px;
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.35),
+      inset 0 0 12px rgba(0, 0, 0, 0.4);
+  }
 
-  background: linear-gradient(
-    135deg,
-    #59452e,
-    #30271f 45%,
-    #493a2b
-  );
+  .home-cover::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(199, 166, 106, 0.55);
+    pointer-events: none;
+    z-index: 1;
+  }
 
-  border: 2px solid #9a8055;
-  border-radius: 4px;
-  box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.35),
-    inset 0 0 12px rgba(0, 0, 0, 0.4);
-}
-
-.home-cover::before {
-  content: "";
-  position: absolute;
-  inset: 4px;
-  border: 1px solid rgba(199, 166, 106, 0.55);
-  pointer-events: none;
-  z-index: 1;
-}
-
-.home-cover img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  object-position: center;
-}
+  .home-cover img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+  }
 
   /* TITOLO */
 
@@ -138,136 +128,115 @@ const latestEvent = "Esplorazione della caverna ed arrivo a Phandalin";
     color: #f0eee7;
     font: 600 clamp(30px, 5vw, 48px) 'Spectral', serif;
     line-height: 1.15;
-    margin: 6px 0 2px;
-  }
-
-  .home-subtitle {
-    color: var(--gold);
-    font: italic 17px 'Spectral', serif;
-    letter-spacing: 1px;
     margin: 0;
   }
 
-  /* DECORAZIONE */
+  /* LINEA DIVISORIA */
 
   .ornament {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-  width: 100%;
-  max-width: 350px;
-  margin: 18px auto 4px;
-}
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+    max-width: 350px;
+    margin: 18px auto 24px;
+  }
 
- .ornament span:not(.ornament-symbol) {
-  flex: 1;
-  height: 1px;
-  background: var(--line);
-}
+  .ornament span:not(.ornament-symbol) {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
 
   .ornament-symbol {
-  flex: 0 0 auto;
-  color: var(--gold);
-  font-size: 15px;
-}
+    flex: 0 0 auto;
+    color: var(--gold);
+    font-size: 15px;
+  }
 
   /* RIASSUNTO */
 
   .campaign-section {
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: left;
-  padding: 0;
-}
-
-.section-label {
-  color: var(--gold);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2.5px;
-  margin-bottom: 6px;
-  padding-bottom: 5px;
-  border-bottom: 1px solid rgba(185, 167, 131, 0.45);
-}
+    width: 100%;
+    margin: 0 auto;
+    text-align: left;
+  }
 
   .campaign-summary {
     color: #d0d2cf;
     font: 17px/1.9 'Spectral', serif;
-    white-space: pre-line;
-    margin-top: 0;
   }
 
-  /* INFORMAZIONI CAMPAGNA */
+  .campaign-summary :global(p) {
+    margin: 0 0 14px;
+  }
+
+  .campaign-summary :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .campaign-summary :global(strong) {
+    color: #E5C98F;
+  }
 
   /* MEDAGLIONI INFORMATIVI */
 
-.campaign-stats {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 90px;
-  margin-top: 35px;
-  padding: 20px 0;
-}
+  .campaign-stats {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 90px;
+    margin-top: 35px;
+    padding: 20px 0;
+  }
 
-.stat-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
 
-.stat-medallion {
-  width: 100px;
-  height: 100px;
-  border: 1px solid var(--gold);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow:
-    0 0 0 4px rgba(199, 166, 106, 0.08),
-    inset 0 0 12px rgba(199, 166, 106, 0.08);
-}
+  .stat-medallion {
+    width: 100px;
+    height: 100px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+      0 0 0 4px rgba(199, 166, 106, 0.08),
+      inset 0 0 12px rgba(199, 166, 106, 0.08);
+  }
 
-.stat-medallion-inner {
-  width: 86px;
-  height: 86px;
-  border: 1px solid rgba(185, 167, 131, 0.5);
-  border-radius: 50%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-}
+  .stat-medallion-inner {
+    width: 86px;
+    height: 86px;
+    border: 1px solid rgba(185, 167, 131, 0.5);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
 
-.stat-medallion-inner strong {
-  color: #E5C98F;
-  font: 600 26px 'Spectral', serif;
-}
+  .stat-medallion-inner strong {
+    color: #E5C98F;
+    font: 600 26px 'Spectral', serif;
+  }
 
-.stat-medallion-inner span {
-  color: #D8C9AD;
-  font: 9px 'Spectral', serif;
-  letter-spacing: 1.5px;
-}
+  .stat-medallion-inner span {
+    color: #D8C9AD;
+    font: 9px 'Spectral', serif;
+    letter-spacing: 1.5px;
+  }
 
-.stat-description {
-  color: var(--text-muted);
-  font: 13px 'Spectral', serif;
-}
-
-
-  /* FRASE FINALE */
-
-  .home-footer {
-    color: #e7d3aa;
-    font: italic 16px 'Spectral', serif;
-    text-align: center;
-    margin: 55px 0 20px;
-    opacity: 0.85;
+  .stat-description {
+    color: var(--text-muted);
+    font: 13px 'Spectral', serif;
   }
 
   /* RESPONSIVE */
@@ -282,12 +251,13 @@ const latestEvent = "Esplorazione della caverna ed arrivo a Phandalin";
     }
 
     .stat-medallion {
-  width: 90px;
-  height: 90px;
-}
+      width: 90px;
+      height: 90px;
+    }
 
-.stat-medallion-inner {
-  width: 76px;
-  height: 76px;
-}
+    .stat-medallion-inner {
+      width: 76px;
+      height: 76px;
+    }
+  }
 </style>

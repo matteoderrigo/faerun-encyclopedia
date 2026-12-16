@@ -61,8 +61,7 @@ const otherQuests = quests
             </p>
 
             <div class="quest-reward">
-              <span>RICOMPENSA</span>
-              <strong>{mainQuest.data.reward ?? "Non specificata"}</strong>
+              <strong>Ricompensa: {mainQuest.data.reward ?? "Non specificata"}</strong>
             </div>
           </div>
         </article>
@@ -102,8 +101,7 @@ const otherQuests = quests
                 </p>
 
                 <div class="quest-reward">
-                  <span>RICOMPENSA</span>
-                  <strong>{quest.data.reward ?? "Non specificata"}</strong>
+                  <strong>Ricompensa: {quest.data.reward ?? "Non specificata"}</strong>
                 </div>
               </div>
             </article>
@@ -128,9 +126,11 @@ const otherQuests = quests
     border-bottom: 1px solid #C7A66A;
   }
 
+  /* Scheda principale */
+
   .main-quest-card {
-    width: 68%;
-    max-width: 620px;
+    width: 58%;
+    max-width: 520px;
     margin: 0 auto;
     overflow: hidden;
     background: linear-gradient(145deg, #49392b, #30271f 55%, #252019);
@@ -159,20 +159,26 @@ const otherQuests = quests
   }
 
   .main-quest-content {
-    padding: 20px 24px 22px;
-    text-align: center;
+    padding: 16px 20px 18px;
+    text-align: left;
   }
 
   .main-quest-content h3 {
     color: #E5C98F;
-    font: 600 25px 'Spectral', serif;
+    font: 600 22px 'Spectral', serif;
+    text-align: left;
     margin: 0 0 6px;
   }
 
+  /* Contraente */
+
   .quest-contractor {
     color: #D8C9AD;
-    font: 14px 'Spectral', serif;
-    margin: 0;
+    font: 13px 'Spectral', serif;
+    text-align: left;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #C7A66A;
+    margin: 8px 0 0;
   }
 
   .quest-contractor strong {
@@ -180,32 +186,31 @@ const otherQuests = quests
     font-weight: 600;
   }
 
+  /* Descrizione */
+
   .quest-description {
     color: #D8C9AD;
-    font: 14px/1.65 'Spectral', serif;
-    margin: 15px 0;
+    font: 13px/1.55 'Spectral', serif;
+    text-align: left;
+    margin: 12px 0;
   }
+
+  /* Ricompensa */
 
   .quest-reward {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
     border-top: 1px solid #9a8055;
-    padding-top: 12px;
-    margin-top: 14px;
-  }
-
-  .quest-reward span {
-    color: #C7A66A;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
+    padding-top: 10px;
+    margin-top: 12px;
+    text-align: left;
   }
 
   .quest-reward strong {
     color: #E5C98F;
-    font: 15px 'Spectral', serif;
+    font: 14px 'Spectral', serif;
+    font-weight: 600;
   }
+
+  /* Altri incarichi */
 
   .other-quests-section {
     margin-top: 48px;
@@ -234,7 +239,6 @@ const otherQuests = quests
     padding: 15px 17px 18px;
     display: flex;
     flex-direction: column;
-    height: calc(100% - 0px);
     box-sizing: border-box;
   }
 
@@ -263,7 +267,7 @@ const otherQuests = quests
     }
 
     .main-quest-card {
-      width: 80%;
+      width: 75%;
     }
   }
 

@@ -412,10 +412,23 @@ const regionalContent = await Promise.all(
 
   /* TESTO DELLE REGIONI */
 
-  .atlas-region :global(p) {
-    margin: 0 0 16px;
-  }
+.atlas-region :global(p) {
+  margin: 0 0 16px;
+}
 
+/* TESTO IN GRASSETTO */
+
+.atlas-region :global(strong),
+.atlas-region :global(b) {
+  color: #E5C98F;
+}
+
+/* GRASSETTO NELL'INTRODUZIONE */
+
+.atlas-introduction :global(strong),
+.atlas-introduction :global(b) {
+  color: #E5C98F;
+}
   /* ADATTAMENTO A SCHERMI PIÙ PICCOLI */
 
   @media (max-width: 700px) {

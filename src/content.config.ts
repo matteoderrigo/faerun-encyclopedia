@@ -61,10 +61,9 @@ const quests = defineCollection({
   schema: z.object({
     ...common,
     status: z.enum([
+      "non disponibile",
       "conosciuta",
-      "accettata",
-      "in corso",
-      "completata"
+      "in corso"
     ]).default("conosciuta"),
     contractor: z.string().optional(),
     reward: z.string().optional()

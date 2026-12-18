@@ -24,9 +24,7 @@ const getImageSrc = (image) => {
 
 // INCARICHI ATTIVI
 const activeQuests = quests
-  .filter((quest) =>
-    ["accettata", "in corso"].includes(quest.data.status)
-  )
+  .filter((quest) => quest.data.status === "in corso")
   .sort((a, b) => a.data.title.localeCompare(b.data.title));
 
 // INCARICHI CONOSCIUTI
@@ -42,7 +40,8 @@ const knownQuests = quests
     <h1 class="page-title">Incarichi</h1>
 
     <p class="lead">
-      Richieste, commissioni e lavori raccolti durante le vostre avventure.
+      Richieste, commissioni e lavori raccolti durante le vostre avventure. Salvo quando specificato "a testa", la ricompensa
+      è da intendersi come totale per il gruppo. Poi starà a voi spartirla come meglio credete.
     </p>
 
     <!-- INCARICHI ATTIVI -->

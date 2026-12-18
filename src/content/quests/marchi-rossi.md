@@ -7,5 +7,5 @@ a pochi giorni dopo il suo arrivo a Phandalin, nella zona del Maniero Tresendar.
 circostante, descrivendo Iarno come *un mago umano sui trent'anni, bassino e con la barba nera*."
 reward: "200 mo a testa"
 image: "/images/Incarichi/consegna-phandalin.png"
-status: "non disponibile"
+status: "completata"
 ---

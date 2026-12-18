@@ -30,14 +30,11 @@ Il riferimento principale è [D&D 5e 2014](https://www.5esrd.com/), in generale 
 Per le pozioni di cura si applicano le regole di D&D 5e 2024 con degli accorgimenti:
 
 ## Utilizzo
-
 - **Azione bonus**: una creatura può bere una pozione oppure somministrarla a un'altra creatura entro 1,5 metri. Una pozione di guarigione comune ripristina 2d4 + 2 punti ferita
 - **In combattimento**: se una creatura utilizza un'azione per somministrare una pozione a un'altra creatura, il bersaglio recupera il numero massimo di punti ferita possibile. Una pozione comune ripristina quindi 10 punti ferita.
 
 ## Creazione
-
 È possibile creare pozioni di guarigione utilizzando un kit da erborista, gli ingredienti e i materiali necessari. Il tempo di creazione è di 8 ore.
-
 - **Reperire i Materiali**: per individuare e raccogliere gli ingredienti adatti è necessario superare una prova di **Natura (Intelligenza)**. La CD varia in base al contesto, alla disponibilità delle risorse e alla rarità degli ingredienti.
 - **Preparazione**: per la preparazione, è necessario superare una prova di **Medicina (Saggezza)**, con CD variabile in base alla rarità della pozione. Se il giocatore ha competenza nel kit da erborista, effettua questa prova con vantaggio.
   - **Pozione Comune (2d4 + 2 PF)**: CD 14

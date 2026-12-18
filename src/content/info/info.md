@@ -25,6 +25,26 @@ Il riferimento principale è [D&D 5e 2014](https://www.5esrd.com/), in generale 
 
 ---
 
+# Viaggio
+
+Nei periodi di viaggio, si assume che il gruppo possa percorrere 35 chilometri in uno spazio di 10 ore. I personaggi devono riposare 8 ore al giorno e le restanti 6 ore servono a procacciare cibo e acqua, cucinare, preparare e smantellare l'accampamento.
+
+## Sfinimento
+
+Lo sfinimento è una condizione cumulativa su 6 livelli: ogni livello aggiunge i suoi effetti a quelli precedenti fino ad arrivare alla morte.
+
+- **Privazione del Sonno**: ogni giorno senza un riposo lungo richiede un tiro salvezza su **Costituzione**; in caso di fallimento, si aggiunge 1 livello di sfinimento.
+- **Marcia Forzata**: viaggiare per più di 10 ore al giorno impone un tiro salvezza su **Costituzione** alla fine di ogni ora extra; ogni fallimento aggiunge 1 livello di sfinimento.
+- **Fame**: si può restare senza cibo per 3+mod COS giorni (minimo 1), al termine di ogni giorno successivo senza cibo si aggiunge 1 livello di sfinimento. Se si fanno attività pesanti, i giorni senza cibo vengono dimezzati.
+- **Sete**: rimanere un giorno senza bere impone un tiro salvezza su **Costituzione**; in caso di fallimento, si aggiunge 1 livello di sfinimento.
+
+---
+
+# Deflagrazione Occulta
+Contrariamente a quanto indicato in D&D 5e 2014, per cui è richiesto come bersaglio una creatura, il trucchetto deflagrazione occulta può avere come bersaglio anche oggetti.
+
+---
+
 # Pozioni di Cura
 
 Per le pozioni di cura si applicano le regole di D&D 5e 2024 con degli accorgimenti:
@@ -43,11 +63,6 @@ Per le pozioni di cura si applicano le regole di D&D 5e 2024 con degli accorgime
   - **Pozione Super Rara (10d4 + 20)**: CD 25
 
 Il kit da erborista e tutti i materiali necessari devono essere disponibili durante la preparazione.
-
----
-
-# Deflagrazione Occulta
-Contrariamente a quanto indicato in D&D 5e 2014, per cui è richiesto come bersaglio una creatura, il trucchetto deflagrazione occulta può avere come bersaglio anche oggetti.
 
 ---
 

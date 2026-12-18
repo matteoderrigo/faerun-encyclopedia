@@ -11,7 +11,7 @@ region: Il Nord
 
 **Razze:** principalmente Umani, Mezzelfi, Gnomi, Halfling, Nani ed Elfi
 
-**Autorità locale:** Harbin Wester, Borgomastro
+**Autorità locale:** Borgomastro
 
 ## Storia
 

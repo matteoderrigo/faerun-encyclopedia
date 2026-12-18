@@ -50,7 +50,7 @@ const isActive = (href) => {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#756451" />
+    <meta name="theme-color" content="#26332d" />
     <title>{title} · Enciclopedia di Faerûn</title>
   </head>
 
@@ -58,7 +58,18 @@ const isActive = (href) => {
     <div class="shell">
 
       <aside class="sidebar">
-      
+
+        <a class="brand" href={base}>
+          <img
+            class="brand-mark"
+            src={`${base}images/Logo.png`}
+            alt="Logo di Faerûn Enciclopedia"
+          />
+          <span>
+            <strong>FAERÛN</strong>
+            <small>ENCICLOPEDIA</small>
+          </span>
+        </a>
 
         <div class="sidebar-date">
           <time>17 Mirtul, 1491 DR</time>
@@ -187,7 +198,6 @@ select {
 
 /* =========================================
    COLLEGAMENTI IPERTESTUALI
-   REGOLA COMUNE A TUTTE LE PAGINE
 ========================================= */
 
 .main a {
@@ -234,26 +244,8 @@ select {
 }
 
 /* =========================================
-   MENU LATERALE
+   MENU LATERALE E LOGO
 ========================================= */
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 4px 8px 34px;
-}
-
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 39px;
-  height: 39px;
-  border: 1px solid var(--gold);
-  border-radius: 11px;
-  color: var(--gold-light);
-  font-size: 23px;
-}
 
 .brand {
   display: flex;
@@ -261,6 +253,7 @@ select {
   align-items: center;
   text-align: center;
   gap: 10px;
+  padding: 4px 8px 22px;
 }
 
 .brand-mark {
@@ -273,6 +266,7 @@ select {
   border-radius: 0;
   padding: 0;
   box-shadow: none;
+  flex-shrink: 0;
 }
 
 .brand > span {
@@ -302,6 +296,7 @@ select {
   text-align: center;
   border-top: 1px solid var(--gold);
   border-bottom: 1px solid var(--gold);
+  flex-shrink: 0;
 }
 
 .sidebar-date time {
@@ -636,7 +631,6 @@ select {
   margin-top: 30px;
 }
 
-/* Testo in grassetto */
 .article strong,
 .article b {
   color: var(--gold-light);

@@ -58,13 +58,11 @@ const isActive = (href) => {
     <div class="shell">
 
       <aside class="sidebar">
-        <a class="brand" href={base}>
-          <span class="brand-mark">✦</span>
-          <span>
-            <strong>FAERÛN</strong>
-            <small>ENCICLOPEDIA</small>
-          </span>
-        </a>
+      
+
+        <div class="sidebar-date">
+          <time>17 Mirtul, 1491 DR</time>
+        </div>
 
         <nav>
           {nav.map((group) => (
@@ -100,7 +98,7 @@ const isActive = (href) => {
           ))}
         </nav>
 
-        <div class="side-footer">Un mondo in continua scoperta</div>
+        <div class="side-footer"></div>
       </aside>
 
       <main class="main">
@@ -115,7 +113,7 @@ const isActive = (href) => {
 
         <footer class="footer">
           <span>ENCICLOPEDIA DI FAERÛN</span>
-          <span>Le pagine raccolgono ciò che gli avventurieri conoscono.</span>
+          <span>.</span>
         </footer>
       </main>
 
@@ -257,6 +255,32 @@ select {
   font-size: 23px;
 }
 
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  display: block;
+  width: 86px;
+  height: 86px;
+  object-fit: contain;
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+.brand > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .brand strong {
   display: block;
   color: var(--text-light);
@@ -270,6 +294,23 @@ select {
   font-size: 9px;
   letter-spacing: 3px;
   margin-top: 3px;
+}
+
+.sidebar-date {
+  margin: 0 8px 18px;
+  padding: 12px 0;
+  text-align: center;
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+}
+
+.sidebar-date time {
+  display: block;
+  color: var(--gold-light);
+  font-family: 'Spectral', serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
 }
 
 .side-label {
@@ -587,11 +628,18 @@ select {
   color: var(--text-light);
 }
 
+.article h1,
 .article h2,
 .article h3 {
   font-family: 'Spectral', serif;
-  color: #F0E5D0;
+  color: var(--gold-light);
   margin-top: 30px;
+}
+
+/* Testo in grassetto */
+.article strong,
+.article b {
+  color: var(--gold-light);
 }
 
 .article p,

@@ -39,7 +39,11 @@ Per le pozioni di cura si applicano le regole di D&D 5e 2024 con degli accorgime
 È possibile creare pozioni di guarigione utilizzando un kit da erborista, gli ingredienti e i materiali necessari. Il tempo di creazione è di 8 ore.
 
 - **Reperire i Materiali**: per individuare e raccogliere gli ingredienti adatti è necessario superare una prova di **Natura (Intelligenza)**. La CD varia in base al contesto, alla disponibilità delle risorse e alla rarità degli ingredienti.
-- **Preparazione**: un personaggio competente nell'uso del kit da erborista può preparare la pozione senza effettuare prove aggiuntive. In assenza di competenza, è necessario superare una prova di **Medicina (Saggezza)**, con CD variabile in base alla rarità della pozione.
+- **Preparazione**: per la preparazione, è necessario superare una prova di **Medicina (Saggezza)**, con CD variabile in base alla rarità della pozione. Se il giocatore ha competenza nel kit da erborista, effettua questa prova con vantaggio.
+  - **Pozione Comune (2d4 + 2 PF)**: CD 14
+  - **Pozione Non Comune (4d4 + 4 PF)**: CD 17
+  - **Pozione Rara (8d4 + 8 PF)**: CD 20
+  - **Pozione Super Rara (10d4 + 20)**: CD 25
 
 Il kit da erborista e tutti i materiali necessari devono essere disponibili durante la preparazione.
 

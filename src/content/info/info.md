@@ -70,6 +70,8 @@ Il kit da erborista e tutti i materiali necessari devono essere disponibili dura
 
 Gran parte del contenuto mostrato qui è stato semplicemente adattato e riorganizzato da materiale ufficiale di proprietà legale ed intellettuale della [Wizards of the Coast](https://company.wizards.com/it). A loro si riconosce la totale paternità del continente di Faerûn: regioni, città, storia e fazioni varie.
 
+---
+
 # Crimini
 
 Piccolo recap dei vari crimini commessi dai giocatori durante la campagna:

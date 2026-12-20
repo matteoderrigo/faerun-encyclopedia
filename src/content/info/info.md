@@ -77,7 +77,7 @@ Gran parte del contenuto mostrato qui è stato semplicemente adattato e riorgani
 Piccolo recap dei vari crimini commessi dai giocatori durante la campagna:
 - **Tortura** (sessione 1)
 - **Maltrattamento Animali** (sessione 1, 2 e 3)
-- **Violenza sessuale** (sessione 2)
+- **Violenza Sessuale** (sessione 2)
 - **Tentato Genocidio** (sessione 3)
 - **Estorsione** (sessione 3)
 - **Truffa** (sessione 3)

@@ -54,7 +54,7 @@ Per le pozioni di cura si applicano le regole di D&D 5e 2024 con degli accorgime
 - **In combattimento**: se una creatura utilizza un'azione per somministrare una pozione a un'altra creatura, il bersaglio recupera il numero massimo di punti ferita possibile. Una pozione comune ripristina quindi 10 punti ferita.
 
 ## Creazione
-È possibile creare pozioni di guarigione utilizzando un kit da erborista, gli ingredienti e i materiali necessari. Il tempo di creazione è di 8 ore.
+È possibile creare pozioni di guarigione utilizzando un kit da erborista, gli ingredienti e i materiali necessari. Il tempo di creazione è di 3 ore.
 - **Reperire i Materiali**: per individuare e raccogliere gli ingredienti adatti è necessario superare una prova di **Natura (Intelligenza)**. La CD varia in base al contesto, alla disponibilità delle risorse e alla rarità degli ingredienti.
 - **Preparazione**: per la preparazione, è necessario superare una prova di **Medicina (Saggezza)**, con CD variabile in base alla rarità della pozione. Se il giocatore ha competenza nel kit da erborista, effettua questa prova con vantaggio.
   - **Pozione Comune (2d4 + 2 PF)**: CD 14
@@ -69,6 +69,15 @@ Il kit da erborista e tutti i materiali necessari devono essere disponibili dura
 # Disclaimer Legale
 
 Gran parte del contenuto mostrato qui è stato semplicemente adattato e riorganizzato da materiale ufficiale di proprietà legale ed intellettuale della [Wizards of the Coast](https://company.wizards.com/it). A loro si riconosce la totale paternità del continente di Faerûn: regioni, città, storia e fazioni varie.
+
+# Crimini
+
+Piccolo recap dei vari crimini commessi dai giocatori durante la campagna:
+- tortura (sessione 1)
+- maltrattamento animali (sessione 1, 2 e 3)
+- tentato genocidio (sessione 3)
+- estorsione (sessione 3)
+- truffa (sessione 3)
 
 
 

@@ -75,11 +75,12 @@ Gran parte del contenuto mostrato qui è stato semplicemente adattato e riorgani
 # Crimini
 
 Piccolo recap dei vari crimini commessi dai giocatori durante la campagna:
-- tortura (sessione 1)
-- maltrattamento animali (sessione 1, 2 e 3)
-- tentato genocidio (sessione 3)
-- estorsione (sessione 3)
-- truffa (sessione 3)
+- **Tortura** (sessione 1)
+- **Maltrattamento Animali** (sessione 1, 2 e 3)
+- **Violenza sessuale** (sessione 2)
+- **Tentato Genocidio** (sessione 3)
+- **Estorsione** (sessione 3)
+- **Truffa** (sessione 3)
 
 
 
